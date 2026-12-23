@@ -1,10 +1,11 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v2.0 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v2.1 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
-> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、7/7 自测对照通过、确定性 `core_sha256` 回执）
+> **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
+> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）
 
 ---
 
@@ -92,6 +93,22 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 - **确定性回执**：`报告 = f(输入字节集, 探测器版本, 判定参数)`；`core_sha256 = sha256(canonical_json(core))`，`core` 不含时间戳/路径/命令行，后者仅入外层信封；改任一参数或结果即报 `TAMPER`。
 - **三元组强制**（源自 C-009 / C-011）：凡比较不变量、保持率或容量声明，必须同时报 **（泛函, 规范化协议, 误差模型）**；跨规范化协议比大小无效。ATG 的 soft-max / 直和法则即规范化协议，不是不变量本身的性质。
 - **口径边界**（源自 `garden-cases` C3/C5）：文本层观察 ≠ Lean kernel 依赖事实；引述定理原文必须逐字复制，不得凭记忆改写；仪器误差与负对照须显式声明。
+
+### 1.8 双误差相容层通用条款（`TWO-ERROR-ADMISSIBILITY` · v2.1 增补）
+
+源自 `framework/UNIFIED_MATH_TOOLKIT.md` §3 第 3 步与 ATG Theorem 1.1 / 2.1 的抽象化：**取生成机制，不取素数 2 的算术载体**。
+
+凡把某接口从精确层迁移到近似层（含粗粒化 $\simeq_\varepsilon$、数值截断、离散—连续映射），不得只报单一容差 $\varepsilon$；须同时交出以下五字段，否则组合律只能记 `UNTESTED`，单误差条款直接 `BREAK`：
+
+| 字段 | 要求 | 反面症状 |
+|---|---|---|
+| `errors` | 两类**互异**误差载体：分析面（范数/距离）+ 代数面（赋值/理想/同余） | 单一 $\varepsilon$；D-B 实测直和超限 $2\log_2(d+1)-\log_2 d-2\to\infty$ |
+| `compatibility_rate` | 两类误差的显式相容速率（ATG 特例为 $b_n/q_n\to0$，一般接口改用 valuation/理想指标） | 只说「两种误差都很小」而无数率 |
+| `explicit_bound` | 在两类误差下仍成立的显式下界/误差界（ATG 特例 Theorem 2.1） | 只有渐近存在性，无有限尺度界 |
+| `normalization_protocol` | 显式规范化协议（直和用 soft-max 等），与 `functional`、`error_model` 构成 C-009/C-011 三元组 | 跨协议比大小、把 soft-max 误读为不变量本身的性质 |
+| `rate_verified` | 相容速率已实际执行验证；仅声明未验证记 `UNTESTED` | 以「近似成立」绕过链断 |
+
+裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 组合律三态一致；探测器 `interface_deconstruction.py` 的 `two_error_admissibility()` 已把此条款固化为机器可执行门禁（自测 T8 正例 / T9 单 $\varepsilon$ 反例）。
 
 ---
 
@@ -216,6 +233,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 ## 5. 与既有治理文件的关系
 
+- `UNIFIED_MATH_TOOLKIT.md`：三件套定义、三层工具清单与五步生成工艺，并给出 §1.8 的理论依据与实例化候选；
 - `CNF_RESTRUCTURING_2026.md`：D-协议是其「定点问题与基线 → 最弱抽象 → 判别实验」在**数学接口层**的延伸；
 - `MATH_PHYSICS_WORLDVIEW_2026.md` 结论 10/12：一般理论走接口联邦，统一理论走接口解构，二者不冲突；
 - `VERIFICATION_PROTOCOL.md`：本清单的「降级 / 悬置」判定动词显式锚定 L1–L4；

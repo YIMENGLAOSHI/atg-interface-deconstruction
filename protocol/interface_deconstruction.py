@@ -5,6 +5,7 @@
   A. 多体割秩盲区：三角形共享索引 vs 三 wire 直和，割秩相同而几何价格发散。
   B. 复合律失效：积分割秩对直和不满足 soft-max，说明单一 epsilon 复合律需替换。
   C. 双误差预算：定理 2.1 的数值体检，说明误差口径 b/q 决定秩下界。
+  D-协议 v2.1：TWO-ERROR-ADMISSIBILITY 双误差相容层准入判据（自测 T8/T9）。
 
 不验证任何物理真实性，不声称 ATG 或 TOE 的数学结论归属，不替代 Lean 证明。
 """
@@ -237,8 +238,8 @@ def probe_c_two_error() -> dict:
     }
 
 
-PROTOCOL_VERSION = "D-2.0"
-PROBE_VERSION = "2026-12-23.2"
+PROTOCOL_VERSION = "D-2.1"
+PROBE_VERSION = "2026-12-23.3"
 RECEIPT_SCHEMA = "toe-interface-deconstruction/receipt/2"
 BOUNDARY = (
     "本回执由 interface_deconstruction.py 自动生成，只记录有限维/有限环上的可计算演练与"
@@ -260,6 +261,60 @@ def canonical_json(obj: dict) -> str:
 
 def core_sha256(core: dict) -> str:
     return hashlib.sha256(canonical_json(core).encode("utf-8")).hexdigest()
+
+
+def two_error_admissibility(clause: dict) -> dict:
+    """D-协议 v2.1 §1.8：双误差相容层准入判据 TWO-ERROR-ADMISSIBILITY。
+
+    精确层→近似层的接口迁移必须同时给出：
+      1) 两类互异误差载体（analytic + congruence）；
+      2) 显式相容条件与速率（如 b/q -> 0）；
+      3) 显式误差界；
+      4) (泛函, 规范化协议, 误差模型) 三元组齐全。
+    任一缺失即 BREAK；声明齐全但未给速率验证则为 UNTESTED。
+    """
+    reasons: list[str] = []
+    errors = clause.get("errors") or []
+    kinds = {e.get("kind") for e in errors if isinstance(e, dict)}
+    if not {"analytic", "congruence"}.issubset(kinds):
+        reasons.append("缺两类互异误差载体(analytic+congruence)")
+    if not clause.get("compatibility_rate"):
+        reasons.append("缺显式相容速率")
+    if not clause.get("explicit_bound"):
+        reasons.append("缺显式误差界")
+    for field, label in (("functional", "泛函"), ("normalization_protocol", "规范化协议"),
+                         ("error_model", "误差模型")):
+        if not clause.get(field):
+            reasons.append("缺" + label)
+    if reasons:
+        return {"verdict": "BREAK", "reasons": reasons}
+    if clause.get("rate_verified") is not True:
+        return {"verdict": "UNTESTED", "reasons": ["相容速率未执行验证"]}
+    return {"verdict": "OK", "reasons": []}
+
+
+def build_two_error_gate() -> dict:
+    """两条样本条款：ATG 型完整双误差 vs 单 epsilon 近似，供 §1.8 自测。"""
+    valid_two_error = {
+        "errors": [{"kind": "analytic", "carrier": "norm"}, {"kind": "congruence", "carrier": "2^q Z"}],
+        "compatibility_rate": "b_n/q_n -> 0",
+        "explicit_bound": True,
+        "functional": "w(Y) / P",
+        "normalization_protocol": "soft-max direct sum",
+        "error_model": "Z + G + L",
+        "rate_verified": True,
+    }
+    single_epsilon = {
+        "errors": [{"kind": "analytic", "carrier": "epsilon"}],
+        "explicit_bound": True,
+        "functional": "cut rank",
+        "error_model": "single epsilon",
+        "rate_verified": True,
+    }
+    return {
+        "valid_two_error": {"clause": valid_two_error, "result": two_error_admissibility(valid_two_error)},
+        "single_epsilon": {"clause": single_epsilon, "result": two_error_admissibility(single_epsilon)},
+    }
 
 
 def separable_tensor(d: int) -> dict[tuple[int, int, int], int]:
@@ -343,6 +398,19 @@ def build_selftest_cases() -> list[dict]:
         True,
         core_sha256(probe_core) != core_sha256(tampered_core),
     )
+    gate = build_two_error_gate()
+    add(
+        "T8_two_error_clause_accepted",
+        "D-协议 v2.1：完整双误差＋三元组条款判 OK",
+        True,
+        gate["valid_two_error"]["result"]["verdict"] == "OK",
+    )
+    add(
+        "T9_single_epsilon_clause_broken",
+        "D-协议 v2.1：单 epsilon 条款（缺同余载体与规范化协议）必须 BREAK",
+        True,
+        gate["single_epsilon"]["result"]["verdict"] == "BREAK",
+    )
     return cases
 
 
@@ -410,6 +478,7 @@ def build_core() -> dict:
             "total": len(selftest),
             "ok": all(c["passed"] for c in selftest),
         },
+        "two_error_gate": build_two_error_gate(),
         "residues": build_residues(),
     }
 
@@ -450,7 +519,7 @@ def verify_receipt(path: Path) -> tuple[bool, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", type=Path, help="可选：把确定性回执写入指定 JSON 文件")
-    parser.add_argument("--selftest", action="store_true", help="仅运行 7 条已知答案对照")
+    parser.add_argument("--selftest", action="store_true", help="仅运行 9 条已知答案对照")
     parser.add_argument("--verify-receipt", type=Path, help="重算 core_sha256 并检出 TAMPER")
     parser.add_argument("--generated-at", default=None, help="固定信封时间戳（用于逐字节比对）")
     args = parser.parse_args()

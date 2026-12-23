@@ -37,7 +37,9 @@ diff -u protocol/interface_deconstruction_results.json /tmp/receipt.json
 python protocol/interface_deconstruction.py --verify-receipt protocol/interface_deconstruction_results.json
 ```
 
-期望：自测 7/7、演练 3/3、逐字节一致、`core_sha256 = 2b5ca9fffe721e5aeb78df3cd2ee41ce8e3883c3320049729531afb39a9f068e`。
+期望：自测 9/9（含 v2.1 双误差门禁 T8/T9）、演练 3/3、逐字节一致、`core_sha256 = 4075e186c648afbe0b6782b757cf852746b1cf61d162ffa55af224fd5eb695aa`。
+
+v2.1 增补见 `protocol/UNIFIED_MATH_TOOLKIT.md` 与 `protocol/INTERFACE_DECONSTRUCTION_CHECKLIST.md` §1.8 `TWO-ERROR-ADMISSIBILITY`；已同步推送 TOE-SYLVA `cd30fbcb`。
 
 ## 上下游
 

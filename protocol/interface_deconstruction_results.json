@@ -2,8 +2,8 @@
   "schema": "toe-interface-deconstruction/receipt/2",
   "core": {
     "schema": "toe-interface-deconstruction/core/2",
-    "protocol_version": "D-2.0",
-    "probe_version": "2026-12-23.2",
+    "protocol_version": "D-2.1",
+    "probe_version": "2026-12-23.3",
     "scope": "接口解构的可计算演练；不是 CNF 或 ATG 的物理/数学验证。",
     "method": "拆隐含假设 → 给定量失效判据 → 析出不可分解残余",
     "parameters": {
@@ -374,11 +374,73 @@
           "expected": true,
           "actual": true,
           "passed": true
+        },
+        {
+          "id": "T8_two_error_clause_accepted",
+          "description": "D-协议 v2.1：完整双误差＋三元组条款判 OK",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "T9_single_epsilon_clause_broken",
+          "description": "D-协议 v2.1：单 epsilon 条款（缺同余载体与规范化协议）必须 BREAK",
+          "expected": true,
+          "actual": true,
+          "passed": true
         }
       ],
-      "passed": 7,
-      "total": 7,
+      "passed": 9,
+      "total": 9,
       "ok": true
+    },
+    "two_error_gate": {
+      "valid_two_error": {
+        "clause": {
+          "errors": [
+            {
+              "kind": "analytic",
+              "carrier": "norm"
+            },
+            {
+              "kind": "congruence",
+              "carrier": "2^q Z"
+            }
+          ],
+          "compatibility_rate": "b_n/q_n -> 0",
+          "explicit_bound": true,
+          "functional": "w(Y) / P",
+          "normalization_protocol": "soft-max direct sum",
+          "error_model": "Z + G + L",
+          "rate_verified": true
+        },
+        "result": {
+          "verdict": "OK",
+          "reasons": []
+        }
+      },
+      "single_epsilon": {
+        "clause": {
+          "errors": [
+            {
+              "kind": "analytic",
+              "carrier": "epsilon"
+            }
+          ],
+          "explicit_bound": true,
+          "functional": "cut rank",
+          "error_model": "single epsilon",
+          "rate_verified": true
+        },
+        "result": {
+          "verdict": "BREAK",
+          "reasons": [
+            "缺两类互异误差载体(analytic+congruence)",
+            "缺显式相容速率",
+            "缺规范化协议"
+          ]
+        }
+      }
     },
     "residues": [
       {
@@ -419,7 +481,7 @@
       }
     ]
   },
-  "core_sha256": "2b5ca9fffe721e5aeb78df3cd2ee41ce8e3883c3320049729531afb39a9f068e",
+  "core_sha256": "4075e186c648afbe0b6782b757cf852746b1cf61d162ffa55af224fd5eb695aa",
   "generated_at": "1970-01-01T00:00:00Z",
   "command": "python framework/interface_deconstruction.py --generated-at 1970-01-01T00:00:00Z",
   "cwd": ".",
