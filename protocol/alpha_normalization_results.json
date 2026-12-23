@@ -1,0 +1,327 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "alpha_normalization_audit.py",
+  "cwd": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\alpha_normalization_audit.py",
+  "core": {
+    "schema": "toe-alpha-normalization-audit/core/1",
+    "protocol_version": "D-2.4",
+    "audit_version": "2026-12-23.1",
+    "scope": "framework/03 α_em 公式的口径灵敏度与自由度体检；不是物理推导或否定。",
+    "method": "固定目标观测量 → 灵敏度与自由度计数 → 反解可重复性 → 残余登记",
+    "computations": {
+      "probes": [
+        {
+          "id": "A1",
+          "interface": "衰减核归一化 δ_1 与口径 Q/W 分离",
+          "fixed": {
+            "ell_causal_over_ell_P": 10.0,
+            "N_nodes": 1000.0,
+            "mean_deg_w": 4.0
+          },
+          "delta_1_half": {
+            "mean_C": 2.0,
+            "alpha_em": 7.75157e-07,
+            "back_solved_x": 1.015210438
+          },
+          "delta_1_one": {
+            "mean_C": 4.0,
+            "alpha_em": 3.100628e-06,
+            "back_solved_x": 1.43572437
+          },
+          "alpha_ratio_unit_over_half": 4.0,
+          "x_ratio_unit_over_half": 1.414213562373,
+          "q_w_same_C": true,
+          "passed": true
+        },
+        {
+          "id": "A2",
+          "interface": "定理 5.1.2 的自由度与可预言性",
+          "free_unknowns": [
+            "ell_causal/ell_P",
+            "N_nodes",
+            "mean_C(=delta_1*mean_deg_w)"
+          ],
+          "constraints": [
+            "alpha_em ~ 1/137.035999084"
+          ],
+          "degrees_of_freedom": 2,
+          "grid_size": 18,
+          "all_hit_target": true,
+          "records": [
+            {
+              "delta_1": 0.5,
+              "N_nodes": 100,
+              "mean_deg_w": 2.0,
+              "solved_x": 1.276559543,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 0.5,
+              "N_nodes": 100,
+              "mean_deg_w": 4.0,
+              "solved_x": 1.805327819,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 0.5,
+              "N_nodes": 100,
+              "mean_deg_w": 6.0,
+              "solved_x": 2.211065987,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 0.5,
+              "N_nodes": 1000,
+              "mean_deg_w": 2.0,
+              "solved_x": 0.717862185,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 0.5,
+              "N_nodes": 1000,
+              "mean_deg_w": 4.0,
+              "solved_x": 1.015210438,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 0.5,
+              "N_nodes": 1000,
+              "mean_deg_w": 6.0,
+              "solved_x": 1.243373777,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 0.5,
+              "N_nodes": 10000,
+              "mean_deg_w": 2.0,
+              "solved_x": 0.403683572,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 0.5,
+              "N_nodes": 10000,
+              "mean_deg_w": 4.0,
+              "solved_x": 0.570894783,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 0.5,
+              "N_nodes": 10000,
+              "mean_deg_w": 6.0,
+              "solved_x": 0.699200458,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 1.0,
+              "N_nodes": 100,
+              "mean_deg_w": 2.0,
+              "solved_x": 1.805327819,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 1.0,
+              "N_nodes": 100,
+              "mean_deg_w": 4.0,
+              "solved_x": 2.553119085,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 1.0,
+              "N_nodes": 100,
+              "mean_deg_w": 6.0,
+              "solved_x": 3.126919506,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 1.0,
+              "N_nodes": 1000,
+              "mean_deg_w": 2.0,
+              "solved_x": 1.015210438,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 1.0,
+              "N_nodes": 1000,
+              "mean_deg_w": 4.0,
+              "solved_x": 1.43572437,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 1.0,
+              "N_nodes": 1000,
+              "mean_deg_w": 6.0,
+              "solved_x": 1.758396059,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 1.0,
+              "N_nodes": 10000,
+              "mean_deg_w": 2.0,
+              "solved_x": 0.570894783,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 1.0,
+              "N_nodes": 10000,
+              "mean_deg_w": 4.0,
+              "solved_x": 0.807367145,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            },
+            {
+              "delta_1": 1.0,
+              "N_nodes": 10000,
+              "mean_deg_w": 6.0,
+              "solved_x": 0.98881877,
+              "alpha_inv": 137.035999084,
+              "hits_target": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "A3",
+          "interface": "定理 3.2.2 的显式自由归一化常数 C_norm",
+          "required_C_norm": 0.000941403271,
+          "alpha_inv_recovered": 137.035999084,
+          "declares_independent_value": false,
+          "passed": true
+        },
+        {
+          "id": "A4",
+          "interface": "定理 3.2.1 在 d=4 的量纲闭合性",
+          "hbar_c_length_exponent": 3,
+          "ell_P_power": 4,
+          "net_length_exponent": -1,
+          "dimensionless_in_SI": false,
+          "declared_planck_unit_normalization": false,
+          "verdict": "未声明普朗克单位无量纲化时按 SI 量纲不闭合；若取普朗克单位则平凡闭合但无独立数值标定",
+          "passed": true
+        },
+        {
+          "id": "A5",
+          "interface": "跨文档失败模式：RESIDUE-ALPHA-03 vs RESIDUE-BALANCE-01",
+          "shared_tag": "TARGET_VALUE_BACK_SOLVE",
+          "doc03_free_parameters": [
+            "delta_1",
+            "ell_causal/ell_P",
+            "N_nodes",
+            "C_norm"
+          ],
+          "doc101_free_parameters": [
+            "chain_space",
+            "prior",
+            "equalization_rule",
+            "p_max=137"
+          ],
+          "both_use_target_137_as_input": true,
+          "passed": true
+        }
+      ],
+      "passed": 5,
+      "total": 5,
+      "ok": true
+    },
+    "selftest": {
+      "cases": [
+        {
+          "id": "V1_five_audits_pass",
+          "description": "A1–A5 五项体检全部通过",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "V2_kernel_factor_four",
+          "description": "δ_1: 1/2→1 时 α_em 右端严格 4 倍、反解 x 为 √2 倍",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "V3_dof_two",
+          "description": "3 未定输入 − 1 观测 ⇒ 2 自由度",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "V4_interpolation_identity",
+          "description": "18 组任意参数均可通过反解 ℓ_causal/ℓ_P 精确命中 137.035999084",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "V5_c_norm_free_fit",
+          "description": "定理 3.2.2 的 C_norm 为自由拟合常数（≈9.414×10^-4）",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "V6_dimensional_residual_detected",
+          "description": "定理 3.2.1 在 d=4 的 ℏc/ℓ_P^4 量纲残余被检出",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "V7_shared_back_solve_mode",
+          "description": "与 RESIDUE-BALANCE-01 共享目标值反解失败模式",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "V8_receipt_tamper_detected",
+          "description": "篡改 core 后 core_sha256 校验报 TAMPER",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      ],
+      "passed": 8,
+      "total": 8,
+      "ok": true
+    },
+    "residues": [
+      {
+        "residue_id": "RESIDUE-ALPHA-03",
+        "interface": "TOE framework/03 §3.2 / §5.1：α_em 数值公式",
+        "claimed_class": "DERIVATION/Number",
+        "correct_class": "含自由归一化与尺度输入的插值恒等式",
+        "must_fail_sentence": "在 framework/03 内部不另引先验、不事后反解 ℓ_causal/ℓ_P 与 C_norm、不依赖 δ_1 选值的情况下，仅由现有定义即可前瞻性给出 α^{-1}=137.035999084±0.001",
+        "verdict": "Overclaim(TARGET_VALUE_BACK_SOLVE)",
+        "level": "L1",
+        "receiptConfirmed": false,
+        "eligible_to_promote": false,
+        "break_tag": "BREAK(自由度 2, δ_1 因子 4, C_norm 自由拟合, §3.2.1 量纲残余)",
+        "unlock_conditions": [
+          "δ_1 由第一性原理导出而非选值",
+          "ℓ_causal/ℓ_P 与 N_nodes 由独立图系综测定",
+          "不使用目标 137.036 反解任何输入",
+          "外部收讫"
+        ]
+      }
+    ]
+  },
+  "core_sha256": "134f6990a05d3a993b888b2f54abe128ff6d1c4568b9773942a7623b08f4833e",
+  "ok": true
+}

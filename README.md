@@ -27,8 +27,9 @@ TOE 内嵌的是**解构操作**，不是 ATG 的成果归属；不认领 Beal /
 | [`docs/09-思想演化时间线与立场修正记录.md`](docs/09-思想演化时间线与立场修正记录.md) | T1–T11 时间线，完整保留三次被推翻的立场 |
 | [`docs/10-一般双赋值定价接口实例化裁决.md`](docs/10-一般双赋值定价接口实例化裁决.md) | 续篇：剥离素数 2 载体、TOE 三接口实例化、`C(v)` 因子 2 与码本协议翻转 |
 | [`docs/11-RESIDUE-NORM-02收口与NORM-PROTO-03.md`](docs/11-RESIDUE-NORM-02收口与NORM-PROTO-03.md) | `NORM-PROTO-03` 口径化、三定理复算、G-B2 与负对照、α 口径下游边界 |
+| [`docs/12-α口径灵敏度与自由度审计.md`](docs/12-α口径灵敏度与自由度审计.md) | §5.1 归因更正、五项体检、`RESIDUE-ALPHA-03` 与 `RESIDUE-BALANCE-01` 同构 |
 | [`receipts/atg_paper_anchors.md`](receipts/atg_paper_anchors.md) | 四篇 PDF 关键定理与页码锚点 |
-| [`protocol/`](protocol/) | 与 TOE-SYLVA `95fdb529` 同源的协议、探测器与 `framework/03` 原文 |
+| [`protocol/`](protocol/) | 与 TOE-SYLVA `739524f3` 同源的协议、探测器与 `framework/03` 原文 |
 
 ## 复跑协议
 
@@ -46,6 +47,8 @@ v2.1 增补见 `protocol/UNIFIED_MATH_TOOLKIT.md` 与 `protocol/INTERFACE_DECONS
 **v2.2 续篇**：`protocol/GENERALIZED_TWO_ERROR_INTERFACE.md` + `protocol/generalized_two_error_interface.py`（TOE-SYLVA `af84cefc`）把双赋值定价剥离素数 2 并实例化到 TOE 三接口；8/8 自测、3/3 演练、`core_sha256 = d407fd9b26ae59812be09cbf9ab4d6c578161eb2b52a8b982e5b3899750ccd55`。
 
 **v2.3 收口**：`protocol/03_mathematical_framework.md` + `protocol/GENERALIZED_TWO_ERROR_INTERFACE.md`（TOE-SYLVA `95fdb529`）以 `NORM-PROTO-03` 收口 `RESIDUE-NORM-02`；11/11 自测、4/4 演练、`core_sha256 = 7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a`。
+
+**v2.4 续篇**：`protocol/ALPHA_NORMALIZATION_AUDIT.md` + `protocol/alpha_normalization_audit.py`（TOE-SYLVA `739524f3`）复核 §5.1 α_em 口径灵敏度与自由度，登记 `RESIDUE-ALPHA-03`；8/8 自测、5/5 体检、`core_sha256 = 134f6990a05d3a993b888b2f54abe128ff6d1c4568b9773942a7623b08f4833e`。
 
 ## 上下游
 

@@ -337,7 +337,7 @@ $$\boxed{\alpha_{em} = \frac{\pi^3}{16} \cdot \left(\frac{\ell_{Planck}}{\ell_{c
 - $N_{nodes}$ 是有效节点数
 - $\langle C \rangle$ 是平均连通性
 
-> **口径依赖声明（NORM-PROTO-03）**：上式未注明 $\langle C\rangle$ 采用口径 Q 还是口径 W；二者相差 $\delta_1=1/2$，而公式对 $\langle C\rangle$ 为二次，故口径切换会使右边改变因子 4。本修复**不改动**该经验公式与 $1/137$ 的数值宣称，只登记其为下游口径依赖项，须在后续独立复核（不得借 §1.3 的口径收口自动视为该数值推导已成立）。
+> **口径依赖声明（NORM-PROTO-03，v2.4 更正）**：口径 Q 与口径 W 共享同一个 $C(v)=\delta_1\deg_w(v)$，二者只改变拉普拉斯谱（$\tilde L=\delta_1L$），**不改变** $\langle C\rangle$。本式真正的归一化依赖在**衰减核边值 $\delta_1$**：$\langle C\rangle\propto\delta_1$，而右端对 $\langle C\rangle$ 为二次，故把 $\delta_1$ 从 $1/2$ 改为 $1$ 会使右端改变因子 4。此外 $(\ell_{Planck}/\ell_{causal})^4$、$N_{nodes}$、$\langle C\rangle$ 三个量均未在本框架内独立测定，而目标 $1/137$ 为一个观测量；该式是插值恒等式而非前瞻推导，详见 `framework/ALPHA_NORMALIZATION_AUDIT.md` 与 `RESIDUE-ALPHA-03`。本修复不改动该经验公式与 $1/137$ 数值宣称，仅登记降级。
 
 ---
 
