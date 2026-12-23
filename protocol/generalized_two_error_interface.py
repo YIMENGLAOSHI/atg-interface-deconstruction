@@ -4,8 +4,10 @@
 只做有限/可计算Instance与判据体检，不声称 ATG 或 TOE 的数学结论归属，不替代 Lean 证明：
   G-A. 赋值载体抽象：ATG 定理 2.1 对小行列式的下界对任意整数基 m>=2（或离散赋值 π）成立；
        互不相容赋值（2^-b 与 3^q）下最小非零余子式可 <1，双误差论证崩溃。
-  G-B. C(v) 规范化体检：TOE framework/03 定义 1.2.1 与定理 1.3.4 在 w=1 下相差严格因子 2；
+  G-B. C(v) 规范化体检（历史缺陷）：TOE framework/03 定义 1.2.1 与定理 1.3.4 在字面 w=1 下相差严格因子 2；
        用 Jacobi 谱分解在 4 个有限图上数值复核。
+  G-B2. NORM-PROTO-03 修复复核：按 framework/03 书面声明的 δ_1=1/2 与口径 Q/W 换算，
+       在 4 个无权图 + 1 个非均匀加权图上复算定理 1.3.2/1.3.3/1.3.4，并保留未口径化 Fiedler 不等式负对照。
   G-C. 规范化协议敏感性：以 degeneracy-phase-study 已提交 C-011 数值为固定输入，
        验证 LAM2 与 TRANS 的排名随码本协议翻转。
   Gate. TWO-ERROR-ADMISSIBILITY v2.2：在 v2.1 五字段上增 valuation_coherence 字段。
@@ -19,8 +21,8 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROTOCOL_VERSION = "D-2.2"
-PROBE_VERSION = "2026-12-23.1"
+PROTOCOL_VERSION = "D-2.3"
+PROBE_VERSION = "2026-12-23.2"
 
 
 def canonical_json(obj: dict) -> str:
@@ -185,6 +187,84 @@ def probe_g_b_c_v_normalization() -> dict:
     }
 
 
+# ---------- G-B2：NORM-PROTO-03 修复复核 ----------
+
+DELTA_1 = 0.5  # δ(u,v)=1/(1+d_G^2)，无自环 ⇒ 邻域 d_G=1 ⇒ δ_1=1/2
+
+
+def weighted_laplacian(edges: list[tuple[int, int, float]], n: int) -> list[list[float]]:
+    mat = [[0.0] * n for _ in range(n)]
+    for u, v, w in edges:
+        mat[u][v] -= w
+        mat[v][u] -= w
+        mat[u][u] += w
+        mat[v][v] += w
+    return mat
+
+
+def probe_g_b2_normalization_fixed() -> dict:
+    """复算 framework/03 NORM-PROTO-03 下定理 1.3.2/1.3.3/1.3.4（口径 Q 与 W）。"""
+    graphs = {
+        "P3": (3, [(0, 1, 1.0), (1, 2, 1.0)]),
+        "K3": (3, [(0, 1, 1.0), (1, 2, 1.0), (0, 2, 1.0)]),
+        "C4": (4, [(0, 1, 1.0), (1, 2, 1.0), (2, 3, 1.0), (3, 0, 1.0)]),
+        "K1_3": (4, [(0, 1, 1.0), (0, 2, 1.0), (0, 3, 1.0)]),
+        "K3_weighted": (3, [(0, 1, 1.0), (1, 2, 2.0), (0, 2, 3.0)]),
+    }
+    tol = 1e-8
+    records = []
+    for name, (n, edges) in graphs.items():
+        # 直接按字面 δ(u,v)=1/(1+d_G^2) 求 C(v)，不预设 δ_1
+        dist = graph_shortest_dist([(u, v) for u, v, _ in edges], n)
+        c_def = [0.0] * n
+        for u, v, w in edges:
+            c_def[u] += w / (1.0 + dist[u][v] ** 2)
+            c_def[v] += w / (1.0 + dist[v][u] ** 2)
+        eig_w = jacobi_eigen(weighted_laplacian(edges, n))
+        eig_q = jacobi_eigen(weighted_laplacian([(u, v, w * DELTA_1) for u, v, w in edges], n))
+        c_spec_q = [0.0] * n
+        c_spec_w = [0.0] * n
+        for lam, phi in eig_q[1:]:
+            for v in range(n):
+                c_spec_q[v] += lam * phi[v] ** 2
+        for lam, phi in eig_w[1:]:
+            for v in range(n):
+                c_spec_w[v] += DELTA_1 * lam * phi[v] ** 2
+        max_q_err = max(abs(c_def[v] - c_spec_q[v]) for v in range(n))
+        max_w_err = max(abs(c_def[v] - c_spec_w[v]) for v in range(n))
+        sum_c = sum(c_def)
+        tr_q = sum(lam for lam, _ in eig_q)
+        tr_w = DELTA_1 * sum(lam for lam, _ in eig_w)
+        lam2_q = eig_q[1][0]
+        lam2_w = eig_w[1][0]
+        records.append({
+            "graph": name,
+            "sum_C_def": round(sum_c, 9),
+            "tr_tilde_D_Q": round(tr_q, 9),
+            "delta1_tr_D_W": round(tr_w, 9),
+            "thm_1_3_2_ok": abs(sum_c - tr_q) < tol and abs(sum_c - tr_w) < tol,
+            "max_err_thm_1_3_4_Q": round(max_q_err, 12),
+            "max_err_thm_1_3_4_W": round(max_w_err, 12),
+            "thm_1_3_4_ok": max_q_err < tol and max_w_err < tol,
+            "fiedler_2_Q": round(lam2_q, 9),
+            "rhs_1_3_3_Q": round(n / (n - 1) * min(c_def), 9),
+            "thm_1_3_3_Q_ok": lam2_q <= n / (n - 1) * min(c_def) + tol,
+            "thm_1_3_3_W_ok": lam2_w <= 2 * n / (n - 1) * min(c_def) + tol,
+            "old_unnormalized_fiedler_violated": lam2_w > n / (n - 1) * min(c_def) + tol,
+        })
+    ok = all(r["thm_1_3_2_ok"] and r["thm_1_3_4_ok"] and r["thm_1_3_3_Q_ok"]
+             and r["thm_1_3_3_W_ok"] for r in records)
+    negative_control = any(r["old_unnormalized_fiedler_violated"] for r in records)
+    return {
+        "id": "G-B2",
+        "interface": "TOE framework/03：NORM-PROTO-03 修复后定理 1.3.2/1.3.3/1.3.4",
+        "normalization_protocol": "δ(u,v)=1/(1+d_G(u,v)^2), δ_1=1/2; Q: Ã=wδ, W: A=w; L̃=δ_1 L",
+        "records": records,
+        "negative_control_unnormalized_fiedler_fails": negative_control,
+        "passed": ok and negative_control,
+    }
+
+
 # ---------- G-C：规范化协议敏感性（引用 C-011 已提交数值） ----------
 
 C011_COMMITTED = {
@@ -265,14 +345,17 @@ def build_gate_cases() -> dict:
 
 
 def build_selftest_cases() -> list[dict]:
-    """七条已知答案对照：含正例、互不相容赋值负对照、因子 2 解析恒等式、协议翻转与篡改检测。"""
+    """十一条已知答案对照：含正例、互不相容赋值负对照、因子 2 历史缺陷、修复复核、协议翻转与篡改检测。"""
     cases: list[dict] = []
 
     def add(case_id: str, description: str, expected: bool, actual: bool) -> None:
         cases.append({"id": case_id, "description": description,
                       "expected": expected, "actual": bool(actual), "passed": bool(actual) == expected})
 
-    ga, gb, gc = probe_g_a_valuation_abstraction(), probe_g_b_c_v_normalization(), probe_g_c_protocol_sensitivity()
+    ga = probe_g_a_valuation_abstraction()
+    gb = probe_g_b_c_v_normalization()
+    gb2 = probe_g_b2_normalization_fixed()
+    gc = probe_g_c_protocol_sensitivity()
     add("U1_three_instances_pass", "G-A/B/C 三道实例化演练全部通过", True,
         ga["passed"] and gb["passed"] and gc["passed"])
     add("U2_base_independence_of_trace_mechanism", "定理 2.1 机制对 m=2,3,5,7 均成立且随 b/q 单调", True,
@@ -291,6 +374,14 @@ def build_selftest_cases() -> list[dict]:
         gate["incompatible_valuations"]["result"]["verdict"] == "BREAK")
     add("U8_receipt_tamper_detected", "篡改 core 后 core_sha256 校验报 TAMPER", True,
         core_sha256({"x": 1}) != core_sha256({"x": 2}))
+    add("U9_norm_proto_three_theorems_ok", "NORM-PROTO-03 下 5 图（含非均匀加权）定理 1.3.2/1.3.3/1.3.4 口径 Q/W 全成立", True,
+        gb2["passed"] and all(
+            r["thm_1_3_2_ok"] and r["thm_1_3_4_ok"] and r["thm_1_3_3_Q_ok"] and r["thm_1_3_3_W_ok"]
+            for r in gb2["records"]))
+    add("U10_old_unnormalized_fiedler_negative_control", "未口径化的 λ₂≤n/(n−1)min C 必须被检出失败（非 cosmetic 修复）", True,
+        gb2["negative_control_unnormalized_fiedler_fails"])
+    add("U11_weighted_graph_conversion_ok", "非均匀边权下 C(v)=δ_1 deg_w(v) 且 L̃=δ_1 L 换算成立", True,
+        next(r for r in gb2["records"] if r["graph"] == "K3_weighted")["thm_1_3_4_ok"])
     return cases
 
 
@@ -301,12 +392,14 @@ def build_residues() -> list[dict]:
             "interface": "TOE framework/03 §1.2 / §1.3",
             "claimed_class": "DERIVATION/Metric",
             "correct_class": "带规范化协议的局部连通性度量",
-            "must_fail_sentence": "在 w=1 且 δ(u,v)=1/(1+d_G^2) 下，C(v)=∑_{k>=2}λ_k|φ_k(v)|^2 与定义 1.2.1 自动一致",
-            "verdict": "BREAK(规范化协议)",
+            "must_fail_sentence": "在 w=1 且 δ(u,v)=1/(1+d_G^2) 下，C(v)=∑_{k>=2}λ_k|φ_k(v)|^2 与定义 1.2.1 自动一致（未声明口径）",
+            "verdict": "Reconciled(规范化协议已书面声明)",
             "level": "L1",
             "receiptConfirmed": False,
             "eligible_to_promote": False,
-            "break_tag": "BREAK(C(v), 谱表示与局部求和差因子 2)",
+            "break_tag": "BREAK(C(v), 谱表示与局部求和差因子 2；历史缺陷保留)",
+            "resolution": "framework/03 NORM-PROTO-03：δ_1=1/2，口径 Q(Ã=wδ) 与口径 W(A=w) 显式换算 L̃=δ_1 L；定理 1.3.2/1.3.3/1.3.4 已复算（G-B2 5/5）",
+            "downstream_dependency": "framework/03 定理 5.1.2 的 α_em 公式未注明 ⟨C⟩ 口径，二次依赖差因子 4，维持未复核",
         },
         {
             "residue_id": "RESIDUE-VALUATION-01",
@@ -325,7 +418,7 @@ def build_residues() -> list[dict]:
 
 def build_core() -> dict:
     probes = [probe_g_a_valuation_abstraction(), probe_g_b_c_v_normalization(),
-              probe_g_c_protocol_sensitivity()]
+              probe_g_b2_normalization_fixed(), probe_g_c_protocol_sensitivity()]
     selftest = build_selftest_cases()
     return {
         "schema": "toe-generalized-two-error/core/1",
@@ -335,6 +428,7 @@ def build_core() -> dict:
         "method": "剥离算术载体 → 保留定价/双误差/预算机制 → 在 TOE 接口上实例化并给定量裁决",
         "computations": {
             "probes": probes,
+            "g_b2_normalization_protocol": probes[2],
             "passed": sum(p["passed"] for p in probes),
             "total": len(probes),
             "ok": all(p["passed"] for p in probes),
@@ -380,7 +474,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", type=Path, help="把报告写入指定 JSON")
     parser.add_argument("--generated-at", default="", help="固定时间戳（用于逐字节确定性）")
-    parser.add_argument("--selftest", action="store_true", help="仅运行 8 条已知答案对照")
+    parser.add_argument("--selftest", action="store_true", help="仅运行 11 条已知答案对照")
     parser.add_argument("--verify-receipt", type=Path, help="重算 core_sha256 并检出 TAMPER")
     args = parser.parse_args()
     if args.verify_receipt:

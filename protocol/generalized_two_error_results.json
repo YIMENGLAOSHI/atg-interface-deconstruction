@@ -4,8 +4,8 @@
   "cwd": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\generalized_two_error_interface.py",
   "core": {
     "schema": "toe-generalized-two-error/core/1",
-    "protocol_version": "D-2.2",
-    "probe_version": "2026-12-23.1",
+    "protocol_version": "D-2.3",
+    "probe_version": "2026-12-23.2",
     "scope": "一般双赋值定价接口的可计算体检；不声称 ATG 或 TOE 的成果归属。",
     "method": "剥离算术载体 → 保留定价/双误差/预算机制 → 在 TOE 接口上实例化并给定量裁决",
     "computations": {
@@ -293,6 +293,90 @@
           "passed": true
         },
         {
+          "id": "G-B2",
+          "interface": "TOE framework/03：NORM-PROTO-03 修复后定理 1.3.2/1.3.3/1.3.4",
+          "normalization_protocol": "δ(u,v)=1/(1+d_G(u,v)^2), δ_1=1/2; Q: Ã=wδ, W: A=w; L̃=δ_1 L",
+          "records": [
+            {
+              "graph": "P3",
+              "sum_C_def": 2.0,
+              "tr_tilde_D_Q": 2.0,
+              "delta1_tr_D_W": 2.0,
+              "thm_1_3_2_ok": true,
+              "max_err_thm_1_3_4_Q": 0.0,
+              "max_err_thm_1_3_4_W": 0.0,
+              "thm_1_3_4_ok": true,
+              "fiedler_2_Q": 0.5,
+              "rhs_1_3_3_Q": 0.75,
+              "thm_1_3_3_Q_ok": true,
+              "thm_1_3_3_W_ok": true,
+              "old_unnormalized_fiedler_violated": true
+            },
+            {
+              "graph": "K3",
+              "sum_C_def": 3.0,
+              "tr_tilde_D_Q": 3.0,
+              "delta1_tr_D_W": 3.0,
+              "thm_1_3_2_ok": true,
+              "max_err_thm_1_3_4_Q": 0.0,
+              "max_err_thm_1_3_4_W": 0.0,
+              "thm_1_3_4_ok": true,
+              "fiedler_2_Q": 1.5,
+              "rhs_1_3_3_Q": 1.5,
+              "thm_1_3_3_Q_ok": true,
+              "thm_1_3_3_W_ok": true,
+              "old_unnormalized_fiedler_violated": true
+            },
+            {
+              "graph": "C4",
+              "sum_C_def": 4.0,
+              "tr_tilde_D_Q": 4.0,
+              "delta1_tr_D_W": 4.0,
+              "thm_1_3_2_ok": true,
+              "max_err_thm_1_3_4_Q": 0.0,
+              "max_err_thm_1_3_4_W": 0.0,
+              "thm_1_3_4_ok": true,
+              "fiedler_2_Q": 1.0,
+              "rhs_1_3_3_Q": 1.333333333,
+              "thm_1_3_3_Q_ok": true,
+              "thm_1_3_3_W_ok": true,
+              "old_unnormalized_fiedler_violated": true
+            },
+            {
+              "graph": "K1_3",
+              "sum_C_def": 3.0,
+              "tr_tilde_D_Q": 3.0,
+              "delta1_tr_D_W": 3.0,
+              "thm_1_3_2_ok": true,
+              "max_err_thm_1_3_4_Q": 0.0,
+              "max_err_thm_1_3_4_W": 0.0,
+              "thm_1_3_4_ok": true,
+              "fiedler_2_Q": 0.5,
+              "rhs_1_3_3_Q": 0.666666667,
+              "thm_1_3_3_Q_ok": true,
+              "thm_1_3_3_W_ok": true,
+              "old_unnormalized_fiedler_violated": true
+            },
+            {
+              "graph": "K3_weighted",
+              "sum_C_def": 6.0,
+              "tr_tilde_D_Q": 6.0,
+              "delta1_tr_D_W": 6.0,
+              "thm_1_3_2_ok": true,
+              "max_err_thm_1_3_4_Q": 0.0,
+              "max_err_thm_1_3_4_W": 0.0,
+              "thm_1_3_4_ok": true,
+              "fiedler_2_Q": 2.133974596,
+              "rhs_1_3_3_Q": 2.25,
+              "thm_1_3_3_Q_ok": true,
+              "thm_1_3_3_W_ok": true,
+              "old_unnormalized_fiedler_violated": true
+            }
+          ],
+          "negative_control_unnormalized_fiedler_fails": true,
+          "passed": true
+        },
+        {
           "id": "G-C",
           "interface": "谱不变量排名对规范化协议的依赖（C-009/C-011 三元组）",
           "committed_data": {
@@ -317,8 +401,92 @@
           "passed": true
         }
       ],
-      "passed": 3,
-      "total": 3,
+      "g_b2_normalization_protocol": {
+        "id": "G-B2",
+        "interface": "TOE framework/03：NORM-PROTO-03 修复后定理 1.3.2/1.3.3/1.3.4",
+        "normalization_protocol": "δ(u,v)=1/(1+d_G(u,v)^2), δ_1=1/2; Q: Ã=wδ, W: A=w; L̃=δ_1 L",
+        "records": [
+          {
+            "graph": "P3",
+            "sum_C_def": 2.0,
+            "tr_tilde_D_Q": 2.0,
+            "delta1_tr_D_W": 2.0,
+            "thm_1_3_2_ok": true,
+            "max_err_thm_1_3_4_Q": 0.0,
+            "max_err_thm_1_3_4_W": 0.0,
+            "thm_1_3_4_ok": true,
+            "fiedler_2_Q": 0.5,
+            "rhs_1_3_3_Q": 0.75,
+            "thm_1_3_3_Q_ok": true,
+            "thm_1_3_3_W_ok": true,
+            "old_unnormalized_fiedler_violated": true
+          },
+          {
+            "graph": "K3",
+            "sum_C_def": 3.0,
+            "tr_tilde_D_Q": 3.0,
+            "delta1_tr_D_W": 3.0,
+            "thm_1_3_2_ok": true,
+            "max_err_thm_1_3_4_Q": 0.0,
+            "max_err_thm_1_3_4_W": 0.0,
+            "thm_1_3_4_ok": true,
+            "fiedler_2_Q": 1.5,
+            "rhs_1_3_3_Q": 1.5,
+            "thm_1_3_3_Q_ok": true,
+            "thm_1_3_3_W_ok": true,
+            "old_unnormalized_fiedler_violated": true
+          },
+          {
+            "graph": "C4",
+            "sum_C_def": 4.0,
+            "tr_tilde_D_Q": 4.0,
+            "delta1_tr_D_W": 4.0,
+            "thm_1_3_2_ok": true,
+            "max_err_thm_1_3_4_Q": 0.0,
+            "max_err_thm_1_3_4_W": 0.0,
+            "thm_1_3_4_ok": true,
+            "fiedler_2_Q": 1.0,
+            "rhs_1_3_3_Q": 1.333333333,
+            "thm_1_3_3_Q_ok": true,
+            "thm_1_3_3_W_ok": true,
+            "old_unnormalized_fiedler_violated": true
+          },
+          {
+            "graph": "K1_3",
+            "sum_C_def": 3.0,
+            "tr_tilde_D_Q": 3.0,
+            "delta1_tr_D_W": 3.0,
+            "thm_1_3_2_ok": true,
+            "max_err_thm_1_3_4_Q": 0.0,
+            "max_err_thm_1_3_4_W": 0.0,
+            "thm_1_3_4_ok": true,
+            "fiedler_2_Q": 0.5,
+            "rhs_1_3_3_Q": 0.666666667,
+            "thm_1_3_3_Q_ok": true,
+            "thm_1_3_3_W_ok": true,
+            "old_unnormalized_fiedler_violated": true
+          },
+          {
+            "graph": "K3_weighted",
+            "sum_C_def": 6.0,
+            "tr_tilde_D_Q": 6.0,
+            "delta1_tr_D_W": 6.0,
+            "thm_1_3_2_ok": true,
+            "max_err_thm_1_3_4_Q": 0.0,
+            "max_err_thm_1_3_4_W": 0.0,
+            "thm_1_3_4_ok": true,
+            "fiedler_2_Q": 2.133974596,
+            "rhs_1_3_3_Q": 2.25,
+            "thm_1_3_3_Q_ok": true,
+            "thm_1_3_3_W_ok": true,
+            "old_unnormalized_fiedler_violated": true
+          }
+        ],
+        "negative_control_unnormalized_fiedler_fails": true,
+        "passed": true
+      },
+      "passed": 4,
+      "total": 4,
       "ok": true
     },
     "selftest": {
@@ -378,10 +546,31 @@
           "expected": true,
           "actual": true,
           "passed": true
+        },
+        {
+          "id": "U9_norm_proto_three_theorems_ok",
+          "description": "NORM-PROTO-03 下 5 图（含非均匀加权）定理 1.3.2/1.3.3/1.3.4 口径 Q/W 全成立",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "U10_old_unnormalized_fiedler_negative_control",
+          "description": "未口径化的 λ₂≤n/(n−1)min C 必须被检出失败（非 cosmetic 修复）",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "U11_weighted_graph_conversion_ok",
+          "description": "非均匀边权下 C(v)=δ_1 deg_w(v) 且 L̃=δ_1 L 换算成立",
+          "expected": true,
+          "actual": true,
+          "passed": true
         }
       ],
-      "passed": 8,
-      "total": 8,
+      "passed": 11,
+      "total": 11,
       "ok": true
     },
     "gate_v22": {
@@ -444,12 +633,14 @@
         "interface": "TOE framework/03 §1.2 / §1.3",
         "claimed_class": "DERIVATION/Metric",
         "correct_class": "带规范化协议的局部连通性度量",
-        "must_fail_sentence": "在 w=1 且 δ(u,v)=1/(1+d_G^2) 下，C(v)=∑_{k>=2}λ_k|φ_k(v)|^2 与定义 1.2.1 自动一致",
-        "verdict": "BREAK(规范化协议)",
+        "must_fail_sentence": "在 w=1 且 δ(u,v)=1/(1+d_G^2) 下，C(v)=∑_{k>=2}λ_k|φ_k(v)|^2 与定义 1.2.1 自动一致（未声明口径）",
+        "verdict": "Reconciled(规范化协议已书面声明)",
         "level": "L1",
         "receiptConfirmed": false,
         "eligible_to_promote": false,
-        "break_tag": "BREAK(C(v), 谱表示与局部求和差因子 2)"
+        "break_tag": "BREAK(C(v), 谱表示与局部求和差因子 2；历史缺陷保留)",
+        "resolution": "framework/03 NORM-PROTO-03：δ_1=1/2，口径 Q(Ã=wδ) 与口径 W(A=w) 显式换算 L̃=δ_1 L；定理 1.3.2/1.3.3/1.3.4 已复算（G-B2 5/5）",
+        "downstream_dependency": "framework/03 定理 5.1.2 的 α_em 公式未注明 ⟨C⟩ 口径，二次依赖差因子 4，维持未复核"
       },
       {
         "residue_id": "RESIDUE-VALUATION-01",
@@ -465,6 +656,6 @@
       }
     ]
   },
-  "core_sha256": "d407fd9b26ae59812be09cbf9ab4d6c578161eb2b52a8b982e5b3899750ccd55",
+  "core_sha256": "7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a",
   "ok": true
 }

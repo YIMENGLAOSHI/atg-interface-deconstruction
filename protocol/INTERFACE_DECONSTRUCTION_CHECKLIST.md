@@ -1,12 +1,13 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v2.2 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v2.3 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
 > **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
 > **v2.2 增补**：§1.8 增第六字段 `valuation_coherence`（统一赋值/受控 adelic 家族），配套 `framework/GENERALIZED_TWO_ERROR_INTERFACE.md` 与独立探测器 `generalized_two_error_interface.py`（3/3 演练、8/8 自测）。
-> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）
+> **v2.3 增补**：`RESIDUE-NORM-02` 规范化协议修复收口——`framework/03_mathematical_framework.md` 增 `NORM-PROTO-03`（$\delta_1=1/2$，口径 Q/W 换算 $\tilde L=\delta_1 L$）并修订定理 1.3.2/1.3.3/1.3.4；`generalized_two_error_interface.py` 增 `G-B2` 与 U9–U11，演练 4/4、自测 11/11。
+> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）
 
 ---
 
@@ -235,7 +236,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 | `residue_id` | `claimed_class → correct_class` | `must_fail_sentence` | `verdict` / `level` | `eligible_to_promote` |
 |---|---|---|---|---|
-| `RESIDUE-NORM-02` | `DERIVATION/Metric` → 带规范化协议的局部连通性度量 | 「在 $w=1$、$\delta=1/(1+d^2)$ 下，谱表示与定义 1.2.1 自动一致」→ 现假（严格因子 2） | `BREAK(规范化协议)` / L1 | `false`：须书面指定 $w$、$\delta$ 规范化协议并重算 |
+| `RESIDUE-NORM-02` | `DERIVATION/Metric` → 带规范化协议的局部连通性度量 | 「在 $w=1$、$\delta=1/(1+d^2)$ 下，未声明口径即可令谱表示与定义 1.2.1 自动一致」→ 现假（严格因子 2） | `Reconciled(规范化协议已书面声明)` / L1 | `false`：内部三定理已按 `NORM-PROTO-03` 复算收口（G-B2 5/5）；外部收讫与 §5.1 $\alpha$ 口径复核仍待完成 |
 | `RESIDUE-VALUATION-01` | 任意两类误差 → 单一离散赋值/受控 adelic 家族 | 「取 $Z\in2^{-b}\mathbb Z$、$G\in3^q\mathbb Z$ 仍得统一余子式下界」→ 现假（$1/16<1$） | `BREAK(valuation_coherence)` / L1 | `false`：须给出统一赋值或带高度预算的 adelic 家族 |
 
 ---
@@ -243,7 +244,8 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 ## 5. 与既有治理文件的关系
 
 - `UNIFIED_MATH_TOOLKIT.md`：三件套定义、三层工具清单与五步生成工艺，并给出 §1.8 的理论依据与实例化候选；
-- `GENERALIZED_TWO_ERROR_INTERFACE.md`：§1.8 第六字段 `valuation_coherence` 的载体独立性/不兼容崩溃证明与三道 TOE 实例化裁决，配套独立探测器 `generalized_two_error_interface.py`；
+- `GENERALIZED_TWO_ERROR_INTERFACE.md`：§1.8 第六字段 `valuation_coherence` 的载体独立性/不兼容崩溃证明与三道 TOE 实例化裁决，配套独立探测器 `generalized_two_error_interface.py`；v1.1 增 `NORM-PROTO-03` 修复复核（G-B2）；
+- `03_mathematical_framework.md`：`NORM-PROTO-03` 落地原文（§1.2 规范化协议与 §1.3 三定理修订），其 §5.1 定理 5.1.2 的 $\langle C\rangle$ 口径依赖已登记为下游未复核项；
 - `CNF_RESTRUCTURING_2026.md`：D-协议是其「定点问题与基线 → 最弱抽象 → 判别实验」在**数学接口层**的延伸；
 - `MATH_PHYSICS_WORLDVIEW_2026.md` 结论 10/12：一般理论走接口联邦，统一理论走接口解构，二者不冲突；
 - `VERIFICATION_PROTOCOL.md`：本清单的「降级 / 悬置」判定动词显式锚定 L1–L4；
