@@ -29,8 +29,9 @@ TOE 内嵌的是**解构操作**，不是 ATG 的成果归属；不认领 Beal /
 | [`docs/11-RESIDUE-NORM-02收口与NORM-PROTO-03.md`](docs/11-RESIDUE-NORM-02收口与NORM-PROTO-03.md) | `NORM-PROTO-03` 口径化、三定理复算、G-B2 与负对照、α 口径下游边界 |
 | [`docs/12-α口径灵敏度与自由度审计.md`](docs/12-α口径灵敏度与自由度审计.md) | §5.1 归因更正、五项体检、`RESIDUE-ALPHA-03` 与 `RESIDUE-BALANCE-01` 同构 |
 | [`docs/13-RESIDUE-LOCAL-01局域分组数值化裁决.md`](docs/13-RESIDUE-LOCAL-01局域分组数值化裁决.md) | ATG §1.1 leg 收缩律数值化、TOE 局域原语非等价、三分组预算与容量发散 |
+| [`docs/14-LOCAL-PROTO-04与RESIDUE-LOCAL-01收口.md`](docs/14-LOCAL-PROTO-04与RESIDUE-LOCAL-01收口.md) | P4.1–P4.4 格式声明、五项复算、内部收口与边界 |
 | [`receipts/atg_paper_anchors.md`](receipts/atg_paper_anchors.md) | 四篇 PDF 关键定理与页码锚点 |
-| [`protocol/`](protocol/) | 与 TOE-SYLVA `844a4861` 同源的协议、探测器与 `framework/03` 原文 |
+| [`protocol/`](protocol/) | 与 TOE-SYLVA `b138dcea` 同源的协议、探测器与 TOE 原文 |
 
 ## 复跑协议
 
@@ -52,6 +53,8 @@ v2.1 增补见 `protocol/UNIFIED_MATH_TOOLKIT.md` 与 `protocol/INTERFACE_DECONS
 **v2.4 续篇**：`protocol/ALPHA_NORMALIZATION_AUDIT.md` + `protocol/alpha_normalization_audit.py`（TOE-SYLVA `739524f3`）复核 §5.1 α_em 口径灵敏度与自由度，登记 `RESIDUE-ALPHA-03`；8/8 自测、5/5 体检、`core_sha256 = 134f6990a05d3a993b888b2f54abe128ff6d1c4568b9773942a7623b08f4833e`。
 
 **v2.5 续篇**：`protocol/LOCALITY_PARTITION_AUDIT.md` + `protocol/locality_partition_probe.py`（TOE-SYLVA `844a4861`）把 `RESIDUE-LOCAL-01` 数值化并升级为 `Overclaim(GROUPING_UNDERSPECIFIED)`；10/10 自测、3/3 演练、`core_sha256 = dcdb2b20258d6c66280208cfce91c202663965ba70ee7c3da305ac98425dd168`。
+
+**v2.6 收口**：`protocol/LOCAL_PROTO_04.md` + `protocol/local_proto_04_probe.py`（TOE-SYLVA `b138dcea`）以 P4.1–P4.4 书面声明「节点=点、同点收缩/异点外积、一阶 $C(v)$ 与二阶 $\chi$ 分离」，内部收口 `RESIDUE-LOCAL-01 → Reconciled`；9/9 自测、5/5 复算、`core_sha256 = 8ff3ea268c99e4bbc71957498974a8bfdfb7ab8785536864283327f9cebebc3e`。
 
 ## 上下游
 

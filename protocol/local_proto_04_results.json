@@ -1,0 +1,409 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "local_proto_04_probe.py",
+  "cwd": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\local_proto_04_probe.py",
+  "core": {
+    "schema": "toe-local-proto-04/core/1",
+    "protocol_version": "D-2.6",
+    "audit_version": "2026-12-23.1",
+    "scope": "LOCAL-PROTO-04 固定 leg→point 分组后对 TOE 受影响条款的复算；不是物理断言。",
+    "method": "书面声明格式 → 合法性检验 → 既有协议无回归 → 预算唯一化与负对照 → 残余收口",
+    "computations": {
+      "probes": [
+        {
+          "id": "N1",
+          "interface": "LOCAL-PROTO-04 P4.1 节点=点格式合法性",
+          "records": [
+            {
+              "graph": "P3",
+              "legs": 4,
+              "points": 3,
+              "partition_well_defined": true,
+              "distinct_point_endpoints": true
+            },
+            {
+              "graph": "P4",
+              "legs": 6,
+              "points": 4,
+              "partition_well_defined": true,
+              "distinct_point_endpoints": true
+            },
+            {
+              "graph": "C4",
+              "legs": 8,
+              "points": 4,
+              "partition_well_defined": true,
+              "distinct_point_endpoints": true
+            },
+            {
+              "graph": "K3",
+              "legs": 6,
+              "points": 3,
+              "partition_well_defined": true,
+              "distinct_point_endpoints": true
+            },
+            {
+              "graph": "K1_3",
+              "legs": 6,
+              "points": 4,
+              "partition_well_defined": true,
+              "distinct_point_endpoints": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "N2",
+          "interface": "LOCAL-PROTO-04 前置兼容：NORM-PROTO-03 三定理不受影响",
+          "reused_probe": "generalized_two_error_interface.probe_g_b2_normalization_fixed",
+          "b2_passed": true,
+          "graph_count": 5,
+          "passed": true
+        },
+        {
+          "id": "N3",
+          "interface": "P4 下分组预算唯一化 + C(v) 一阶量 / χ 二阶配对容量分离声明",
+          "records": [
+            {
+              "graph": "P3",
+              "chi_node_budget": 1,
+              "allowed_budgets": [
+                1
+              ],
+              "budget_unique": true,
+              "per_node": [
+                {
+                  "node": 0,
+                  "degree": 1,
+                  "C_v": "1/2",
+                  "chi_node_v": 0,
+                  "chi_over_C": "0"
+                },
+                {
+                  "node": 1,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                },
+                {
+                  "node": 2,
+                  "degree": 1,
+                  "C_v": "1/2",
+                  "chi_node_v": 0,
+                  "chi_over_C": "0"
+                }
+              ]
+            },
+            {
+              "graph": "P4",
+              "chi_node_budget": 2,
+              "allowed_budgets": [
+                2
+              ],
+              "budget_unique": true,
+              "per_node": [
+                {
+                  "node": 0,
+                  "degree": 1,
+                  "C_v": "1/2",
+                  "chi_node_v": 0,
+                  "chi_over_C": "0"
+                },
+                {
+                  "node": 1,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                },
+                {
+                  "node": 2,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                },
+                {
+                  "node": 3,
+                  "degree": 1,
+                  "C_v": "1/2",
+                  "chi_node_v": 0,
+                  "chi_over_C": "0"
+                }
+              ]
+            },
+            {
+              "graph": "C4",
+              "chi_node_budget": 4,
+              "allowed_budgets": [
+                4
+              ],
+              "budget_unique": true,
+              "per_node": [
+                {
+                  "node": 0,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                },
+                {
+                  "node": 1,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                },
+                {
+                  "node": 2,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                },
+                {
+                  "node": 3,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                }
+              ]
+            },
+            {
+              "graph": "K3",
+              "chi_node_budget": 3,
+              "allowed_budgets": [
+                3
+              ],
+              "budget_unique": true,
+              "per_node": [
+                {
+                  "node": 0,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                },
+                {
+                  "node": 1,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                },
+                {
+                  "node": 2,
+                  "degree": 2,
+                  "C_v": "1",
+                  "chi_node_v": 1,
+                  "chi_over_C": "1"
+                }
+              ]
+            },
+            {
+              "graph": "K1_3",
+              "chi_node_budget": 3,
+              "allowed_budgets": [
+                3
+              ],
+              "budget_unique": true,
+              "per_node": [
+                {
+                  "node": 0,
+                  "degree": 3,
+                  "C_v": "3/2",
+                  "chi_node_v": 3,
+                  "chi_over_C": "2"
+                },
+                {
+                  "node": 1,
+                  "degree": 1,
+                  "C_v": "1/2",
+                  "chi_node_v": 0,
+                  "chi_over_C": "0"
+                },
+                {
+                  "node": 2,
+                  "degree": 1,
+                  "C_v": "1/2",
+                  "chi_node_v": 0,
+                  "chi_over_C": "0"
+                },
+                {
+                  "node": 3,
+                  "degree": 1,
+                  "C_v": "1/2",
+                  "chi_node_v": 0,
+                  "chi_over_C": "0"
+                }
+              ]
+            }
+          ],
+          "k_complete_ratio_records": [
+            {
+              "n": 3,
+              "C_v": "1",
+              "chi_node_v": 1,
+              "chi_over_C": "1",
+              "matches_n_minus_2": true
+            },
+            {
+              "n": 4,
+              "C_v": "3/2",
+              "chi_node_v": 3,
+              "chi_over_C": "2",
+              "matches_n_minus_2": true
+            },
+            {
+              "n": 6,
+              "C_v": "5/2",
+              "chi_node_v": 10,
+              "chi_over_C": "4",
+              "matches_n_minus_2": true
+            },
+            {
+              "n": 8,
+              "C_v": "7/2",
+              "chi_node_v": 21,
+              "chi_over_C": "6",
+              "matches_n_minus_2": true
+            },
+            {
+              "n": 12,
+              "C_v": "11/2",
+              "chi_node_v": 55,
+              "chi_over_C": "10",
+              "matches_n_minus_2": true
+            }
+          ],
+          "declaration": "C(v)=δ_1 deg_w(v) 统计异点直接关联的一阶数量；χ_node=Σ_v C(deg(v),2) 统计同点可收缩腿对数。二者不同量纲语义，不得互推。",
+          "passed": true
+        },
+        {
+          "id": "N4",
+          "interface": "负对照：被 P4 排除的层点读法仍非图不变量",
+          "graph": "K1_3",
+          "excluded_P3_root_center_0": 6,
+          "excluded_P3_root_leaf_1": 4,
+          "excluded_reading_root_dependent": true,
+          "P4_node_pointed_budget": 3,
+          "P4_root_independent": true,
+          "passed": true
+        },
+        {
+          "id": "N5",
+          "interface": "边界复核：P4 固定点分组但不恢复二体割秩的区分力",
+          "reused_probe": "interface_deconstruction.probe_a_cut_blindness",
+          "da_passed": true,
+          "cut_ranks_constant": true,
+          "price_gap_first": -0.877444,
+          "price_gap_last": 1.133872,
+          "gap_flips_positive": true,
+          "RESIDUE_CUT_01_still_open": true,
+          "passed": true
+        }
+      ],
+      "passed": 5,
+      "total": 5,
+      "ok": true
+    },
+    "selftest": {
+      "cases": [
+        {
+          "id": "P1_five_recomputations_pass",
+          "description": "N1–N5 五项复算全部通过",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "P2_partition_well_defined",
+          "description": "node-pointed 点集格式在 5 图上均为良定义划分且边两端异点",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "P3_norm_proto_no_regression",
+          "description": "NORM-PROTO-03 的 G-B2 谱复算无回归",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "P4_budget_unique",
+          "description": "P4 下每图仅保留唯一合法分组预算 χ_node",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "P5_first_vs_second_order",
+          "description": "K_n 上 χ_node / C(v) = n−2（一阶度 vs 二阶容量，不互推）",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "P6_excluded_reading_unstable",
+          "description": "负对照：被排除的层点读法仍随 root 漂移（6 vs 4）",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "P7_cut_blindness_still_open",
+          "description": "P4 不收口 RESIDUE-CUT-01（D-A 价格差仍由负翻正）",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "P8_residue_fields_complete",
+          "description": "RESIDUE-LOCAL-01 收口卡含 Reconciled/L1/外部未收讫",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "P9_receipt_tamper_detected",
+          "description": "篡改 core 后 core_sha256 校验报 TAMPER",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      ],
+      "passed": 9,
+      "total": 9,
+      "ok": true
+    },
+    "residues": [
+      {
+        "residue_id": "RESIDUE-LOCAL-01",
+        "interface": "TOE framework/03 §1.1.3 因果邻域、framework/06 §1.1.1 层化、MATH_PHYSICS_WORLDVIEW §2.2/§3.2",
+        "claimed_class": "「点」直观自明 → 局域性 = 必须声明的 leg→point 分组格式",
+        "correct_class": "局域性 = 必须声明的 leg→point 分组格式（LOCAL-PROTO-04 节点=点）",
+        "must_fail_sentence": "不声明 leg→point 分组即可由 TOE 因果邻域或层化原语唯一确定局域更新与收缩律",
+        "verdict": "Reconciled(LOCAL-PROTO-04 格式已书面声明)",
+        "level": "L1",
+        "receiptConfirmed": false,
+        "eligible_to_promote": false,
+        "free_parameters": [
+          "point assignment (fixed: node)",
+          "leg dimension d",
+          "node degree"
+        ],
+        "break_tag": "RESOLVED_INTERNALLY(N1 划分合法、N2 三定理无回归、N3 预算唯一、N4 排除读法不稳定、N5 不触及割秩盲区)",
+        "unlock_conditions": [
+          "外部收讫 LOCAL-PROTO-04 的格式声明",
+          "若改采边点或层点格式，须另立协议并重新复算所有受影响条款",
+          "RESIDUE-CUT-01 与 RESIDUE-ADELIC-01 仍独立悬置，不得借本条收口连带升级"
+        ]
+      }
+    ]
+  },
+  "core_sha256": "8ff3ea268c99e4bbc71957498974a8bfdfb7ab8785536864283327f9cebebc3e",
+  "ok": true
+}

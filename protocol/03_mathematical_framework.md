@@ -75,6 +75,13 @@ $$\delta(u,v) = \frac{1}{1 + d_G(u,v)^2}$$
 
 > **历史缺陷登记**：本框架早期文本在定义 1.2.1 取 $\delta_1=1/2$ 的同时，于定理 1.3.2/1.3.3/1.3.4 使用了纯权重 $D,L$ 而未声明换算因子，导致谱表示给出 $\deg_w(v)$ 而局部定义给出 $\deg_w(v)/2$（严格因子 2）。该不一致由 `RESIDUE-NORM-02` 记录，并已由下述修订的三条定理在明确口径后收口；机器复核见 `framework/generalized_two_error_interface.py` 的 `G-B2`。
 
+**点集格式协议 LOCAL-PROTO-04（leg→point 分组，v2.6 增补；全文见 `framework/LOCAL_PROTO_04.md`）**  
+`NORM-PROTO-03` 固定了 $\delta_1$ 的数值口径，但未固定「哪些 leg 属于同一点」的格式口径；§1.1.3 的因果邻域 $\mathcal N(v)$ 是异点集合，不是等价关系（P3 上 $d_G\le1$ 非传递），故不能充当点划分。本框架固定以下最小格式：
+
+1. **节点 = 点**：点集 $S=\{x_v:v\in V\}$，节点 $v$ 的全部关联腿归属 $x_v$，边 $(u,v)$ 两端腿分属异点 $x_u\neq x_v$；层化空间的层内不同节点仍为不同点，不得把一整个层降格为单个点。
+2. **同点收缩 / 异点外积**：同点两腿可经 $\mathrm{GL}(V_{x_v})$ 收缩 $e_i\otimes e_j\mapsto\delta_{ij}$（系数矩阵可达秩 $d$）；异点两腿只能做外积型标量限制 $M_{ij}=a_ib_j$（秩 $\le1$），$d>1$ 时跨点收缩不可能。
+3. **一阶量 / 二阶容量分离**：$C(v)=\delta_1\deg_w(v)$ 统计异点直接关联的一阶权重和，不改变 §1.3 三定理；同点可收缩腿对数 $\chi_{\rm node}(v)=\binom{\deg(v)}{2}$ 为二阶配对容量（$K_n$ 上 $\chi/C=n-2$），二者不得互推。此协议内部收口 `RESIDUE-LOCAL-01`，机器复核见 `framework/local_proto_04_probe.py`（N1–N5）。
+
 **定理 1.2.2** (连通性度量的物理意义)  
 在因果网络嵌入到物理时空的极限下，连通性度量 $C(v)$ 满足：
 $$C(v) \propto \int_{\mathcal{B}_r(v)} \rho(x) \, d\mu(x)$$

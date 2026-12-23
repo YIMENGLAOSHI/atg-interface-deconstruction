@@ -1,7 +1,7 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v2.5 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v2.6 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
 > **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
@@ -9,7 +9,8 @@
 > **v2.3 增补**：`RESIDUE-NORM-02` 规范化协议修复收口——`framework/03_mathematical_framework.md` 增 `NORM-PROTO-03`（$\delta_1=1/2$，口径 Q/W 换算 $\tilde L=\delta_1 L$）并修订定理 1.3.2/1.3.3/1.3.4；`generalized_two_error_interface.py` 增 `G-B2` 与 U9–U11，演练 4/4、自测 11/11。
 > **v2.4 增补**：`framework/ALPHA_NORMALIZATION_AUDIT.md` 对 `framework/03` §3.2/§5.1 的 $\alpha_{em}$ 公式做口径灵敏度与自由度复核，登记 `RESIDUE-ALPHA-03`（`TARGET_VALUE_BACK_SOLVE`，与 `RESIDUE-BALANCE-01` 同构）；更正 v2.3 注释：口径 Q/W 不改 $\langle C\rangle$，4 倍灵敏度来自衰减核边值 $\delta_1$。
 > **v2.5 增补**：`framework/LOCALITY_PARTITION_AUDIT.md` + `framework/locality_partition_probe.py` 将 §2.1/§2.2 第 2 行 `RESIDUE-LOCAL-01` 从文本判据数值化：同点收缩秩 $d$ vs 异点 $\le1$、因果邻域非等价、$K_{1,3}$ 三分组预算 3/0/6（root=0）或 3/0/4（root=1）、$K_n$ 容量比 $=n-2$ 发散；残余升级为 `Overclaim(GROUPING_UNDERSPECIFIED)`。
-> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）
+> **v2.6 增补**：`framework/LOCAL_PROTO_04.md` + `framework/local_proto_04_probe.py` 以「节点 = 点、同点收缩/异点外积、一阶 $C(v)$ 与二阶 $\chi$ 分离」书面声明格式，内部收口 `RESIDUE-LOCAL-01 → Reconciled(LOCAL-PROTO-04 格式已书面声明)`；复算 N1–N5（5/5、9/9 自测），NORM-PROTO-03 无回归且 `RESIDUE-CUT-01` 仍独立悬置。
+> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）
 
 ---
 
@@ -124,7 +125,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | # | 接口 $\mathcal A$ | 隐含假设 $A$ | 定量判据 / 解构操作 | 残余登记 | 当前状态 |
 |---|---|---|---|---|---|
 | 1 | 割 / 二分割判据（`framework/03`、`cnf_countermodels.py` G1–G3） | 多体结构由全部二体切片决定 | ATG §1.1：三角形 $D_{\{x,w,y\}}(d)$ 与三 wire 和 $U$ 割秩同为 $d$，而 $w(Y)=\tfrac32\log_2 d$ 与 $P(U)\le\log_2(d-1)+\tfrac32\log_2 3$ 的差距 $\to\infty$ | `RESIDUE-CUT-01` 不可二分割的共享索引 | **已解构**（演练 D-A，3/3 明细通过） |
-| 2 | 局域性 / 可联合操作（因果邻域、层化切丛、局域更新） | 「点」与「局域」直观自明 | ATG *Simultaneous adelic comparison* §1.1：同点 leg 可收缩 $e_i\otimes e_j\mapsto\delta_{ij}$（秩 $d$），异点只能得 $a_ib_j$（秩 $\le1$）；积分映射不增几何价格 | `RESIDUE-LOCAL-01` 局域性 = 接口划分本身 | **已量化升级**（演练 L-A/B/C；`Suspended→Overclaim(GROUPING_UNDERSPECIFIED)`） |
+| 2 | 局域性 / 可联合操作（因果邻域、层化切丛、局域更新） | 「点」与「局域」直观自明 | ATG *Simultaneous adelic comparison* §1.1：同点 leg 可收缩 $e_i\otimes e_j\mapsto\delta_{ij}$（秩 $d$），异点只能得 $a_ib_j$（秩 $\le1$）；积分映射不增几何价格 | `RESIDUE-LOCAL-01` 局域性 = 接口划分本身 | **已量化并内部收口**（L-A/B/C → `Overclaim`；`LOCAL-PROTO-04` 固定「节点=点」→ `Reconciled`） |
 | 3 | 精确→近似 / 粗粒化 $\simeq_\varepsilon$（`MATH_PHYSICS_WORLDVIEW` §3.2） | 单一实数容差 $\varepsilon$，复合可逐层累加 | ATG 定理 2.1：$Y=Z+G+E$，$Z\in2^{-b}\mathbb Z$、$G\in2^{q}\mathbb Z$、$\|E\|_F\le\epsilon\|Y\|_F$ ⇒ $R\ge(1-\epsilon^2)r\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}$；且 §2 证明积分割秩不满足直和 soft-max | `RESIDUE-ERR-01` 误差三元组 $(\epsilon,b,q)$ | **已解构**（演练 D-B、D-C） |
 | 4 | 局部—整体 / 乘积公式（`framework/81` Freund–Witten、`framework/100` adelic DT） | 全位置乘积恒等闭合，补齐 p-adic 即完备 | ATG 定理 A.1 / 1.3：$\sum_v n_v(\mathbb E P_v-H)\le\lambda h(T)$；标量才退化为乘积公式 | `RESIDUE-ADELIC-01` 全局高度 = 局部亏损预算 | **已解构**（文本判据） |
 | 5 | 多链汇合 / $\alpha^{-1}\approx137$（`framework/101`） | 三条独立链落在同一数值即降低巧合概率 | ATG *Absolute spectral height* §1.2 平衡条件：质量均摊到共轭并加目标质量后，**任一直线不超过总质量一半** | `RESIDUE-BALANCE-01` 链空间与质量分布未声明 | **降级**（体检见 §4） |
@@ -135,7 +136,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | # | `S` / `T` | `φ` 与函子性 | `I`（双侧可算） | `L`（理由代码） | `T_test=(O,θ,N,decision)` | 接口判定 |
 |---|---|---|---|---|---|---|
 | 1 | `S`=三点张量及其二分割展平；`T`=几何价格泛函 `w/P` | 割展平→秩映射；二体切片保函子性，但**无法表达三点共享索引** | `κ`=割秩（`R_κ`=`=`, `ε=0`，双侧可算且同为 `d`） | `λ`=几何价格 `w(Y)`（L5：靶侧二分割判据无此泛函）；`RESIDUE-CUT-01` | `O`=割秩向量与 `w(Y)-P(U)`；`θ`=`gap>0` 且随 `d` 发散；`N`=`d∈{2..128}`；`decision=fail` → 降级为「仅割秩判据」 | `BREAK(w(Y), 割秩前提)`（D-A） |
-| 2 | `S`=因果邻域/层化切丛；`T`=ATG 点-leg 收缩代数 | 同点 contraction $I_d$（秩 $d$）↔ 异点外积 $ab^{\mathsf T}$（秩 $\le1$）；TOE 侧未指定 leg→point 态射 | `κ`=同点/异点收缩值差 $d-1$ 与可收缩腿对预算（双侧可算） | `λ`=「点」的直观自明性（L3：边界/分组方案依赖；L5：TOE 无点集格式） | `O`=（收缩秩, 分组预算 $\chi$, $C(v)$）；`θ`=邻域关系为等价、分组预算唯一且 $\chi/C$ 不发散；`N`=$d\in\{2..16\}$、P3/P4/C4/K3/K1_3、$K_{3..12}$、`C_{4..8}`；`decision=fail`（P3 非传递、三预算互异、$K_n$ 比值 $n-2$ 发散） | `BREAK(分组格式欠声明, causal_neighborhood 非等价)`（L-A/B/C） |
+| 2 | `S`=因果邻域/层化切丛；`T`=ATG 点-leg 收缩代数 | `LOCAL-PROTO-04` P4.1 固定「节点=点」后：同点 contraction $I_d$（秩 $d$）↔ 异点外积 $ab^{\mathsf T}$（秩 $\le1$） | `κ`=同点/异点收缩值差 $d-1$ 与唯一预算 $\chi_{\rm node}$（双侧可算） | `λ`=一阶 $C(v)$ 与二阶 $\chi$ 的分离声明（L3：历史方案依赖已由 P4.1 排除；L5 已消除） | `O`=（收缩秩, 唯一分组预算 $\chi_{\rm node}$, $C(v)$）；`θ`=P4.1 划分为良定义、$C(v)$ 与 §1.3 三定理无回归、排除读法不稳定；`N`=P3/P4/C4/K3/K1_3、$K_{3..12}$、`C_{4..8}`；`decision=pass`（限 P4.1 声明口径，N1–N5 5/5） | `Reconciled(LOCAL-PROTO-04 格式已书面声明)`（内部收口，L1 外部待收讫） |
 | 3 | `S`=TOE 粗粒化 $R_{s\to t}$；`T`=ATG 双误差算术 $Y=Z+G+E$ | $\simeq_\varepsilon$ ↔ $(\epsilon,b,q)$ 预算；**函子性仅在三元组固定时成立** | `κ`=秩下界与 `b/q`（双侧可算，`ε=0.05`） | `λ`=单一标量 `ε`（L1/L3：丢掉算术分母与同余面） | `O`=定理 2.1 下界；`θ`=`b/q→0` 且实际秩≥下界；`N`=`b∈{0,2,4,8,12,24},q=8`；`decision=pass`（限三元组口径） | 存活（附条件，`RESIDUE-ERR-01`） |
 | 4 | `S`=全位置局部量；`T`=全局高度 `h(T)` | 局部亏损→高度预算；仅标量退化为乘积公式 | `κ`=亏损和 vs `λ·h(T)`（ATG 侧可算，TOE 侧缺 `h(T)` 构造） | `λ`=乘积恒等性（L3：方案依赖；L5：`h(T)` 在 TOE 未定义） | `O`=Σ亏损/高度；`θ`=≤λ；`N`=文本判据；`decision=untested` | 未建成（`RESIDUE-ADELIC-01`） |
 | 5 | `S`=三链数值汇合；`T`=ATG 平衡条件质量分布 | `φ` 缺：无链空间枚举、先验与均摊规则 | `κ`=链空间质量占比（ATG 侧可算，TOE 侧未定义） | `λ`=「三链独立」前提（L3：按目标 137 事后选取） | `O`=`p_max` 与均摊占比；`θ`=任一直线≤总质量 1/2；`N`=链空间未给出；`decision=fail` → 降级 L1 | `BREAK(平衡条件, 先验缺失)`（§4） |
@@ -230,7 +231,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 |---|---|---|---|---|
 | `RESIDUE-CUT-01` | 二分割完备 → 仅割秩判据 | 「任意三点共享索引的区分信息可由全部二体切片恢复」→ 现假（D-A 割秩恒 `d`） | `Overclaim` / L1 | `false`：须给出非二体可分解的不变量构造且外部收讫 |
 | `RESIDUE-ERR-01` | 单一 `ε` 粗粒化 → 三元组 `(ε,b,q)` | 「固定 `ε` 即可保证逐层粗粒化的秩下界不塌缩」→ 现假（D-C：`b/q=3` 时下界 7.910→1.977） | `Overclaim` / L1 | `false`：须给出 `b/q→0` 的算术稳定性条款与外部收讫 |
-| `RESIDUE-LOCAL-01` | 「点」直观自明 → 局域性 = 必须声明的 leg→point 分组格式 | 「不声明 leg→point 分组即可由 TOE 因果邻域或层化原语唯一确定局域更新与收缩律」→ 现假（L-A 秩 $d$ vs $\le1$；L-B P3 非传递、$K_{1,3}$ 预算 3/0/6 或 3/0/4；L-C $K_n$ 容量比 $n-2$ 发散） | `Overclaim(GROUPING_UNDERSPECIFIED)` / L1 | `false`：须三项合取（明定 leg→point 分组与收缩/外积律、给出 `LOCAL-PROTO-04` 并复算受影响局域更新、外部收讫） |
+| `RESIDUE-LOCAL-01` | 「点」直观自明 → 局域性 = 必须声明的 leg→point 分组格式 | 「不声明 leg→point 分组即可由 TOE 因果邻域或层化原语唯一确定局域更新与收缩律」→ 现假（L-A/B/C）；现已由 `LOCAL-PROTO-04` 书面声明格式并复算（N1–N5 5/5） | `Reconciled(LOCAL-PROTO-04 格式已书面声明)` / L1 | `false`：内部前两项已完成，仍须外部收讫；`RESIDUE-CUT-01` 与 `RESIDUE-ADELIC-01` 独立悬置，不得连带升级 |
 | `RESIDUE-ADELIC-01` | 全位置乘积闭合 → 高度亏损预算 | 「TOE 已有可计算的全局 `h(T)` 使局部亏损闭合」→ 现缺构造 | `Suspended` / L1 | `false` |
 | `RESIDUE-SPEC-01` | 谱量归一化无关 → 协议依赖 | 「同一不变量的优劣排序在平衡分位与 kmeans 码本下一致」→ 现假（C-011：λ₂ 0.609 vs TRANS 0.592；kmeans 反超 0.619 vs 0.632） | `Reconciled`（附条件） / L1 | 条件满足即存活：报告（泛函, 规范化协议, 误差模型）三元组 |
 
@@ -256,6 +257,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 - `03_mathematical_framework.md`：`NORM-PROTO-03` 落地原文（§1.2 规范化协议与 §1.3 三定理修订），§5.1 定理 5.1.2 的口径责任归因已更正为衰减核边值 $\delta_1$，数值预言力由 `RESIDUE-ALPHA-03` 登记；
 - `ALPHA_NORMALIZATION_AUDIT.md`：§3.2/§5.1 的 $\alpha_{em}$ 灵敏度、自由度与量纲审计，登记 `RESIDUE-ALPHA-03`；
 - `LOCALITY_PARTITION_AUDIT.md`：ATG §1.1 点分组律的数值化与 TOE 局域原语裁决，配套 `locality_partition_probe.py`，将 `RESIDUE-LOCAL-01` 由文本判据升级为定量 `Overclaim`；
+- `LOCAL_PROTO_04.md`：以 P4.1–P4.4 书面声明「节点=点、同点收缩/异点外积、一阶 $C(v)$ 与二阶 $\chi$ 分离」，内部收口 `RESIDUE-LOCAL-01`，配套 `local_proto_04_probe.py`（N1–N5 5/5）并同步 `MATH_PHYSICS_WORLDVIEW_2026.md` §3.2；
 - `CNF_RESTRUCTURING_2026.md`：D-协议是其「定点问题与基线 → 最弱抽象 → 判别实验」在**数学接口层**的延伸；
 - `MATH_PHYSICS_WORLDVIEW_2026.md` 结论 10/12：一般理论走接口联邦，统一理论走接口解构，二者不冲突；
 - `VERIFICATION_PROTOCOL.md`：本清单的「降级 / 悬置」判定动词显式锚定 L1–L4；
