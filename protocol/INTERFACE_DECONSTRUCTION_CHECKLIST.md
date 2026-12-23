@@ -1,0 +1,238 @@
+# 接口解构清单：统一理论的数学接口审查协议
+
+> **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
+> **版本**：v2.0 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
+> **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
+> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、7/7 自测对照通过、确定性 `core_sha256` 回执）
+
+---
+
+## 1. 协议定义（D-协议 v2.0）
+
+### 1.1 适用边界
+
+| 理论类型 | 进入 TOE 的方式 | 为什么 |
+|---|---|---|
+| 一般数学理论 | 基础强化 + 接口对接 + 不认领结论 | TOE 与该理论外部分离，存在可定义边界 |
+| **统一数学理论** | **接口解构** | 统一理论的宣称对象就是接口本身；无外部立足点可「使用」他者 |
+
+D-协议只作用于 TOE **自身已经在使用**的数学接口，不用于判定外部成果归属，不把 ATG 的定理写成 TOE 的成果。关系标记沿用 `research-os/TOE-MAPPING.md`：`DERIVATION` / `STRUCTURAL_ANALOGY` / `METAPHOR`（**METAPHOR 不得作为立项或推导依据**）。
+
+### 1.2 接口的六元组（对齐 CDSI 定义 1）
+
+任何待审接口写成
+$$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
+其中：
+
+| 分量 | 必须写出的内容 | 禁止 |
+|---|---|---|
+| `S` 源结构 | 对象定义、态射、复合与单位（具体范畴或有限描述的具体结构） | 只写「网络」「因果邻域」等名称 |
+| `T` 靶结构 | 同上 | 只写「TOE 框架」「CNF」等名称 |
+| `φ` 映射 | `Ob(S)→Ob(T)` 与 `Hom(S)→Hom(T)`，验 `φ(id_x)=id_{φ(x)}`、`φ(g∘f)=φ(g)∘φ(f)`；若只到等价，须声明等价关系 | 只给对象级对应而不验函子性 |
+| `I` 不变量 | 每个 `κ∈I` **两侧都可计算**，附关系 `R_κ∈{=,≤,≥,∝}` 与容差 `ε_κ` | 只在一侧可算的量进 `I`（应进 `L`） |
+| `L` 损失 | `λ=(名称, 理由代码, 影响的不变量)`，理由仅限于 §1.4 五类 | 无书面理由的「损失」 |
+| `T_test` 检验 | `(O, θ, N, decision)`，`O` 可执行观测量、`θ` 数值阈值、`N` 样本/尺度、`decision∈{pass,fail,untested}`；`fail` 必须写明降级到哪一档 | 「定性符合」；不接受无阈值的判定 |
+
+**接口成立四条件**（对齐 CDSI 定义 2）：
+1. `φ` 满足函子性（严格或按已声明的等价）；
+2. 对每个 `κ∈I`，`R_κ(κ_S(x), κ_T(φ(x)))` 在 `ε_κ` 内成立；
+3. `L` 中每一项都有 §1.4 的书面理由；
+4. `T_test` 已执行且未失败，或明确标注 `untested`。
+
+**四条缺一，接口记为「未建成」**。只满足「有映射、无不变量」的不是接口。
+
+**反例（词面相似不构成接口）**：MERA 约化密度矩阵的 `S_ent(A)=−Trρ_A logρ_A` 与黑洞视界 `S_BH=Area(∂)/4G` 都叫「熵」，但 `φ:|ψ⟩↦(M,g)` 未定义、`I=∅`，故按定义 1 未建成。ATG 的 `SYLVA_TensorNetwork`、`SYLVA_AdelicGeometry` 与 ATG 张量/adelic 内容的同名平行同理。
+
+### 1.3 解构算子（三步）
+
+对 $\mathcal A$ 施行三步解构：
+
+1. **拆假设**：把隐含假设集 $A$（可分解性、分组方式、误差口径、局域—整体闭合律）逐条显化，禁止用「层」「谱」「信息」「熵」「阿代尔」等词填平；
+2. **给定量判据**：用 `T_test=(O,θ,N,decision)` 给出使接口失效的可计算量或可判定条件，并写出**必然失败句**（见 §4.1）；
+3. **登记残余**：把 `φ` 不保持、`I` 双侧不可算或组合律链断的结构登记为 `RESIDUE-<接口>-<编号>`（BP 格式见 §4.1），作为下一步研究对象，而不是当作已解决问题。
+
+判定动词沿用 `VERIFICATION_PROTOCOL.md` 的四级（排除 / 存活 / 降级 / 悬置），并锚定置信度级别；**「解构」不是否定特殊模型中的对应，而是撤销全称接口宣称**。
+
+### 1.4 损失的五类合法理由
+
+`L` 中每条理由必须落入下列五类之一，否则不得写为损失（而应视为接口未建成）：
+
+| 代码 | 理由 | 含义 |
+|---|---|---|
+| L1 | 维数不匹配 | `S` 有量纲而 `T` 无量纲（或反之） |
+| L2 | 信息丢弃 | `φ` 非单射，多个 `S` 对象映到同一 `T` 对象 |
+| L3 | 边界/方案依赖 | 量依赖边界条件或重整化方案，`T` 无对应结构 |
+| L4 | 规范冗余 | `S` 的冗余描述在 `T` 无对应等价类 |
+| L5 | 靶侧未定义 | `T` 根本没有该量的定义 |
+
+### 1.5 组合律与链断（对齐 CDSI §3）
+
+设 $\mathcal A_1=(S_1,T_1,\varphi_1,I_1,L_1,T_1)$、$\mathcal A_2=(S_2,T_2,\varphi_2,I_2,L_2,T_2)$，且 $T_1=S_2$（或已声明等价）：
+
+- **类型对齐**：`A1.T == A2.S`，否则立即 `BREAK("type")`；
+- **链断**：若存在 `λ∈L1` 与 `κ∈I2` 使 `λ∈Pre(κ)`（`κ` 的计算前提需要 `λ`），立即返回 `BREAK(κ, λ)`，**不得用「近似成立」绕过**；
+- **不变量传递**：`κ` 可传当且仅当 `κ∈I1∩I2`（同一泛函且定义域对齐）、`κ∉L1`、`κ∉Pre(I2)` 禁用集；容差累加 `ε_comp(κ) ≤ ε1(κ)+ε2(κ)`，关系 `R_κ` 只能保持或减弱（`=` 可降为 `≤`，不可反向）；
+- **损失累积**：`L_comp = φ2(L1) ∪ L2 ∪ L_new`，`L_new` 由 `φ2` 在 `im(φ1)` 上的非单射产生（理由代码 L2）；
+- **三态裁决**：`BREAK(κ,λ)` 链断 / `UNTESTED(I,L)` 组合未验证 / `OK(I,L)` 且全部 `ε_comp` 在阈值内才算组合接口成立。
+
+### 1.6 冲突检测与禁止并列（对齐 CDSI §4）
+
+同一对 `(S,T)` 上两条接口 `A`、`B`，若存在 `κ∈I_A∩I_B` 而 `R_A(κ)` 与 `R_B(κ)` 在各自容差内不能同时成立，判冲突。处理：
+
+1. 计算可检验性分数 `Q(A)∈{0,1,2,3,4}`：有可执行 `O` / 有数值 `θ` / 有明确 `N` / `T_test` 已实际执行，各 +1；
+2. 保留 `Q` 高者；同分取 `ε` 小者；仍同判「未决」，两条都不得写入结论；
+3. 记录失效方的字段级理由（`φ` 非函子 / `κ` 靶侧未定义 / `T_test` 不可执行 / 数值超差）。
+
+**禁止做法**：两条都保留、用「不同视角」并列；冲突未决时相关不变量不得进入汇总表。
+
+### 1.7 二阶可证伪与规范化协议三元组
+
+- **已知答案对照**：探测器须附 ≥7 条已知答案自测（含负对照与篡改检测），任一失败即门禁不通过；每次误报/漏报固化为新对照（源自 `seam-audit/docs/THEORY.md` §5）。
+- **确定性回执**：`报告 = f(输入字节集, 探测器版本, 判定参数)`；`core_sha256 = sha256(canonical_json(core))`，`core` 不含时间戳/路径/命令行，后者仅入外层信封；改任一参数或结果即报 `TAMPER`。
+- **三元组强制**（源自 C-009 / C-011）：凡比较不变量、保持率或容量声明，必须同时报 **（泛函, 规范化协议, 误差模型）**；跨规范化协议比大小无效。ATG 的 soft-max / 直和法则即规范化协议，不是不变量本身的性质。
+- **口径边界**（源自 `garden-cases` C3/C5）：文本层观察 ≠ Lean kernel 依赖事实；引述定理原文必须逐字复制，不得凭记忆改写；仪器误差与负对照须显式声明。
+
+---
+
+## 2. 六道已有接口的解构清单
+
+### 2.1 摘要（保留 v1.0 锚点）
+
+| # | 接口 $\mathcal A$ | 隐含假设 $A$ | 定量判据 / 解构操作 | 残余登记 | 当前状态 |
+|---|---|---|---|---|---|
+| 1 | 割 / 二分割判据（`framework/03`、`cnf_countermodels.py` G1–G3） | 多体结构由全部二体切片决定 | ATG §1.1：三角形 $D_{\{x,w,y\}}(d)$ 与三 wire 和 $U$ 割秩同为 $d$，而 $w(Y)=\tfrac32\log_2 d$ 与 $P(U)\le\log_2(d-1)+\tfrac32\log_2 3$ 的差距 $\to\infty$ | `RESIDUE-CUT-01` 不可二分割的共享索引 | **已解构**（演练 D-A，3/3 明细通过） |
+| 2 | 局域性 / 可联合操作（因果邻域、层化切丛、局域更新） | 「点」与「局域」直观自明 | ATG *Simultaneous adelic comparison* §1.1：同点 leg 可收缩 $e_i\otimes e_j\mapsto\delta_{ij}$，异点只能得 $a_ib_j$；积分映射不增几何价格 | `RESIDUE-LOCAL-01` 局域性 = 接口划分本身 | **已解构**（文本判据） |
+| 3 | 精确→近似 / 粗粒化 $\simeq_\varepsilon$（`MATH_PHYSICS_WORLDVIEW` §3.2） | 单一实数容差 $\varepsilon$，复合可逐层累加 | ATG 定理 2.1：$Y=Z+G+E$，$Z\in2^{-b}\mathbb Z$、$G\in2^{q}\mathbb Z$、$\|E\|_F\le\epsilon\|Y\|_F$ ⇒ $R\ge(1-\epsilon^2)r\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}$；且 §2 证明积分割秩不满足直和 soft-max | `RESIDUE-ERR-01` 误差三元组 $(\epsilon,b,q)$ | **已解构**（演练 D-B、D-C） |
+| 4 | 局部—整体 / 乘积公式（`framework/81` Freund–Witten、`framework/100` adelic DT） | 全位置乘积恒等闭合，补齐 p-adic 即完备 | ATG 定理 A.1 / 1.3：$\sum_v n_v(\mathbb E P_v-H)\le\lambda h(T)$；标量才退化为乘积公式 | `RESIDUE-ADELIC-01` 全局高度 = 局部亏损预算 | **已解构**（文本判据） |
+| 5 | 多链汇合 / $\alpha^{-1}\approx137$（`framework/101`） | 三条独立链落在同一数值即降低巧合概率 | ATG *Absolute spectral height* §1.2 平衡条件：质量均摊到共轭并加目标质量后，**任一直线不超过总质量一半** | `RESIDUE-BALANCE-01` 链空间与质量分布未声明 | **降级**（体检见 §4） |
+| 6 | 谱不变量（`framework/03` $C(v)$、谱三元组、`degeneracy-phase-study`） | 谱量对归一化、码本、分组不敏感 | ATG §3 要求完备测地 CAT(0)、点位正齐次 1 次、直和 soft-max；我方已实测 $\lambda_2$ 仅在平衡码本下最优 | `RESIDUE-SPEC-01` 谱判别力依赖规范化协议 | **存活（附条件）**：须声明齐次性与直和法则 |
+
+### 2.2 六元组字段级回填（R1）
+
+| # | `S` / `T` | `φ` 与函子性 | `I`（双侧可算） | `L`（理由代码） | `T_test=(O,θ,N,decision)` | 接口判定 |
+|---|---|---|---|---|---|---|
+| 1 | `S`=三点张量及其二分割展平；`T`=几何价格泛函 `w/P` | 割展平→秩映射；二体切片保函子性，但**无法表达三点共享索引** | `κ`=割秩（`R_κ`=`=`, `ε=0`，双侧可算且同为 `d`） | `λ`=几何价格 `w(Y)`（L5：靶侧二分割判据无此泛函）；`RESIDUE-CUT-01` | `O`=割秩向量与 `w(Y)-P(U)`；`θ`=`gap>0` 且随 `d` 发散；`N`=`d∈{2..128}`；`decision=fail` → 降级为「仅割秩判据」 | `BREAK(w(Y), 割秩前提)`（D-A） |
+| 2 | `S`=因果邻域/层化切丛；`T`=ATG 点-leg 收缩代数 | 同点 leg 内积 ↔ 异点外积；未提供 TOE 侧态射 | `κ`=同点收缩是否归零（文本判据，未数值化） | `λ`=「点」的直观自明性（L3：边界/分组方案依赖） | `O`=同点/异点 leg 分组表；`θ`=收缩律逐条成立；`N`=文本枚举；`decision=untested`（数值待补） | 未建成（文本判据，标 `RESIDUE-LOCAL-01`） |
+| 3 | `S`=TOE 粗粒化 $R_{s\to t}$；`T`=ATG 双误差算术 $Y=Z+G+E$ | $\simeq_\varepsilon$ ↔ $(\epsilon,b,q)$ 预算；**函子性仅在三元组固定时成立** | `κ`=秩下界与 `b/q`（双侧可算，`ε=0.05`） | `λ`=单一标量 `ε`（L1/L3：丢掉算术分母与同余面） | `O`=定理 2.1 下界；`θ`=`b/q→0` 且实际秩≥下界；`N`=`b∈{0,2,4,8,12,24},q=8`；`decision=pass`（限三元组口径） | 存活（附条件，`RESIDUE-ERR-01`） |
+| 4 | `S`=全位置局部量；`T`=全局高度 `h(T)` | 局部亏损→高度预算；仅标量退化为乘积公式 | `κ`=亏损和 vs `λ·h(T)`（ATG 侧可算，TOE 侧缺 `h(T)` 构造） | `λ`=乘积恒等性（L3：方案依赖；L5：`h(T)` 在 TOE 未定义） | `O`=Σ亏损/高度；`θ`=≤λ；`N`=文本判据；`decision=untested` | 未建成（`RESIDUE-ADELIC-01`） |
+| 5 | `S`=三链数值汇合；`T`=ATG 平衡条件质量分布 | `φ` 缺：无链空间枚举、先验与均摊规则 | `κ`=链空间质量占比（ATG 侧可算，TOE 侧未定义） | `λ`=「三链独立」前提（L3：按目标 137 事后选取） | `O`=`p_max` 与均摊占比；`θ`=任一直线≤总质量 1/2；`N`=链空间未给出；`decision=fail` → 降级 L1 | `BREAK(平衡条件, 先验缺失)`（§4） |
+| 6 | `S`=图拉普拉斯谱；`T`=谱不变量/码本保持率 | 归一化协议 `φ` 必须与码本方法一并声明 | `κ`=`λ₂`、TRANS 保持率（附规范化协议后双侧可算） | `λ`=「最优不变量」跨码本排序（L3：码本方法依赖） | `O`=（不变量, 码本方法, 种子）三元组；`θ`=`effective_K==K` 且 `net_gain≥0.05`；`N`=1044 图、K=4；`decision=pass`（附条件） | 存活（附条件，`RESIDUE-SPEC-01`） |
+
+---
+
+## 3. 可执行演练结果（D-A / D-B / D-C）
+
+运行 `python framework/interface_deconstruction.py --selftest --json framework/interface_deconstruction_results.json`，**3/3 演练通过、7/7 自测对照通过**，并输出确定性 `core_sha256` 回执；`--verify-receipt` 可独立重算并检出 `TAMPER`。
+
+### D-A：多体割秩盲区
+对 $d\in\{2,3,4,8,16,32,64,128\}$，三个非平凡割的展平秩在 $Y$ 与 $U$ 上**全部相等**且等于 $d$；而 ATG 上界给出的价格差 $w(Y)-P(U)_{\max}$ 随 $d$ 由 $-0.877$（$d=2$）翻正并增至 $+1.134$（$d=128$）。
+> 结论：任何只检验二分割的判据，对三点共享索引是**系统性假阴性**；这与 `cnf_countermodels.py` G1–G3 的裸图自同构盲区同构。
+> 组合律标注：`BREAK(w(Y), 割秩前提)`；`I=割秩`、`L=几何价格(L5)`、`T_test.decision=fail`。
+
+### D-B：复合律失效（精确层，尚无误差）
+对线上 $0,1,2$ 的两条 wire 直和，ATG 高斯割积分给出 $2\log_2(d+1)$，而「较大者 + $\Delta(S)$」为 $\log_2 d+2$；超限量从 $d=2$ 的 $0.170$ 增至 $d=64$ 的 $4.045$，无界增长。
+> 结论：不能先逐点积分再取 max；必须换成对直和按 soft-max 相加的谱泛函。TOE 的 $R_{t\to u}\circ R_{s\to t}\simeq_\varepsilon R_{s\to u}$ 若只配单一 $\varepsilon$，在精确层就已缺少算术校正。
+> 组合律标注：`BREAK(soft-max 不变量, 单一 ε 复合)`；`ε_comp` 不可用常数 `ε` 封顶。
+
+### D-C：双误差预算（定理 2.1 数值体检）
+固定 $r=8,\ \epsilon=0.05,\ q=8$，只改变分母比特 $b$：
+
+| $b/q$ | 0 | 0.25 | 0.5 | 1.0 | 1.5 | 3.0 |
+|---|---|---|---|---|---|---|
+| 定理 2.1 秩下界 | 7.910 | 6.328 | 5.273 | 3.955 | 3.164 | 1.977 |
+
+全部下界均被实际秩 $8$ 满足；**同样的范数误差 $\epsilon$ 下，$b/q$ 决定秩下界是否塌缩**。
+> 结论：粗粒化误差须写成三元组 $(\epsilon,b,q)$，并附加 $b/q\to0$ 的稳定性条件。这是对 `CNF_RESTRUCTURING` §3.2「误差消失」风险的定量版本，并落实 C-009/C-011 的三元组报告纪律。
+
+---
+
+## 4. 残余登记（R2：接入断点/killtest 格式）
+
+### 4.1 登记字段（对齐 `evidence-schema/docs/11-breakpoint-registry.md` 与 `scale-origination-killtest`）
+
+每条 `RESIDUE-*` 必须给出：
+
+| 字段 | 含义 |
+|---|---|
+| `residue_id` / `interface` | 残余编号与所属接口 |
+| `claim` / `claimed_class → correct_class` | 被审原话主张与经核查应属本体类 |
+| `file + ref_lines` | 可复核位置（原文摘录不改写） |
+| `free_parameters` | 该「推导」实际依赖的自由参数/未声明对象 |
+| `must_fail_sentence` | 若主张成立则必为真、但可被证伪的一句；**写不出即不许进入 Metric 档** |
+| `loss_entries` | `λ=(名称, L1–L5 理由代码, 影响的不变量)` |
+| `break_tag` | 组合律结果 `BREAK(κ,λ)` / `UNTESTED` / `OK` |
+| `verdict` | `Suspended` / `Circular-Pending` / `Overclaim` / `Misplaced` / `Reconciled` |
+| `level` | 五级证据量表中的真实落点（**不得越级**；`machine_checked` 永不自动跳 `externally_validated`） |
+| `eligible_to_promote` | 可计算解锁判据；为 `false` 时禁止升档 |
+| `receiptConfirmed` | 外部收讫人 ≠ 作者；无确认即默认 `suspended` |
+
+三条硬规则沿用 BP 登记：**降档不删除**（取消「第一性/定理/必然」措辞，不删原结论）、**Circular-Pending**（从 A 推出 A 中已含之物）、**去自相关**（复用自身拟合参数不算独立验证）。
+
+### 4.2 `RESIDUE-BALANCE-01` 完整登记卡（对 `framework/101` 三链汇合）
+
+**待审接口**：辛几何 CS 层级 $n_{\rm CS}=137$、NCG η 谱流 $137.036$、Adelic 素数截断 $p_{\max}=137$ 三链汇合，文本称「巧合概率压到不可能」。
+
+**解构步骤**：
+1. **拆假设**：「三条独立链」隐含「存在已枚举的候选链空间、各链质量有归一化分布、且三条链不是按目标值 $137$ 事后选取」；
+2. **定量判据**：ATG 绝对谱高度要求分布质量满足平衡条件（任一直线承载质量 ≤ 总量一半），且全局比较以高度（而非三条数值的接近）作为总预算；
+3. **核对文本**：
+   - `framework/101` 未给出链空间枚举、先验权重或共轭均摊规则；
+   - $p_{\max}=137$ 与 $n_{\rm CS}=137$ 直接取目标整数值，且文本自承「链 3 的预测：若 p-adic DT 理论成熟，可计算 $c_p$ 与 $\delta_{\mathbb R}$」——分数部分属待拟合，非独立推导；
+   - 文本以「APS 指标定理 / Connes 循环上同调 / Bhatt–Scholze 棱镜上同调」证明三链「数学等价」，但这些是关于不同上同调理论存在性的定理，**不蕴含数值同等于 137**；这正是 `CNF_RESTRUCTURING` §2.3 警告的「名词互相推出」结构；
+   - `framework/100` 已自标 p-adic 虚拟基本类严格构造尚未完成、定理 81.1 为推测性骨架，`framework/101` 自标 DRAFT 与「不自称数学证明」；
+   - 与 research-os 的 C-012 选择偏倚猜想同构：样本级「三条链吻合」不能升格为全空间低巧合概率。
+
+**登记卡**：
+
+| 字段 | 值 |
+|---|---|
+| `residue_id` | `RESIDUE-BALANCE-01` |
+| `claim` | 三条独立链汇合把 $\alpha^{-1}=137$ 的巧合概率压到不可能 |
+| `claimed_class → correct_class` | `DERIVATION/Metric` → `Indicator`（数值汇合线索） |
+| `file + ref_lines` | `framework/101_fine_structure_constant_derivation.md`（三链汇合与 137 取目标值段）；`framework/100_padic_adelic_to_toe_bridge.md`（推测性骨架自述） |
+| `free_parameters` | 候选链空间 $\mathcal C$、先验权重 $\pi$、共轭均摊规则 $m$、$p_{\max}$ 与 $n_{\rm CS}$ 的事后取整数 |
+| `must_fail_sentence` | 「不引入任何先验与均摊、仅由 TOE 内部参数即可前瞻性地把 $\alpha^{-1}$ 落在 $137\pm0.001$」→ **现假** |
+| `loss_entries` | `λ=(三链独立性, L3, 巧合概率)`；`λ=(高度预算 h(T), L5, 平衡条件)` |
+| `break_tag` | `BREAK(平衡条件, 先验与质量分布缺失)` |
+| `verdict` | `Circular-Pending`（含 C-012 选择偏倚） |
+| `level` | **L1**（仅作档案完备度与数值汇合线索，不作推导或独立预言） |
+| `eligible_to_promote` | `false` := `chain_space_enumerated && prior_weights_declared && mass_equalization_defined && !target_value_used_in_selection && external_receipt_confirmed`；五项全真方可升档 |
+| `receiptConfirmed` | `false`（无外部收讫人） |
+
+**裁决**：**降级（L1）**。在上述五项补齐并给出不依赖目标 $137$ 的前瞻预测、再检验类 ATG 平衡条件（任一链承载质量 ≤ 总质量一半）之前，禁止把「三链汇合降低巧合概率」写入正向证据链。
+
+### 4.3 其余残余的 BP 字段摘要
+
+| `residue_id` | `claimed_class → correct_class` | `must_fail_sentence` | `verdict` / `level` | `eligible_to_promote` |
+|---|---|---|---|---|
+| `RESIDUE-CUT-01` | 二分割完备 → 仅割秩判据 | 「任意三点共享索引的区分信息可由全部二体切片恢复」→ 现假（D-A 割秩恒 `d`） | `Overclaim` / L1 | `false`：须给出非二体可分解的不变量构造且外部收讫 |
+| `RESIDUE-ERR-01` | 单一 `ε` 粗粒化 → 三元组 `(ε,b,q)` | 「固定 `ε` 即可保证逐层粗粒化的秩下界不塌缩」→ 现假（D-C：`b/q=3` 时下界 7.910→1.977） | `Overclaim` / L1 | `false`：须给出 `b/q→0` 的算术稳定性条款与外部收讫 |
+| `RESIDUE-LOCAL-01` | 「点」直观自明 → 局域性 = 接口划分 | 「不声明 leg 分组即可定义局域更新」→ 现假（文本判据，待数值化） | `Suspended` / L1 | `false` |
+| `RESIDUE-ADELIC-01` | 全位置乘积闭合 → 高度亏损预算 | 「TOE 已有可计算的全局 `h(T)` 使局部亏损闭合」→ 现缺构造 | `Suspended` / L1 | `false` |
+| `RESIDUE-SPEC-01` | 谱量归一化无关 → 协议依赖 | 「同一不变量的优劣排序在平衡分位与 kmeans 码本下一致」→ 现假（C-011：λ₂ 0.609 vs TRANS 0.592；kmeans 反超 0.619 vs 0.632） | `Reconciled`（附条件） / L1 | 条件满足即存活：报告（泛函, 规范化协议, 误差模型）三元组 |
+
+---
+
+## 5. 与既有治理文件的关系
+
+- `CNF_RESTRUCTURING_2026.md`：D-协议是其「定点问题与基线 → 最弱抽象 → 判别实验」在**数学接口层**的延伸；
+- `MATH_PHYSICS_WORLDVIEW_2026.md` 结论 10/12：一般理论走接口联邦，统一理论走接口解构，二者不冲突；
+- `VERIFICATION_PROTOCOL.md`：本清单的「降级 / 悬置」判定动词显式锚定 L1–L4；
+- `framework/cnf_countermodels.py`：G1–G3、M1、I1、C1 为 D-A 的低阶实例，`interface_deconstruction.py` 为高阶补充，两者互不覆盖、互不修改；
+- `evidence-schema/docs/11-breakpoint-registry.md`、`09-synthesis-incompleteness.md`：本清单残余字段、C1/C2/C3 硬约束与「不可自动升级」边界的直接来源；
+- `CDSI/docs/interface_construction.md`：六元组、损失五类理由、组合律与冲突检测的形式来源；
+- `seam-audit/docs/THEORY.md`：7 已知答案对照与二阶可证伪回执的来源。
+
+---
+
+## 6. 回流来源清单（本账号经验，2026-12-23 盘点）
+
+| 仓库 | 原文路径 | 回流到本协议的机制 |
+|---|---|---|
+| `CDSI` | `docs/interface_construction.md` | §1.2 六元组与定义 2、§1.4 五类理由、§1.5 组合律、§1.6 `Q(A)` |
+| `evidence-schema` | `docs/11-breakpoint-registry.md`、`09-synthesis-incompleteness.md` | §4.1 BP 字段与三条硬规则、禁止自动升级、C1 反 master framework |
+| `scale-origination-killtest` | `REPORT.md`、`ScaleKill.lean` | §4.1 `must_fail_sentence` 与 §4.2 `eligible_to_promote` |
+| `seam-audit` | `docs/THEORY.md`、`seam_audit/selftest.py` | §1.7 已知答案对照与报告确定性重算 |
+| `research-os` | `METHOD.md`、`TOE-MAPPING.md`、`degeneracy-phase-study/RESULTS_stability.md` | §1.1 关系标记、§1.7 三元组纪律与 `net_gain` 零模型 |
+| `garden-cases` | `docs/自我纠错案例.md` | §1.7 口径边界（仪器≠语义、引述原文、负对照显式声明） |

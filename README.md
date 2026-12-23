@@ -1,0 +1,46 @@
+# 算术张量几何 × TOE：接口解构与大一统数学工具
+
+> 归档日期：2026-12-23 · 作者：YIMENGLAOSHI
+> 本仓库完整收录当日围绕「算术张量几何（ATG）与 TOE」的全部思考、立场修正、可复跑协议与核心裁决。
+
+## 边界声明
+
+TOE 内嵌的是**解构操作**，不是 ATG 的成果归属；不认领 Beal / abc / Schanuel / BSD，不从术语同名推出统一。ATG 原始文本来自 [`openai/math`](https://github.com/openai/math)，本仓库只作方法论分析与可复跑探针。
+
+## 一句话总纲
+
+**ATG 不是被 TOE 使用的数论分支，也不是 TOE 的外部审计对象；它是「统一理论拆解自身数学接口」这一操作在数学基础层拿到的最锋利、可定量的执行器。** 在纯数学内部，它定义了一类大一统工具：**可加定价泛函 + 局部—整体亏损预算 + 旧接口必败探针**。
+
+## 文档索引
+
+| 文件 | 内容 |
+|---|---|
+| [`docs/00-总纲_思想脉络与核心裁决.md`](docs/00-总纲_思想脉络与核心裁决.md) | 七次推进、五条概念同构、六道接口解构、四条筛选器、总判与文档地图 |
+| [`docs/01-源仓库调查_ATG与TOE仓库联系.md`](docs/01-源仓库调查_ATG与TOE仓库联系.md) | `openai/math` 源定位、family 382–386 谱系、与 TOE 三层联系 |
+| [`docs/02-论文文本概念与方法论对照.md`](docs/02-论文文本概念与方法论对照.md) | 四篇 ATG PDF × TOE framework 原文；五条同构与两条发展逻辑 |
+| [`docs/03-统一理论的接口解构定位.md`](docs/03-统一理论的接口解构定位.md) | 立场修正：一般理论做接口对接，统一理论做接口解构；六道接口表 |
+| [`docs/04-接口解构深入推进_探测器与演练.md`](docs/04-接口解构深入推进_探测器与演练.md) | D-A/B/C 三道演练数值与 `framework/101` 平衡条件降级 L1 |
+| [`docs/05-本账号理论仓库经验盘点.md`](docs/05-本账号理论仓库经验盘点.md) | 131 仓盘点；E1–E6 六项机制；D-协议 v0.1 四处短板与 R1–R3 |
+| [`docs/06-接口解构v2回流.md`](docs/06-接口解构v2回流.md) | CDSI 六元组、BP/killtest 残余、7/7 自测与 `core_sha256` CI 门禁 |
+| [`docs/07-数学方向四条筛选与ATG符合性裁决.md`](docs/07-数学方向四条筛选与ATG符合性裁决.md) | 四条筛选器逐条压回 ATG 原文核对，3 OK 带限定 / 1 部分符合 |
+| [`docs/08-大一统数学工具清单与生成工艺.md`](docs/08-大一统数学工具清单与生成工艺.md) | 三件套定义、三层清单、五步生成工艺、抽象双赋值定价接口路线 |
+| [`docs/09-思想演化时间线与立场修正记录.md`](docs/09-思想演化时间线与立场修正记录.md) | T1–T11 时间线，完整保留三次被推翻的立场 |
+| [`receipts/atg_paper_anchors.md`](receipts/atg_paper_anchors.md) | 四篇 PDF 关键定理与页码锚点 |
+| [`protocol/`](protocol/) | 与 TOE-SYLVA `6895d75d` 同源的协议与可复跑探测器 |
+
+## 复跑协议
+
+```bash
+python protocol/interface_deconstruction.py --selftest
+python protocol/interface_deconstruction.py --generated-at "1970-01-01T00:00:00Z" --json /tmp/receipt.json
+diff -u protocol/interface_deconstruction_results.json /tmp/receipt.json
+python protocol/interface_deconstruction.py --verify-receipt protocol/interface_deconstruction_results.json
+```
+
+期望：自测 7/7、演练 3/3、逐字节一致、`core_sha256 = 2b5ca9fffe721e5aeb78df3cd2ee41ce8e3883c3320049729531afb39a9f068e`。
+
+## 上下游
+
+- **上游源文本**：`openai/math`（ATG / Adelic comparison / Absolute spectral height）
+- **执行落库**：`YIMENGLAOSHI/TOE-SYLVA` `framework/INTERFACE_DECONSTRUCTION_CHECKLIST.md`、`interface_deconstruction.py`、`.github/workflows/ci.yml`（`6895d75d`）
+- **元方法来源**：`CDSI`、`evidence-schema`、`scale-origination-killtest`、`seam-audit`、`research-os`、`garden-cases`、`garden-crosswalk`、`conformance-kit`
