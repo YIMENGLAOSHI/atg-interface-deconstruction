@@ -1,10 +1,11 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v2.1 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v2.2 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
 > **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
+> **v2.2 增补**：§1.8 增第六字段 `valuation_coherence`（统一赋值/受控 adelic 家族），配套 `framework/GENERALIZED_TWO_ERROR_INTERFACE.md` 与独立探测器 `generalized_two_error_interface.py`（3/3 演练、8/8 自测）。
 > **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）
 
 ---
@@ -107,8 +108,9 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | `explicit_bound` | 在两类误差下仍成立的显式下界/误差界（ATG 特例 Theorem 2.1） | 只有渐近存在性，无有限尺度界 |
 | `normalization_protocol` | 显式规范化协议（直和用 soft-max 等），与 `functional`、`error_model` 构成 C-009/C-011 三元组 | 跨协议比大小、把 soft-max 误读为不变量本身的性质 |
 | `rate_verified` | 相容速率已实际执行验证；仅声明未验证记 `UNTESTED` | 以「近似成立」绕过链断 |
+| `valuation_coherence`（v2.2） | 两类代数误差须由**单一离散赋值**或带高度预算的受控 adelic 家族控制 | 混用互不相容赋值：$Z\in2^{-b}\mathbb Z$ 与 $G\in3^q\mathbb Z$ 时最小余子式可低至 $1/16<1$，迹反证失效 |
 
-裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 组合律三态一致；探测器 `interface_deconstruction.py` 的 `two_error_admissibility()` 已把此条款固化为机器可执行门禁（自测 T8 正例 / T9 单 $\varepsilon$ 反例）。
+裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 组合律三态一致；探测器 `interface_deconstruction.py` 的 `two_error_admissibility()` 已把前五字段固化为机器可执行门禁（自测 T8 正例 / T9 单 $\varepsilon$ 反例）；`generalized_two_error_interface.py` 的 `two_error_gate_v22()` 补第六字段门禁（U6 正例 / U7 互不相容赋值反例）。
 
 ---
 
@@ -229,11 +231,19 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | `RESIDUE-ADELIC-01` | 全位置乘积闭合 → 高度亏损预算 | 「TOE 已有可计算的全局 `h(T)` 使局部亏损闭合」→ 现缺构造 | `Suspended` / L1 | `false` |
 | `RESIDUE-SPEC-01` | 谱量归一化无关 → 协议依赖 | 「同一不变量的优劣排序在平衡分位与 kmeans 码本下一致」→ 现假（C-011：λ₂ 0.609 vs TRANS 0.592；kmeans 反超 0.619 vs 0.632） | `Reconciled`（附条件） / L1 | 条件满足即存活：报告（泛函, 规范化协议, 误差模型）三元组 |
 
+### 4.4 v2.2 新增残余（来源 `GENERALIZED_TWO_ERROR_INTERFACE.md`）
+
+| `residue_id` | `claimed_class → correct_class` | `must_fail_sentence` | `verdict` / `level` | `eligible_to_promote` |
+|---|---|---|---|---|
+| `RESIDUE-NORM-02` | `DERIVATION/Metric` → 带规范化协议的局部连通性度量 | 「在 $w=1$、$\delta=1/(1+d^2)$ 下，谱表示与定义 1.2.1 自动一致」→ 现假（严格因子 2） | `BREAK(规范化协议)` / L1 | `false`：须书面指定 $w$、$\delta$ 规范化协议并重算 |
+| `RESIDUE-VALUATION-01` | 任意两类误差 → 单一离散赋值/受控 adelic 家族 | 「取 $Z\in2^{-b}\mathbb Z$、$G\in3^q\mathbb Z$ 仍得统一余子式下界」→ 现假（$1/16<1$） | `BREAK(valuation_coherence)` / L1 | `false`：须给出统一赋值或带高度预算的 adelic 家族 |
+
 ---
 
 ## 5. 与既有治理文件的关系
 
 - `UNIFIED_MATH_TOOLKIT.md`：三件套定义、三层工具清单与五步生成工艺，并给出 §1.8 的理论依据与实例化候选；
+- `GENERALIZED_TWO_ERROR_INTERFACE.md`：§1.8 第六字段 `valuation_coherence` 的载体独立性/不兼容崩溃证明与三道 TOE 实例化裁决，配套独立探测器 `generalized_two_error_interface.py`；
 - `CNF_RESTRUCTURING_2026.md`：D-协议是其「定点问题与基线 → 最弱抽象 → 判别实验」在**数学接口层**的延伸；
 - `MATH_PHYSICS_WORLDVIEW_2026.md` 结论 10/12：一般理论走接口联邦，统一理论走接口解构，二者不冲突；
 - `VERIFICATION_PROTOCOL.md`：本清单的「降级 / 悬置」判定动词显式锚定 L1–L4；

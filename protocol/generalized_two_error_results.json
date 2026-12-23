@@ -1,0 +1,470 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "generalized_two_error_interface.py",
+  "cwd": "C:\\Users\\qiaoh\\WorkBuddy\\Claw\\repos\\_tmp_toe\\framework\\generalized_two_error_interface.py",
+  "core": {
+    "schema": "toe-generalized-two-error/core/1",
+    "protocol_version": "D-2.2",
+    "probe_version": "2026-12-23.1",
+    "scope": "一般双赋值定价接口的可计算体检；不声称 ATG 或 TOE 的成果归属。",
+    "method": "剥离算术载体 → 保留定价/双误差/预算机制 → 在 TOE 接口上实例化并给定量裁决",
+    "computations": {
+      "probes": [
+        {
+          "id": "G-A",
+          "interface": "精确层→近似层：赋值载体抽象（一般 m / π）",
+          "bases": [
+            2,
+            3,
+            5,
+            7
+          ],
+          "records": [
+            {
+              "base_m": 2,
+              "b": 0,
+              "b_over_q": 0.0,
+              "rank_lower_bound": 15.819402,
+              "minor_lower_bound": 7.922816251426434e+28,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 2,
+              "b": 2,
+              "b_over_q": 0.25,
+              "rank_lower_bound": 12.655521,
+              "minor_lower_bound": 3.094850098213451e+26,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 2,
+              "b": 4,
+              "b_over_q": 0.5,
+              "rank_lower_bound": 10.546268,
+              "minor_lower_bound": 1.2089258196146292e+24,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 2,
+              "b": 8,
+              "b_over_q": 1.0,
+              "rank_lower_bound": 7.909701,
+              "minor_lower_bound": 1.8446744073709552e+19,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 2,
+              "b": 16,
+              "b_over_q": 2.0,
+              "rank_lower_bound": 5.273134,
+              "minor_lower_bound": 4294967296.0,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 2,
+              "b": 24,
+              "b_over_q": 3.0,
+              "rank_lower_bound": 3.95485,
+              "minor_lower_bound": 1.0,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 3,
+              "b": 0,
+              "b_over_q": 0.0,
+              "rank_lower_bound": 15.871292,
+              "minor_lower_bound": 6.362685441135942e+45,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 3,
+              "b": 2,
+              "b_over_q": 0.25,
+              "rank_lower_bound": 12.697034,
+              "minor_lower_bound": 9.697737297875236e+41,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 3,
+              "b": 4,
+              "b_over_q": 0.5,
+              "rank_lower_bound": 10.580862,
+              "minor_lower_bound": 1.4780882941434593e+38,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 3,
+              "b": 8,
+              "b_over_q": 1.0,
+              "rank_lower_bound": 7.935646,
+              "minor_lower_bound": 3.4336838202925124e+30,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 3,
+              "b": 16,
+              "b_over_q": 2.0,
+              "rank_lower_bound": 5.290431,
+              "minor_lower_bound": 1853020188851841.0,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 3,
+              "b": 24,
+              "b_over_q": 3.0,
+              "rank_lower_bound": 3.967823,
+              "minor_lower_bound": 1.0,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 5,
+              "b": 0,
+              "b_over_q": 0.0,
+              "rank_lower_bound": 15.899448,
+              "minor_lower_bound": 1.262177448353619e+67,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 5,
+              "b": 2,
+              "b_over_q": 0.25,
+              "rank_lower_bound": 12.719558,
+              "minor_lower_bound": 3.231174267785264e+61,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 5,
+              "b": 4,
+              "b_over_q": 0.5,
+              "rank_lower_bound": 10.599632,
+              "minor_lower_bound": 8.271806125530277e+55,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 5,
+              "b": 8,
+              "b_over_q": 1.0,
+              "rank_lower_bound": 7.949724,
+              "minor_lower_bound": 5.421010862427522e+44,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 5,
+              "b": 16,
+              "b_over_q": 2.0,
+              "rank_lower_bound": 5.299816,
+              "minor_lower_bound": 2.3283064365386964e+22,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 5,
+              "b": 24,
+              "b_over_q": 3.0,
+              "rank_lower_bound": 3.974862,
+              "minor_lower_bound": 1.0,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 7,
+              "b": 0,
+              "b_over_q": 0.0,
+              "rank_lower_bound": 15.909918,
+              "minor_lower_bound": 1.3471372384942766e+81,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 7,
+              "b": 2,
+              "b_over_q": 0.25,
+              "rank_lower_bound": 12.727934,
+              "minor_lower_bound": 2.3368321621063354e+74,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 7,
+              "b": 4,
+              "b_over_q": 0.5,
+              "rank_lower_bound": 10.606612,
+              "minor_lower_bound": 4.0536215597144385e+67,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 7,
+              "b": 8,
+              "b_over_q": 1.0,
+              "rank_lower_bound": 7.954959,
+              "minor_lower_bound": 1.2197604876358358e+54,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 7,
+              "b": 16,
+              "b_over_q": 2.0,
+              "rank_lower_bound": 5.303306,
+              "minor_lower_bound": 1.1044276742439207e+27,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            },
+            {
+              "base_m": 7,
+              "b": 24,
+              "b_over_q": 3.0,
+              "rank_lower_bound": 3.977479,
+              "minor_lower_bound": 1.0,
+              "bound_within_rank": true,
+              "compatibility_holds": true
+            }
+          ],
+          "monotone_in_b_over_q": true,
+          "all_bounds_within_rank": true,
+          "incompatible_valuation_case": {
+            "carrier_Z": "2^-4 Z",
+            "carrier_G": "3^1 Z",
+            "minimal_positive_minor": 0.0625,
+            "trace_contradiction_possible": false
+          },
+          "passed": true
+        },
+        {
+          "id": "G-B",
+          "interface": "TOE framework/03：C(v) 与拉普拉斯谱表示",
+          "records": [
+            {
+              "graph": "P3",
+              "sum_C_def_1_2_1": 2.0,
+              "sum_C_thm_1_3_4": 4.0,
+              "trace_D": 4,
+              "sum_laplacian_eigenvalues": 4.0,
+              "ratio_thm_over_def": 2.0,
+              "thm_1_3_2_matches_def": false
+            },
+            {
+              "graph": "K3",
+              "sum_C_def_1_2_1": 3.0,
+              "sum_C_thm_1_3_4": 6.0,
+              "trace_D": 6,
+              "sum_laplacian_eigenvalues": 6.0,
+              "ratio_thm_over_def": 2.0,
+              "thm_1_3_2_matches_def": false
+            },
+            {
+              "graph": "C4",
+              "sum_C_def_1_2_1": 4.0,
+              "sum_C_thm_1_3_4": 8.0,
+              "trace_D": 8,
+              "sum_laplacian_eigenvalues": 8.0,
+              "ratio_thm_over_def": 2.0,
+              "thm_1_3_2_matches_def": false
+            },
+            {
+              "graph": "K1_3",
+              "sum_C_def_1_2_1": 3.0,
+              "sum_C_thm_1_3_4": 6.0,
+              "trace_D": 6,
+              "sum_laplacian_eigenvalues": 6.0,
+              "ratio_thm_over_def": 2.0,
+              "thm_1_3_2_matches_def": false
+            }
+          ],
+          "exact_factor_two": true,
+          "thm_1_3_2_fails_under_w1": true,
+          "passed": true
+        },
+        {
+          "id": "G-C",
+          "interface": "谱不变量排名对规范化协议的依赖（C-009/C-011 三元组）",
+          "committed_data": {
+            "source": "YIMENGLAOSHI/degeneracy-phase-study/docs/RESULTS_stability.md (1044 graphs, K=4)",
+            "balanced": {
+              "LAM2": 0.6092,
+              "TRANS": 0.592
+            },
+            "kmeans_mean": {
+              "LAM2": 0.6187,
+              "TRANS": 0.6317
+            },
+            "kmeans_seed_spread": {
+              "LAM2": 0.0048,
+              "TRANS": 0.0029
+            }
+          },
+          "balanced_leader": "LAM2",
+          "kmeans_mean_leader": "TRANS",
+          "ranking_flipped": true,
+          "method_gap_exceeds_seed_spread": true,
+          "passed": true
+        }
+      ],
+      "passed": 3,
+      "total": 3,
+      "ok": true
+    },
+    "selftest": {
+      "cases": [
+        {
+          "id": "U1_three_instances_pass",
+          "description": "G-A/B/C 三道实例化演练全部通过",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "U2_base_independence_of_trace_mechanism",
+          "description": "定理 2.1 机制对 m=2,3,5,7 均成立且随 b/q 单调",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "U3_incompatible_valuation_minor_collapse",
+          "description": "2^-4 与 3^1 混用时最小余子式 1/16 < 1，必须检出",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "U4_spectral_identity_factor_two",
+          "description": "谱恒等式 sum_{k>=2} λ_k φ_k(v)^2 = deg(v)，与定义 1.2.1 差严格因子 2",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "U5_protocol_flip_reproduced",
+          "description": "C-011 已提交数值在两种码本下排名翻转，且方法差>种子差",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "U6_coherent_gate_ok",
+          "description": "统一赋值 + 三元组条款判 OK",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "U7_incompatible_gate_break",
+          "description": "互不相容赋值条款必须 BREAK",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "U8_receipt_tamper_detected",
+          "description": "篡改 core 后 core_sha256 校验报 TAMPER",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      ],
+      "passed": 8,
+      "total": 8,
+      "ok": true
+    },
+    "gate_v22": {
+      "coherent_valuation": {
+        "clause": {
+          "errors": [
+            {
+              "kind": "analytic",
+              "carrier": "norm"
+            },
+            {
+              "kind": "congruence",
+              "carrier": "pi^q O"
+            }
+          ],
+          "compatibility_rate": "b/q -> 0",
+          "explicit_bound": true,
+          "functional": "w(Y) / P",
+          "normalization_protocol": "soft-max direct sum",
+          "error_model": "Z + G + L",
+          "valuation_coherence": "single discrete valuation v_pi (or adelic family with h(T) budget)",
+          "rate_verified": true
+        },
+        "result": {
+          "verdict": "OK",
+          "reasons": []
+        }
+      },
+      "incompatible_valuations": {
+        "clause": {
+          "errors": [
+            {
+              "kind": "analytic",
+              "carrier": "norm"
+            },
+            {
+              "kind": "congruence",
+              "carrier": "2^-b Z + 3^q Z (incompatible valuations)"
+            }
+          ],
+          "compatibility_rate": "b/q -> 0",
+          "explicit_bound": true,
+          "functional": "w(Y) / P",
+          "normalization_protocol": "soft-max direct sum",
+          "error_model": "Z + G + L",
+          "valuation_coherence": "",
+          "rate_verified": true
+        },
+        "result": {
+          "verdict": "BREAK",
+          "reasons": [
+            "缺统一赋值/adelic 家族声明（互不相容赋值下余子式下界可 <1）"
+          ]
+        }
+      }
+    },
+    "residues": [
+      {
+        "residue_id": "RESIDUE-NORM-02",
+        "interface": "TOE framework/03 §1.2 / §1.3",
+        "claimed_class": "DERIVATION/Metric",
+        "correct_class": "带规范化协议的局部连通性度量",
+        "must_fail_sentence": "在 w=1 且 δ(u,v)=1/(1+d_G^2) 下，C(v)=∑_{k>=2}λ_k|φ_k(v)|^2 与定义 1.2.1 自动一致",
+        "verdict": "BREAK(规范化协议)",
+        "level": "L1",
+        "receiptConfirmed": false,
+        "eligible_to_promote": false,
+        "break_tag": "BREAK(C(v), 谱表示与局部求和差因子 2)"
+      },
+      {
+        "residue_id": "RESIDUE-VALUATION-01",
+        "interface": "精确层→近似层：赋值载体",
+        "claimed_class": "任意两类误差可组成双赋值接口",
+        "correct_class": "单一离散赋值/受控 adelic 家族",
+        "must_fail_sentence": "取 Z∈2^-b Z 与 G∈3^q Z 仍可获得统一的非零余子式下界",
+        "verdict": "BREAK(valuation_coherence)",
+        "level": "L1",
+        "receiptConfirmed": false,
+        "eligible_to_promote": false,
+        "break_tag": "BREAK(同赋值比较, 2^-4/3^1 混用)"
+      }
+    ]
+  },
+  "core_sha256": "d407fd9b26ae59812be09cbf9ab4d6c578161eb2b52a8b982e5b3899750ccd55",
+  "ok": true
+}
