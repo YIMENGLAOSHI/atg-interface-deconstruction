@@ -1,0 +1,601 @@
+{
+  "schema": "toe-atg-axiom-check/core/1",
+  "core": {
+    "schema": "toe-atg-axiom-check/core/1",
+    "protocol_version": "D-2.7",
+    "audit_version": "2026-12-23.1",
+    "scope": "ATG 三公理对 TOE C(v) 的显式检验与 RESIDUE-CUT-01 非二体候选；不是物理断言。",
+    "method": "声明最小可计算替身 → 逐条公理定量检验 → 构造非二体分离候选 → 边界与残余登记",
+    "parameters": {
+      "delta_1": "1/2",
+      "edge_weight": 1,
+      "softmax_base": 2,
+      "softmax_W_values": [
+        0.5,
+        1,
+        2,
+        4
+      ],
+      "hyperdet_blocks": "d=2..8 主 2x2x2 子块"
+    },
+    "computations": {
+      "probes": [
+        {
+          "id": "A1",
+          "axiom": "积可加 H(T⊗S)=H(T)+H(S)",
+          "substitute": "图 Kronecker 积 + H_C=Σ_v C(v)（STRUCTURAL_ANALOGY，非 TOE 原生张量积）",
+          "records": [
+            {
+              "pair": "K2 x K2",
+              "edges_product": 2,
+              "H_C_product": 2,
+              "H_C_additive_target": 2,
+              "additive_excess": 0,
+              "closed_form_delta1_inv_product": 2,
+              "closed_form_holds": true,
+              "K2_K2_accidental_equality": true
+            },
+            {
+              "pair": "K2 x K3",
+              "edges_product": 6,
+              "H_C_product": 6,
+              "H_C_additive_target": 4,
+              "additive_excess": 2,
+              "closed_form_delta1_inv_product": 6,
+              "closed_form_holds": true,
+              "K2_K2_accidental_equality": false
+            },
+            {
+              "pair": "K3 x K2",
+              "edges_product": 6,
+              "H_C_product": 6,
+              "H_C_additive_target": 4,
+              "additive_excess": 2,
+              "closed_form_delta1_inv_product": 6,
+              "closed_form_holds": true,
+              "K2_K2_accidental_equality": false
+            },
+            {
+              "pair": "K3 x K3",
+              "edges_product": 18,
+              "H_C_product": 18,
+              "H_C_additive_target": 6,
+              "additive_excess": 12,
+              "closed_form_delta1_inv_product": 18,
+              "closed_form_holds": true,
+              "K2_K2_accidental_equality": false
+            },
+            {
+              "pair": "P3 x K2",
+              "edges_product": 4,
+              "H_C_product": 4,
+              "H_C_additive_target": 3,
+              "additive_excess": 1,
+              "closed_form_delta1_inv_product": 4,
+              "closed_form_holds": true,
+              "K2_K2_accidental_equality": false
+            },
+            {
+              "pair": "C4 x K2",
+              "edges_product": 8,
+              "H_C_product": 8,
+              "H_C_additive_target": 5,
+              "additive_excess": 3,
+              "closed_form_delta1_inv_product": 8,
+              "closed_form_holds": true,
+              "K2_K2_accidental_equality": false
+            }
+          ],
+          "closed_form_all_hold": true,
+          "additivity_broken": true,
+          "accidental_equality_control": true,
+          "verdict": "BREAK(A1 积可加; 实测乘性 H_C(G⊗H)=δ₁⁻¹ H_C(G)H_C(H))",
+          "passed": true
+        },
+        {
+          "id": "A2",
+          "axiom": "态射（张量限制）不增 T ≤ S ⇒ H(T) ≤ H(S)",
+          "substitute": "弱替身=诱导子图/节点合并（边权求和、删内部边）；强语义=张量限制/同点收缩由 LOCAL-PROTO-04 给出",
+          "records": [
+            {
+              "graph": "P3",
+              "merge": [
+                0,
+                1
+              ],
+              "H_C_before": 2,
+              "H_C_after": 1,
+              "loss": 1,
+              "expected_loss": 1,
+              "monotone": true,
+              "loss_formula_holds": true
+            },
+            {
+              "graph": "K3",
+              "merge": [
+                0,
+                1
+              ],
+              "H_C_before": 3,
+              "H_C_after": 2,
+              "loss": 1,
+              "expected_loss": 1,
+              "monotone": true,
+              "loss_formula_holds": true
+            },
+            {
+              "graph": "K4",
+              "merge": [
+                0,
+                1
+              ],
+              "H_C_before": 6,
+              "H_C_after": 5,
+              "loss": 1,
+              "expected_loss": 1,
+              "monotone": true,
+              "loss_formula_holds": true
+            },
+            {
+              "graph": "C4",
+              "merge": [
+                0,
+                2
+              ],
+              "H_C_before": 4,
+              "H_C_after": 4,
+              "loss": 0,
+              "expected_loss": 0,
+              "monotone": true,
+              "loss_formula_holds": true
+            },
+            {
+              "graph": "K1_3",
+              "merge": [
+                1,
+                2
+              ],
+              "H_C_before": 3,
+              "H_C_after": 3,
+              "loss": 0,
+              "expected_loss": 0,
+              "monotone": true,
+              "loss_formula_holds": true
+            }
+          ],
+          "kn_contraction_capacity": [
+            {
+              "n": 3,
+              "C_v": "1",
+              "chi_node": "1",
+              "ratio": "1",
+              "matches_n_minus_2": true
+            },
+            {
+              "n": 4,
+              "C_v": "3/2",
+              "chi_node": "3",
+              "ratio": "2",
+              "matches_n_minus_2": true
+            },
+            {
+              "n": 5,
+              "C_v": "2",
+              "chi_node": "6",
+              "ratio": "3",
+              "matches_n_minus_2": true
+            },
+            {
+              "n": 6,
+              "C_v": "5/2",
+              "chi_node": "10",
+              "ratio": "4",
+              "matches_n_minus_2": true
+            },
+            {
+              "n": 7,
+              "C_v": "3",
+              "chi_node": "15",
+              "ratio": "5",
+              "matches_n_minus_2": true
+            },
+            {
+              "n": 8,
+              "C_v": "7/2",
+              "chi_node": "21",
+              "ratio": "6",
+              "matches_n_minus_2": true
+            }
+          ],
+          "weak_monotonicity_trivial_ok": true,
+          "tensor_restriction_unbuilt": true,
+          "verdict": "OK(弱替身，平凡不增且无下界产出) / UNTESTED(张量限制语义，L5 未定义)",
+          "passed": true
+        },
+        {
+          "id": "A3",
+          "axiom": "直和 soft-max H(T⊕S)=soft_W(H(T),H(S))",
+          "substitute": "图不交并 G⊔H（H_C 普通加法）vs soft_W(a,b)=W log₂(2^(a/W)+2^(b/W))",
+          "records": [
+            {
+              "H_C_G": 1,
+              "H_C_H": 1,
+              "H_C_disjoint_union": 2,
+              "soft_W_m_m": 2.0,
+              "excess": 0.0,
+              "softmax_upper_bound_max_plus_W": true,
+              "softmax_lower_bound_max": true
+            },
+            {
+              "H_C_G": 2,
+              "H_C_H": 2,
+              "H_C_disjoint_union": 4,
+              "soft_W_m_m": 3.0,
+              "excess": 1.0,
+              "softmax_upper_bound_max_plus_W": true,
+              "softmax_lower_bound_max": true
+            },
+            {
+              "H_C_G": 4,
+              "H_C_H": 4,
+              "H_C_disjoint_union": 8,
+              "soft_W_m_m": 5.0,
+              "excess": 3.0,
+              "softmax_upper_bound_max_plus_W": true,
+              "softmax_lower_bound_max": true
+            },
+            {
+              "H_C_G": 8,
+              "H_C_H": 8,
+              "H_C_disjoint_union": 16,
+              "soft_W_m_m": 9.0,
+              "excess": 7.0,
+              "softmax_upper_bound_max_plus_W": true,
+              "softmax_lower_bound_max": true
+            },
+            {
+              "H_C_G": 16,
+              "H_C_H": 16,
+              "H_C_disjoint_union": 32,
+              "soft_W_m_m": 17.0,
+              "excess": 15.0,
+              "softmax_upper_bound_max_plus_W": true,
+              "softmax_lower_bound_max": true
+            }
+          ],
+          "width_sensitivity": [
+            {
+              "W": 0.5,
+              "soft_W_16_16": 16.5,
+              "excess": 15.5,
+              "within_max_plus_W": true
+            },
+            {
+              "W": 1,
+              "soft_W_16_16": 17.0,
+              "excess": 15.0,
+              "within_max_plus_W": true
+            },
+            {
+              "W": 2,
+              "soft_W_16_16": 18.0,
+              "excess": 14.0,
+              "within_max_plus_W": true
+            },
+            {
+              "W": 4,
+              "soft_W_16_16": 20.0,
+              "excess": 12.0,
+              "within_max_plus_W": true
+            }
+          ],
+          "excess_diverges": true,
+          "small_scale_accidental_control": true,
+          "softmax_bounded_all": true,
+          "verdict": "BREAK(A3 直和 soft-max; H_C 普通加法超限 m−W 随 m 线性发散)",
+          "passed": true
+        },
+        {
+          "id": "C1",
+          "residue": "RESIDUE-CUT-01",
+          "candidates": {
+            "psi_hd_GL_invariant_2x2x2": {
+              "Y_cut_ranks": [
+                2,
+                2,
+                2
+              ],
+              "U_cut_ranks": [
+                2,
+                2,
+                2
+              ],
+              "hyperdet_Y": "1",
+              "hyperdet_U": "0",
+              "cut_ranks_identical": true,
+              "non_bipartite_separation": true,
+              "GL2_invariance_verified": true,
+              "passed": true
+            },
+            "psi_3_labeled_principal_blocks_any_d": [
+              {
+                "d": 2,
+                "cut_ranks_Y": [
+                  2,
+                  2,
+                  2
+                ],
+                "cut_ranks_U": [
+                  2,
+                  2,
+                  2
+                ],
+                "cut_ranks_identical": true,
+                "psi_3_Y": 1,
+                "psi_3_U": 0,
+                "expected_psi_3_Y": 1,
+                "separated": true,
+                "ATG_price_gap": -0.877444
+              },
+              {
+                "d": 3,
+                "cut_ranks_Y": [
+                  3,
+                  3,
+                  3
+                ],
+                "cut_ranks_U": [
+                  3,
+                  3,
+                  3
+                ],
+                "cut_ranks_identical": true,
+                "psi_3_Y": 3,
+                "psi_3_U": 0,
+                "expected_psi_3_Y": 3,
+                "separated": true,
+                "ATG_price_gap": -1.0
+              },
+              {
+                "d": 4,
+                "cut_ranks_Y": [
+                  4,
+                  4,
+                  4
+                ],
+                "cut_ranks_U": [
+                  4,
+                  4,
+                  4
+                ],
+                "cut_ranks_identical": true,
+                "psi_3_Y": 6,
+                "psi_3_U": 0,
+                "expected_psi_3_Y": 6,
+                "separated": true,
+                "ATG_price_gap": -0.962406
+              },
+              {
+                "d": 5,
+                "cut_ranks_Y": [
+                  5,
+                  5,
+                  5
+                ],
+                "cut_ranks_U": [
+                  5,
+                  5,
+                  5
+                ],
+                "cut_ranks_identical": true,
+                "psi_3_Y": 10,
+                "psi_3_U": 0,
+                "expected_psi_3_Y": 10,
+                "separated": true,
+                "ATG_price_gap": -0.894552
+              },
+              {
+                "d": 6,
+                "cut_ranks_Y": [
+                  6,
+                  6,
+                  6
+                ],
+                "cut_ranks_U": [
+                  6,
+                  6,
+                  6
+                ],
+                "cut_ranks_identical": true,
+                "psi_3_Y": 15,
+                "psi_3_U": 0,
+                "expected_psi_3_Y": 15,
+                "separated": true,
+                "ATG_price_gap": -0.821928
+              },
+              {
+                "d": 7,
+                "cut_ranks_Y": [
+                  7,
+                  7,
+                  7
+                ],
+                "cut_ranks_U": [
+                  7,
+                  7,
+                  7
+                ],
+                "cut_ranks_identical": true,
+                "psi_3_Y": 21,
+                "psi_3_U": 0,
+                "expected_psi_3_Y": 21,
+                "separated": true,
+                "ATG_price_gap": -0.751374
+              },
+              {
+                "d": 8,
+                "cut_ranks_Y": [
+                  8,
+                  8,
+                  8
+                ],
+                "cut_ranks_U": [
+                  8,
+                  8,
+                  8
+                ],
+                "cut_ranks_identical": true,
+                "psi_3_Y": 28,
+                "psi_3_U": 0,
+                "expected_psi_3_Y": 28,
+                "separated": true,
+                "ATG_price_gap": -0.684799
+              }
+            ]
+          },
+          "all_cut_ranks_identical": true,
+          "psi_3_all_separated": true,
+          "atg_price_gap_still_diverges": true,
+          "candidates_are_not_atg_pricing": true,
+          "residue_still_open": true,
+          "passed": true
+        }
+      ],
+      "passed": 4,
+      "total": 4,
+      "ok": true
+    },
+    "selftest": {
+      "cases": [
+        {
+          "id": "S1_A1_closed_form",
+          "description": "A1：全部 6 对 Kronecker 积满足 H_C=δ₁⁻¹ H_C(G)H_C(H)",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S2_A1_additivity_broken",
+          "description": "A1：K3⊗K3 可加性失败且超限随规模增大",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S3_A1_accidental_control",
+          "description": "负对照：K2⊗K2 偶然满足可加性，不得据此宣称 A1 成立",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S4_A2_weak_monotone",
+          "description": "A2：弱化态射（子图/合并）单调且亏损=2δ₁×内部边权",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S5_A2_tensor_restriction_unbuilt",
+          "description": "A2：张量限制语义下 χ_node/C(v)=n−2 发散，C(v) 不控制收缩容量",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S6_A3_softmax_divergence",
+          "description": "A3：不交并加法超 soft_W 的量 m−W 线性发散",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S7_A3_softmax_bounded",
+          "description": "正对照：soft_W 恒满足 max ≤ soft_W ≤ max+W（含 W 敏感性）",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S8_hyperdet_known_answers",
+          "description": "已知答案：Det(GHZ)=1、Det(W)=0、Det(全1秩1张量)=0",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S9_hyperdet_GL_invariant",
+          "description": "Ψ-hd 在三 leg 的 GL(2) 剪切下不变（非坐标伪影）",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S10_cut_blind_vs_psi3",
+          "description": "二体割秩全等 [d,d,d] 而 Ψ-3 分离 Y=C(d,2) vs U=0（d=2..8）",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S11_residue_not_promoted",
+          "description": "非二体候选不构成定价泛函，RESIDUE-CUT-01 保持 L1 未升档",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        },
+        {
+          "id": "S12_receipt_tamper_detected",
+          "description": "篡改 core 后 core_sha256 校验必须报 TAMPER",
+          "expected": true,
+          "actual": true,
+          "passed": true
+        }
+      ],
+      "passed": 12,
+      "total": 12,
+      "ok": true
+    },
+    "axiom_verdict": {
+      "functional": "H_C(G)=Σ_v C(v)=2δ₁Σ_e w_e（δ₁=1/2、单位权 ⇒ |E|）",
+      "normalization_protocol": "NORM-PROTO-03 口径 Q/W + LOCAL-PROTO-04 节点=点",
+      "error_model": "精确层 ε=0；无双误差载体（RESIDUE-ERR-01 悬置）",
+      "A1": "BREAK(A1 积可加; 实测乘性 H_C(G⊗H)=δ₁⁻¹ H_C(G)H_C(H))",
+      "A2": "OK(弱替身，平凡不增且无下界产出) / UNTESTED(张量限制语义，L5 未定义)",
+      "A3": "BREAK(A3 直和 soft-max; H_C 普通加法超限 m−W 随 m 线性发散)",
+      "overall": "NOT_ATG_AXIOMATIC",
+      "delta1_trace": "A1 闭式 H_C(G⊗H)=δ₁⁻¹H_C(G)H_C(H) 的常数因子 δ₁⁻¹=2 与 RESIDUE-NORM-02/ALPHA-03 同源"
+    },
+    "residues": [
+      {
+        "residue_id": "RESIDUE-CUT-01",
+        "interface": "割 / 二分割判据 + TOE framework/03 C(v) 谱定价",
+        "claimed_class": "DERIVATION/Metric（二体切片完备 + C(v) 可升为定价泛函）",
+        "correct_class": "仅割秩判据 + 协议依赖的一阶连通性度量；非二体候选已具形但未定价",
+        "must_fail_sentence": "任意三点共享索引的区分信息可由全部二体切片恢复",
+        "candidates": [
+          "Ψ-hd（2×2×2 Cayley 超行列式，GL(2)^3 不变）：Y=1 vs U=0",
+          "Ψ-3（任意 d 主 2×2×2 子块超行列式和，标号依赖）：Y=C(d,2) vs U=0",
+          "ATG 几何价格差 w(Y)−P(U)（结论归属 ATG，不认领）"
+        ],
+        "axiom_check": "A1 BREAK / A2 OK(弱) + UNTESTED(张量限制) / A3 BREAK ⇒ C(v) 不是 ATG 型定价泛函",
+        "verdict": "Overclaim",
+        "level": "L1",
+        "receiptConfirmed": false,
+        "eligible_to_promote": false,
+        "break_tag": "BREAK(w(Y), 割秩前提) + BREAK(H_C, ATG A1/A3)",
+        "unlock_conditions": [
+          "给出任意 d 可算、GL-不变、且满足积可加/限制不增/直和 soft-max 的非二体定价泛函",
+          "在 TOE 局域图上声明三点载荷字段及其与 LOCAL-PROTO-04 节点=点的兼容方式",
+          "出具双误差三元组 (ε,b,q) 与显式下界，附 must_fail_sentence 实测",
+          "外部收讫（收讫人 ≠ 作者）"
+        ]
+      }
+    ]
+  },
+  "core_sha256": "c6615bef5c44cad2340a02106a3fb74627de6b38f3988036443236a4a91fdc86",
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "python framework/atg_axiom_check.py --generated-at 1970-01-01T00:00:00Z",
+  "cwd": ".",
+  "boundary": "纯数学接口的有限尺度可计算检验；三公理替身语义已显式声明（STRUCTURAL_ANALOGY），不认领 ATG 结论、不作物理主张、不构成 RESIDUE-CUT-01 的升档证据。"
+}

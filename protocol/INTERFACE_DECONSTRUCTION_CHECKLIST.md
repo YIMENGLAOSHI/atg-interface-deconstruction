@@ -1,7 +1,7 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v2.6 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v2.7 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
 > **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
@@ -10,7 +10,8 @@
 > **v2.4 增补**：`framework/ALPHA_NORMALIZATION_AUDIT.md` 对 `framework/03` §3.2/§5.1 的 $\alpha_{em}$ 公式做口径灵敏度与自由度复核，登记 `RESIDUE-ALPHA-03`（`TARGET_VALUE_BACK_SOLVE`，与 `RESIDUE-BALANCE-01` 同构）；更正 v2.3 注释：口径 Q/W 不改 $\langle C\rangle$，4 倍灵敏度来自衰减核边值 $\delta_1$。
 > **v2.5 增补**：`framework/LOCALITY_PARTITION_AUDIT.md` + `framework/locality_partition_probe.py` 将 §2.1/§2.2 第 2 行 `RESIDUE-LOCAL-01` 从文本判据数值化：同点收缩秩 $d$ vs 异点 $\le1$、因果邻域非等价、$K_{1,3}$ 三分组预算 3/0/6（root=0）或 3/0/4（root=1）、$K_n$ 容量比 $=n-2$ 发散；残余升级为 `Overclaim(GROUPING_UNDERSPECIFIED)`。
 > **v2.6 增补**：`framework/LOCAL_PROTO_04.md` + `framework/local_proto_04_probe.py` 以「节点 = 点、同点收缩/异点外积、一阶 $C(v)$ 与二阶 $\chi$ 分离」书面声明格式，内部收口 `RESIDUE-LOCAL-01 → Reconciled(LOCAL-PROTO-04 格式已书面声明)`；复算 N1–N5（5/5、9/9 自测），NORM-PROTO-03 无回归且 `RESIDUE-CUT-01` 仍独立悬置。
-> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）
+> **v2.7 增补**：`framework/ATG_AXIOM_CHECK.md` + `framework/atg_axiom_check.py` 执行 `UNIFIED_MATH_TOOLKIT.md` §4 候选，对 TOE $C(v)$ 做 ATG（Strassen）三公理显式检验：A1 积可加 `BREAK`（实测乘性 $H_C(G\otimes H)=\delta_1^{-1}H_C(G)H_C(H)$）、A2 弱替身 `OK`/张量限制 `UNTESTED`、A3 直和 soft-max `BREAK`（超限 $m-W$ 线性发散）⇒ `NOT_ATG_AXIOMATIC`；同时为 `RESIDUE-CUT-01` 构造非二体不变量候选 Ψ-hd（2×2×2 Cayley 超行列式，GL(2)³ 不变，Y=1 vs U=0）与 Ψ-3（任意 d 主子块和，Y=$\binom d2$ vs U=0），明确候选非定价泛函、`RESIDUE-CUT-01` 保持 `Overclaim`/L1 未升档（4/4 探针、12/12 自测）。
+> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）
 
 ---
 
@@ -115,6 +116,18 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | `valuation_coherence`（v2.2） | 两类代数误差须由**单一离散赋值**或带高度预算的受控 adelic 家族控制 | 混用互不相容赋值：$Z\in2^{-b}\mathbb Z$ 与 $G\in3^q\mathbb Z$ 时最小余子式可低至 $1/16<1$，迹反证失效 |
 
 裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 组合律三态一致；探测器 `interface_deconstruction.py` 的 `two_error_admissibility()` 已把前五字段固化为机器可执行门禁（自测 T8 正例 / T9 单 $\varepsilon$ 反例）；`generalized_two_error_interface.py` 的 `two_error_gate_v22()` 补第六字段门禁（U6 正例 / U7 互不相容赋值反例）。
+
+### 1.9 三公理准入条款（`STRASSEN-THREE-AXIOM-ADMISSIBILITY` · v2.7 增补）
+
+凡把 TOE 的量提升为「ATG 型可加定价泛函」（进 `UNIFIED_MATH_TOOLKIT.md` §1 第 1 件套），须在同一（泛函, 规范化协议, 误差模型）三元组内逐条交出：
+
+| 条款 | 要求 | 反面症状（`C(v)` 实测） |
+|---|---|---|
+| A1 积可加 | $H(T\otimes S)=H(T)+H(S)$，两侧可算 | $H_C$ 在 Kronecker 积下为乘性 $\delta_1^{-1}H_C(G)H_C(H)$；$K_3\otimes K_3$ 超限 12（`BREAK`） |
+| A2 态射不增 | 张量限制/degeneration 下不增且给出下界 | 仅诱导子图/合并的平凡不增；$K_n$ 上 $\chi_{\rm node}/C(v)=n-2$ 发散，限制语义 `UNTESTED`(L5) |
+| A3 直和 soft-max | $H(T\oplus S)=\operatorname{soft}_W(H(T),H(S))$ | $H_C$ 普通加法超限 $m-W$ 随 $m$ 线性发散（`BREAK`） |
+
+三条缺任一条即记为 `NOT_ATG_AXIOMATIC`，禁止把该量写成可拼接定价或用来支撑跨层推导；替身语义必须标 `STRUCTURAL_ANALOGY`，且至少含一个小尺度偶然相等负对照（A1 的 $K_2\otimes K_2$、A3 的 $m=1,W=1$）。机器门禁见 `framework/atg_axiom_check.py`。
 
 ---
 
@@ -229,7 +242,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 | `residue_id` | `claimed_class → correct_class` | `must_fail_sentence` | `verdict` / `level` | `eligible_to_promote` |
 |---|---|---|---|---|
-| `RESIDUE-CUT-01` | 二分割完备 → 仅割秩判据 | 「任意三点共享索引的区分信息可由全部二体切片恢复」→ 现假（D-A 割秩恒 `d`） | `Overclaim` / L1 | `false`：须给出非二体可分解的不变量构造且外部收讫 |
+| `RESIDUE-CUT-01` | 二分割完备 → 仅割秩判据 + 协议依赖一阶度量 | 「任意三点共享索引的区分信息可由全部二体切片恢复」→ 现假（D-A 割秩恒 `[d,d,d]`；Ψ-hd 1 vs 0、Ψ-3 $\binom d2$ vs 0）；且 $C(v)$ 经 A1/A3 `BREAK` 判 `NOT_ATG_AXIOMATIC` | `Overclaim` / L1 | `false`：非二体候选已具形但非定价泛函；须任意 d 的 GL-不变三公理定价 + 三点载荷声明 + 双误差显式下界 + 外部收讫（见 `ATG_AXIOM_CHECK.md` §5） |
 | `RESIDUE-ERR-01` | 单一 `ε` 粗粒化 → 三元组 `(ε,b,q)` | 「固定 `ε` 即可保证逐层粗粒化的秩下界不塌缩」→ 现假（D-C：`b/q=3` 时下界 7.910→1.977） | `Overclaim` / L1 | `false`：须给出 `b/q→0` 的算术稳定性条款与外部收讫 |
 | `RESIDUE-LOCAL-01` | 「点」直观自明 → 局域性 = 必须声明的 leg→point 分组格式 | 「不声明 leg→point 分组即可由 TOE 因果邻域或层化原语唯一确定局域更新与收缩律」→ 现假（L-A/B/C）；现已由 `LOCAL-PROTO-04` 书面声明格式并复算（N1–N5 5/5） | `Reconciled(LOCAL-PROTO-04 格式已书面声明)` / L1 | `false`：内部前两项已完成，仍须外部收讫；`RESIDUE-CUT-01` 与 `RESIDUE-ADELIC-01` 独立悬置，不得连带升级 |
 | `RESIDUE-ADELIC-01` | 全位置乘积闭合 → 高度亏损预算 | 「TOE 已有可计算的全局 `h(T)` 使局部亏损闭合」→ 现缺构造 | `Suspended` / L1 | `false` |
@@ -258,6 +271,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 - `ALPHA_NORMALIZATION_AUDIT.md`：§3.2/§5.1 的 $\alpha_{em}$ 灵敏度、自由度与量纲审计，登记 `RESIDUE-ALPHA-03`；
 - `LOCALITY_PARTITION_AUDIT.md`：ATG §1.1 点分组律的数值化与 TOE 局域原语裁决，配套 `locality_partition_probe.py`，将 `RESIDUE-LOCAL-01` 由文本判据升级为定量 `Overclaim`；
 - `LOCAL_PROTO_04.md`：以 P4.1–P4.4 书面声明「节点=点、同点收缩/异点外积、一阶 $C(v)$ 与二阶 $\chi$ 分离」，内部收口 `RESIDUE-LOCAL-01`，配套 `local_proto_04_probe.py`（N1–N5 5/5）并同步 `MATH_PHYSICS_WORLDVIEW_2026.md` §3.2；
+- `ATG_AXIOM_CHECK.md`：§1.9 三公理准入条款的落地检验（A1/A3 `BREAK`、A2 弱 `OK`/强 `UNTESTED`），为 `RESIDUE-CUT-01` 构造 Ψ-hd/Ψ-3 非二体候选并写全 BP 升档条件，配套 `atg_axiom_check.py`（4/4 探针、12/12 自测）；
 - `CNF_RESTRUCTURING_2026.md`：D-协议是其「定点问题与基线 → 最弱抽象 → 判别实验」在**数学接口层**的延伸；
 - `MATH_PHYSICS_WORLDVIEW_2026.md` 结论 10/12：一般理论走接口联邦，统一理论走接口解构，二者不冲突；
 - `VERIFICATION_PROTOCOL.md`：本清单的「降级 / 悬置」判定动词显式锚定 L1–L4；
