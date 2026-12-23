@@ -28,8 +28,9 @@ TOE 内嵌的是**解构操作**，不是 ATG 的成果归属；不认领 Beal /
 | [`docs/10-一般双赋值定价接口实例化裁决.md`](docs/10-一般双赋值定价接口实例化裁决.md) | 续篇：剥离素数 2 载体、TOE 三接口实例化、`C(v)` 因子 2 与码本协议翻转 |
 | [`docs/11-RESIDUE-NORM-02收口与NORM-PROTO-03.md`](docs/11-RESIDUE-NORM-02收口与NORM-PROTO-03.md) | `NORM-PROTO-03` 口径化、三定理复算、G-B2 与负对照、α 口径下游边界 |
 | [`docs/12-α口径灵敏度与自由度审计.md`](docs/12-α口径灵敏度与自由度审计.md) | §5.1 归因更正、五项体检、`RESIDUE-ALPHA-03` 与 `RESIDUE-BALANCE-01` 同构 |
+| [`docs/13-RESIDUE-LOCAL-01局域分组数值化裁决.md`](docs/13-RESIDUE-LOCAL-01局域分组数值化裁决.md) | ATG §1.1 leg 收缩律数值化、TOE 局域原语非等价、三分组预算与容量发散 |
 | [`receipts/atg_paper_anchors.md`](receipts/atg_paper_anchors.md) | 四篇 PDF 关键定理与页码锚点 |
-| [`protocol/`](protocol/) | 与 TOE-SYLVA `739524f3` 同源的协议、探测器与 `framework/03` 原文 |
+| [`protocol/`](protocol/) | 与 TOE-SYLVA `844a4861` 同源的协议、探测器与 `framework/03` 原文 |
 
 ## 复跑协议
 
@@ -49,6 +50,8 @@ v2.1 增补见 `protocol/UNIFIED_MATH_TOOLKIT.md` 与 `protocol/INTERFACE_DECONS
 **v2.3 收口**：`protocol/03_mathematical_framework.md` + `protocol/GENERALIZED_TWO_ERROR_INTERFACE.md`（TOE-SYLVA `95fdb529`）以 `NORM-PROTO-03` 收口 `RESIDUE-NORM-02`；11/11 自测、4/4 演练、`core_sha256 = 7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a`。
 
 **v2.4 续篇**：`protocol/ALPHA_NORMALIZATION_AUDIT.md` + `protocol/alpha_normalization_audit.py`（TOE-SYLVA `739524f3`）复核 §5.1 α_em 口径灵敏度与自由度，登记 `RESIDUE-ALPHA-03`；8/8 自测、5/5 体检、`core_sha256 = 134f6990a05d3a993b888b2f54abe128ff6d1c4568b9773942a7623b08f4833e`。
+
+**v2.5 续篇**：`protocol/LOCALITY_PARTITION_AUDIT.md` + `protocol/locality_partition_probe.py`（TOE-SYLVA `844a4861`）把 `RESIDUE-LOCAL-01` 数值化并升级为 `Overclaim(GROUPING_UNDERSPECIFIED)`；10/10 自测、3/3 演练、`core_sha256 = dcdb2b20258d6c66280208cfce91c202663965ba70ee7c3da305ac98425dd168`。
 
 ## 上下游
 
