@@ -63,6 +63,8 @@ v2.1 增补见 `protocol/UNIFIED_MATH_TOOLKIT.md` 与 `protocol/INTERFACE_DECONS
 
 **v2.9 收口（§4 三候选全完）**：`docs/17-谱拼接预算条款与RESIDUE-SPEC-01落实.md` + `protocol/SPEC_PROTO_06.md` + `protocol/spectral_budget_probe.py`（TOE-SYLVA `e55763af`）执行候选 3：λ₂ 拼接法则实测为 soft-min（直并谱集定律 λ₂ 断接归零）与 join 精确公式超可加（加法是下预算）、预算方向为最差割上界（RQ 桥割 + 归一化 Cheeger，K₈ 饱和 8/7）、barbell 必败见证（组件 4 vs 全局 0.354，塌缩 11.3 倍）、1 次正齐次性实测；`RESIDUE-SPEC-01 → Reconciled`；16/16 自测、5/5 探针、`core_sha256 = 933010a3f4e7d04aa9a5d97f69f135a5b981bd356086d8310baf7ed9db6ea2ed`。
 
+**工作情况说明与交接（2026-12-24）**：`docs/18-工作情况说明与工作交接.md` + `protocol/WORK_STATUS_AND_HANDOVER.md`——v2.0→v2.9 全程时间线与提交锚点、八套探测器资产清单、七条 `RESIDUE-*` 状态表（四条 `Reconciled` 仅余外部收讫、CUT-01/ALPHA-03 维持 `Overclaim` 且解锁条件已书面固定、BALANCE-01 降级、ADELIC-01 独立悬置）、后续工作交代（P0 外部收讫包 → P1 CUT-01 定价泛函与 $h(T)$ 高度预算 → P2 ALPHA-03 四项合取）与交接纪律（三态动词、L1 不越级、`STRUCTURAL_ANALOGY` 标注、探测器约定）。
+
 ## 上下游
 
 - **上游源文本**：`openai/math`（ATG / Adelic comparison / Absolute spectral height）
