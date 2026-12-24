@@ -59,9 +59,9 @@
 
 按第 3 步的抽象化路线，把 ATG 的「双赋值定价」从素数 2、平面点配置与算术高度中剥离，提炼为一般 **valuation / 理想 / 规范化协议下的定价接口**，再在 TOE 已有接口上重新实例化：
 
-- $C(v)$ 与 α 型谱量 → 检验 Strassen 三公理，缺哪条补哪条；
-- $R_{t\to u}\circ R_{s\to t}\simeq_\varepsilon R_{s\to u}$ → 单一 $\varepsilon$ 升为双参数相容条款（一般赋值与理想，不绑定 $2^q$）；
-- $\lambda_2$ / 谱三元组 → 用 soft-max 与规范化协议重述为可拼接的局部—整体预算。
+- ✅ $C(v)$ 与 α 型谱量 → 检验 Strassen 三公理，缺哪条补哪条（已执行：`ATG_AXIOM_CHECK.md`，`NOT_ATG_AXIOMATIC`，D-协议 v2.7）；
+- ✅ $R_{t\to u}\circ R_{s\to t}\simeq_\varepsilon R_{s\to u}$ → 单一 $\varepsilon$ 升为双参数相容条款（已执行：`ERR_PROTO_05.md` 复合预算律 $(b_c,q_c)=(b_k,\min_i q_i)$ + 单调地板 + $b/q\to0$ 链稳定性，D-协议 v2.8）；
+- ✅ $\lambda_2$ / 谱三元组 → 用 soft-max 与规范化协议重述为可拼接的局部—整体预算（已执行：`SPEC_PROTO_06.md`，拼接法则实测为 soft-min/join 超可加、预算方向为最差割上界，D-协议 v2.9）。
 
 边界：取生成机制，不取算术载体；本条目不认领 ATG 的应用结论，不改变任何现有探测器与 CI 回执。
 

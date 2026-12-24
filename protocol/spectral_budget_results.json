@@ -1,0 +1,422 @@
+{
+  "schema": "toe-spectral-budget/core/1",
+  "core": {
+    "schema": "toe-spectral-budget/core/1",
+    "protocol_version": "D-2.9",
+    "audit_version": "2026-12-24.1",
+    "boundary": "纯数学接口的有限尺度可计算检验；替身语义已显式声明（STRUCTURAL_ANALOGY），不认领 ATG 结论、不作物理主张、不构成 RESIDUE-SPEC-01 的外部升档证据。",
+    "parameters": {
+      "tol": 1e-08,
+      "softmax_W": 1.0,
+      "graph_family": [
+        "P3",
+        "C4",
+        "K3",
+        "K13",
+        "K6",
+        "K8",
+        "P8",
+        "C8",
+        "K33",
+        "barbell_K4_e_K4"
+      ],
+      "barbell_bridge_cut": {
+        "cut": "S=clique1",
+        "edge_boundary": 1,
+        "vol_S": 12,
+        "vol_C": 16
+      },
+      "c011_citation": {
+        "source": "degeneracy-phase-study/docs/RESULTS_stability.md（1044 图、K=4）",
+        "balanced_quantile": {
+          "LAM2": 0.6092,
+          "TRANS": 0.592
+        },
+        "kmeans": {
+          "LAM2": 0.6187,
+          "TRANS": 0.6317
+        },
+        "max_seed_fluctuation": 0.0048
+      }
+    },
+    "probes": [
+      {
+        "probe": "P1_calibration_homogeneity",
+        "verdict": "OK",
+        "triple": {
+          "functional": "lambda_2 (combinatorial Laplacian algebraic connectivity)",
+          "normalization_protocol": "NORM-PROTO-03 口径声明 + 权重 1 次齐次（无额外归一化）",
+          "error_model": "谱不变量精确复核（trace/trace L²/det）+ 数值容差 1e-8"
+        },
+        "cases": [
+          {
+            "graph": "P3",
+            "c": 0.5,
+            "c_times_base": 0.4999999999999999,
+            "scaled": 0.4999999999999999,
+            "homogeneous": true
+          },
+          {
+            "graph": "P3",
+            "c": 3.0,
+            "c_times_base": 2.999999999999999,
+            "scaled": 2.999999999999999,
+            "homogeneous": true
+          },
+          {
+            "graph": "C4",
+            "c": 0.5,
+            "c_times_base": 1.0,
+            "scaled": 1.0,
+            "homogeneous": true
+          },
+          {
+            "graph": "C4",
+            "c": 3.0,
+            "c_times_base": 6.0,
+            "scaled": 5.999999999999999,
+            "homogeneous": true
+          },
+          {
+            "graph": "K33",
+            "c": 0.5,
+            "c_times_base": 1.499999999999999,
+            "scaled": 1.499999999999999,
+            "homogeneous": true
+          },
+          {
+            "graph": "K33",
+            "c": 3.0,
+            "c_times_base": 8.999999999999993,
+            "scaled": 8.999999999999996,
+            "homogeneous": true
+          },
+          {
+            "graph": "barbell_K4_e_K4",
+            "c": 0.5,
+            "c_times_base": 0.17712434446770492,
+            "scaled": 0.17712434446770492,
+            "homogeneous": true
+          },
+          {
+            "graph": "barbell_K4_e_K4",
+            "c": 3.0,
+            "c_times_base": 1.0627460668062296,
+            "scaled": 1.0627460668062334,
+            "homogeneous": true
+          }
+        ]
+      },
+      {
+        "probe": "P2_direct_sum_law",
+        "verdict": "OK",
+        "interpretation": "直并谱集 = 两部分谱集之并 ⇒ λ₂ 断接归零（soft-min 极端化），非 ATG soft-max ⇒ λ₂ 非 ATG 型可加定价（与 NOT_ATG_AXIOMATIC 一致）；拼接预算方向只能是瓶颈上界",
+        "cases": [
+          {
+            "pair": "P3⊔C4",
+            "lambda2_union": 0.0,
+            "zero_multiplicity": 2,
+            "expected_zero_multiplicity": 2,
+            "spec_is_multiset_union": true,
+            "atg_softmax_value": 2.584963
+          },
+          {
+            "pair": "K3⊔K13",
+            "lambda2_union": 0.0,
+            "zero_multiplicity": 2,
+            "expected_zero_multiplicity": 2,
+            "spec_is_multiset_union": true,
+            "atg_softmax_value": 3.321928
+          },
+          {
+            "pair": "P8⊔C8",
+            "lambda2_union": -0.0,
+            "zero_multiplicity": 2,
+            "expected_zero_multiplicity": 2,
+            "spec_is_multiset_union": true,
+            "atg_softmax_value": 1.385238
+          },
+          {
+            "pair": "K3⊔K33",
+            "lambda2_union": -0.0,
+            "zero_multiplicity": 2,
+            "expected_zero_multiplicity": 2,
+            "spec_is_multiset_union": true,
+            "atg_softmax_value": 4.0
+          }
+        ]
+      },
+      {
+        "probe": "P3_join_formula",
+        "verdict": "OK",
+        "interpretation": "join 是唯一使 λ₂ 超可加的拼接：加法预算是下界而非上界；等号见证 K3∨K3（组件完备）与严格见证 P3∨P3（4 > 2）",
+        "cases": [
+          {
+            "pair": "P3∨P3",
+            "lambda2_join": 4.0,
+            "predicted_min_formula": 4.0,
+            "formula_ok": true,
+            "additive_lower_budget": 2.0,
+            "superadditive": true,
+            "equality_witness": false
+          },
+          {
+            "pair": "K3∨K3",
+            "lambda2_join": 6.0,
+            "predicted_min_formula": 6.0,
+            "formula_ok": true,
+            "additive_lower_budget": 6.0,
+            "superadditive": true,
+            "equality_witness": true
+          },
+          {
+            "pair": "C4∨C4",
+            "lambda2_join": 6.0,
+            "predicted_min_formula": 6.0,
+            "formula_ok": true,
+            "additive_lower_budget": 4.0,
+            "superadditive": true,
+            "equality_witness": false
+          },
+          {
+            "pair": "K13∨C4",
+            "lambda2_join": 5.0,
+            "predicted_min_formula": 5.0,
+            "formula_ok": true,
+            "additive_lower_budget": 3.0,
+            "superadditive": true,
+            "equality_witness": false
+          },
+          {
+            "pair": "K3∨K33",
+            "lambda2_join": 6.0,
+            "predicted_min_formula": 6.0,
+            "formula_ok": true,
+            "additive_lower_budget": 6.0,
+            "superadditive": true,
+            "equality_witness": true
+          }
+        ]
+      },
+      {
+        "probe": "P4_bottleneck_budget",
+        "verdict": "OK",
+        "barbell": {
+          "lambda2_global": 0.35424869,
+          "lambda2_component_K4": 4.0,
+          "collapse_ratio": 11.2915,
+          "must_fail_sentence": "「各组件 λ₂≥4 即可保证拼接后全局 λ₂ 不塌缩」→ 现假（4 vs 0.354，塌缩 11.3 倍）",
+          "rq_bridge_cut": 0.5,
+          "lambda2_le_rq": true
+        },
+        "normalized_cheeger_family": [
+          {
+            "graph": "P8",
+            "lambda2_norm": 0.09903113,
+            "conductance": 0.14285714,
+            "lower_phi2_over_2": 0.01020408,
+            "upper_2phi": 0.28571429,
+            "cheeger_ok": true
+          },
+          {
+            "graph": "C8",
+            "lambda2_norm": 0.29289322,
+            "conductance": 0.25,
+            "lower_phi2_over_2": 0.03125,
+            "upper_2phi": 0.5,
+            "cheeger_ok": true
+          },
+          {
+            "graph": "K8",
+            "lambda2_norm": 1.14285714,
+            "conductance": 0.57142857,
+            "lower_phi2_over_2": 0.16326531,
+            "upper_2phi": 1.14285714,
+            "cheeger_ok": true
+          },
+          {
+            "graph": "K33",
+            "lambda2_norm": 1.0,
+            "conductance": 0.55555556,
+            "lower_phi2_over_2": 0.15432099,
+            "upper_2phi": 1.11111111,
+            "cheeger_ok": true
+          },
+          {
+            "graph": "barbell_K4_e_K4",
+            "lambda2_norm": 0.11338248,
+            "conductance": 0.07692308,
+            "lower_phi2_over_2": 0.00295858,
+            "upper_2phi": 0.15384615,
+            "cheeger_ok": true
+          }
+        ],
+        "budget_direction": "λ₂ 与 λ̃₂ 均由最差割自上而下控制（瓶颈预算），局部连通性不给全局下界"
+      },
+      {
+        "probe": "P5_protocol_dependence",
+        "verdict": "OK",
+        "constant_calibration_scale_invariant": [
+          {
+            "graph": "union(P3,C4)",
+            "scaled_is_2x_base": true
+          },
+          {
+            "graph": "join(P3,C4)",
+            "scaled_is_2x_base": true
+          },
+          {
+            "graph": "union(K3,K13)",
+            "scaled_is_2x_base": true
+          },
+          {
+            "graph": "join(K3,K13)",
+            "scaled_is_2x_base": true
+          }
+        ],
+        "c011_triple_citation": {
+          "finding": "λ₂ 排名在平衡分位与 kmeans 码本间翻转 → 谱判别力依赖（泛函, 规范化协议, 误差模型）三元组",
+          "source": "degeneracy-phase-study/docs/RESULTS_stability.md（1044 图、K=4）",
+          "balanced_quantile": {
+            "LAM2": 0.6092,
+            "TRANS": 0.592
+          },
+          "kmeans": {
+            "LAM2": 0.6187,
+            "TRANS": 0.6317
+          },
+          "max_seed_fluctuation": 0.0048,
+          "citation_ok": true
+        }
+      }
+    ],
+    "selftest": [
+      {
+        "id": "S1_trace_exact_2m",
+        "passed": true
+      },
+      {
+        "id": "S2_trace_l2_exact",
+        "passed": true
+      },
+      {
+        "id": "S3_exact_kernel_P3_at_1",
+        "passed": true
+      },
+      {
+        "id": "S4_exact_kernel_family",
+        "passed": true
+      },
+      {
+        "id": "S5_union_spec_law",
+        "passed": true
+      },
+      {
+        "id": "S6_join_formula",
+        "passed": true
+      },
+      {
+        "id": "S7_join_superadditive",
+        "passed": true
+      },
+      {
+        "id": "S8_barbell_must_fail",
+        "passed": true
+      },
+      {
+        "id": "S9_rq_upper_bound",
+        "passed": true
+      },
+      {
+        "id": "S10_normalized_cheeger",
+        "passed": true
+      },
+      {
+        "id": "S11_homogeneity",
+        "passed": true
+      },
+      {
+        "id": "S12_scale_invariance",
+        "passed": true
+      },
+      {
+        "id": "S13_c011_citation",
+        "passed": true
+      },
+      {
+        "id": "S14_softmax_gap_positive",
+        "passed": true
+      },
+      {
+        "id": "S15_gate_verdicts",
+        "passed": true
+      },
+      {
+        "id": "S16_receipt_tamper_detected",
+        "passed": true
+      }
+    ],
+    "gates": [
+      {
+        "declared": {
+          "functional_triple": true,
+          "direct_sum_law": "soft-min",
+          "bottleneck_budget": "upper",
+          "homogeneity": true
+        },
+        "fields": {
+          "functional_triple": true,
+          "direct_sum_law_declared_softmin": true,
+          "bottleneck_budget_declared": true,
+          "homogeneity_declared": true
+        },
+        "verdict": "OK"
+      },
+      {
+        "declared": {
+          "functional_triple": true,
+          "direct_sum_law": "additive",
+          "bottleneck_budget": "upper",
+          "homogeneity": true
+        },
+        "fields": {
+          "functional_triple": true,
+          "direct_sum_law_declared_softmin": false,
+          "bottleneck_budget_declared": true,
+          "homogeneity_declared": true
+        },
+        "verdict": "BREAK"
+      }
+    ],
+    "residues": [
+      {
+        "residue_id": "RESIDUE-SPEC-01",
+        "interface": "谱不变量（framework/03 C(v)、谱三元组、degeneracy-phase-study）",
+        "claimed_class_to_correct_class": "谱量归一化无关 → （泛函, 规范化协议, 误差模型）三元组 + 直和法则声明",
+        "must_fail_sentence": "「同一不变量的优劣排序在平衡分位与 kmeans 码本下一致」→ 现假（C-011：0.6092 vs 0.5920；kmeans 0.6187 vs 0.6317）",
+        "free_parameters": [
+          "码本方法",
+          "规范化协议",
+          "种子波动"
+        ],
+        "break_tag": "BREAK(λ₂ 无条件最优, 码本方法依赖)",
+        "verdict": "Reconciled(SPEC-PROTO-06 直和法则与齐次性已书面声明)",
+        "level": "L1",
+        "eligible_to_promote": "false := external_receipt_confirmed",
+        "unlock_note": "本条目落实存活条件：直和法则声明为 soft-min（非 ATG soft-max）、瓶颈预算方向为上界（RQ/Cheeger）、齐次性 1 次；仍维持 L1、receiptConfirmed=false、禁止升档"
+      }
+    ]
+  },
+  "core_sha256": "933010a3f4e7d04aa9a5d97f69f135a5b981bd356086d8310baf7ed9db6ea2ed",
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "python framework/spectral_budget_probe.py --generated-at 1970-01-01T00:00:00Z",
+  "cwd": ".",
+  "boundary": "纯数学接口的有限尺度可计算检验；替身语义已显式声明（STRUCTURAL_ANALOGY），不认领 ATG 结论、不作物理主张、不构成 RESIDUE-SPEC-01 的外部升档证据。",
+  "summary": {
+    "probes_total": 5,
+    "probes_ok": 5,
+    "selftest_total": 16,
+    "selftest_passed": 16,
+    "all_green": true
+  }
+}

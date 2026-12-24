@@ -1,7 +1,7 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v2.8 · **日期**：2026-12-23 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v2.9 · **日期**：2026-12-24 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
 > **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
@@ -12,7 +12,8 @@
 > **v2.6 增补**：`framework/LOCAL_PROTO_04.md` + `framework/local_proto_04_probe.py` 以「节点 = 点、同点收缩/异点外积、一阶 $C(v)$ 与二阶 $\chi$ 分离」书面声明格式，内部收口 `RESIDUE-LOCAL-01 → Reconciled(LOCAL-PROTO-04 格式已书面声明)`；复算 N1–N5（5/5、9/9 自测），NORM-PROTO-03 无回归且 `RESIDUE-CUT-01` 仍独立悬置。
 > **v2.7 增补**：`framework/ATG_AXIOM_CHECK.md` + `framework/atg_axiom_check.py` 执行 `UNIFIED_MATH_TOOLKIT.md` §4 候选，对 TOE $C(v)$ 做 ATG（Strassen）三公理显式检验：A1 积可加 `BREAK`（实测乘性 $H_C(G\otimes H)=\delta_1^{-1}H_C(G)H_C(H)$）、A2 弱替身 `OK`/张量限制 `UNTESTED`、A3 直和 soft-max `BREAK`（超限 $m-W$ 线性发散）⇒ `NOT_ATG_AXIOMATIC`；同时为 `RESIDUE-CUT-01` 构造非二体不变量候选 Ψ-hd（2×2×2 Cayley 超行列式，GL(2)³ 不变，Y=1 vs U=0）与 Ψ-3（任意 d 主子块和，Y=$\binom d2$ vs U=0），明确候选非定价泛函、`RESIDUE-CUT-01` 保持 `Overclaim`/L1 未升档（4/4 探针、12/12 自测）。
 > **v2.8 增补**：`framework/ERR_PROTO_05.md` + `framework/two_error_composition_probe.py` 执行 `UNIFIED_MATH_TOOLKIT.md` §4 候选 2，把 $R_{t\to u}\circ R_{s\to t}\simeq_\varepsilon R_{s\to u}$ 的单一 $\varepsilon$ 升为链级双参数相容条款：复合预算律 $(b_c,q_c)=(b_k,\min_i q_i)$（命题 2.2）、每步相容 ⇏ 链相容必败见证（链比值 10 vs 每步 0.1）、单调地板充分条件与 $b/q\to0$ 链稳定性（命题 3.3/3.4）；`RESIDUE-ERR-01 → Reconciled(ERR-PROTO-05 条款已书面声明)`，维持 L1/`receiptConfirmed=false`（5/5 探针、18/18 自测）。
-> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）；`framework/two_error_composition_probe.py` → `framework/two_error_composition_results.json`（5/5 探针、18/18 自测、确定性 `core_sha256` 回执）
+> **v2.9 增补**（2026-12-24）：`framework/SPEC_PROTO_06.md` + `framework/spectral_budget_probe.py` 执行 `UNIFIED_MATH_TOOLKIT.md` §4 候选 3（三条候选全部完成）：λ₂ 拼接法则实测为 soft-min（直并谱集定律 λ₂ 断接归零）与 join 精确公式 $\lambda_2(G\vee H)=\min(N,n_2+\lambda_2(G),n_1+\lambda_2(H))$ 超可加（加法是下预算），预算方向为最差割上界（RQ 桥割 + 归一化 Cheeger $\Phi^2/2\le\tilde\lambda_2\le 2\Phi$，$K_8$ 饱和）；barbell 必败见证（组件 4 vs 全局 0.354，壄缩 11.3 倍）；1 次正齐次性实测；`RESIDUE-SPEC-01 → Reconciled(SPEC-PROTO-06 直和法则与齐次性已书面声明)`（5/5 探针、16/16 自测）。
+> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）；`framework/two_error_composition_probe.py` → `framework/two_error_composition_results.json`（5/5 探针、18/18 自测、确定性 `core_sha256` 回执）；`framework/spectral_budget_probe.py` → `framework/spectral_budget_results.json`（5/5 探针、16/16 自测、确定性 `core_sha256` 回执）
 
 ---
 
@@ -143,6 +144,19 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致：`monotone_floors`（或 $\delta_{\rm chain}\le\delta_{\max}$）不成立即 `BREAK`；`norm_control` 缺失记 `UNTESTED`。机器门禁见 `framework/two_error_composition_probe.py` 的 `composition_gate()`。
 
+### 1.11 谱拼接预算条款（`SPECTRAL-BUDGET-ADMISSIBILITY` · v2.9 增补）
+
+源自 `framework/UNIFIED_MATH_TOOLKIT.md` §4 候选 3 与 `framework/SPEC_PROTO_06.md`：凡把谱量（$\lambda_2$、谱三元组、保持率）用于拼接或跨层推导，须交出：
+
+| 字段 | 要求 | 反面症状 |
+|---|---|---|
+| `functional_triple` | 报（泛函, 规范化协议, 误差模型）三元组 | 跨码本/协议比大小（C-011 排名翻转） |
+| `direct_sum_law` | 声明 `soft-min`（直并谱集定律 λ₂ 断接归零；join 精确公式 $\min(N,n_2+\lambda_2(G),n_1+\lambda_2(H))$ 超可加）；宣称 `additive` 上界即 `BREAK` | 「拼接后 λ₂ ≤ 部件之和」当上界（加法实为 join 的下预算） |
+| `bottleneck_budget` | 预算方向为上界（割 RQ / 归一化 Cheeger $\tilde\lambda_2\le 2\Phi$）；局部连通性不作全局下界 | 「组件高连通 ⇒ 全局高 λ₂」（barbell 壄缩 11.3 倍见证） |
+| `homogeneity` | 声明 1 次齐次与常数校准换算 | 未声明口径直接引用 $\langle C\rangle$ 型谱量 |
+
+裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致；机器门禁见 `framework/spectral_budget_probe.py` 的 `spectral_budget_gate()`。
+
 ---
 
 ## 2. 六道已有接口的解构清单
@@ -156,7 +170,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | 3 | 精确→近似 / 粗粒化 $\simeq_\varepsilon$（`MATH_PHYSICS_WORLDVIEW` §3.2） | 单一实数容差 $\varepsilon$，复合可逐层累加 | ATG 定理 2.1：$Y=Z+G+E$，$Z\in2^{-b}\mathbb Z$、$G\in2^{q}\mathbb Z$、$\|E\|_F\le\epsilon\|Y\|_F$ ⇒ $R\ge(1-\epsilon^2)r\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}$；且 §2 证明积分割秩不满足直和 soft-max | `RESIDUE-ERR-01` 误差三元组 $(\epsilon,b,q)$ | **已解构并内部收口**（演练 D-B、D-C；链级条款 `ERR-PROTO-05`） |
 | 4 | 局部—整体 / 乘积公式（`framework/81` Freund–Witten、`framework/100` adelic DT） | 全位置乘积恒等闭合，补齐 p-adic 即完备 | ATG 定理 A.1 / 1.3：$\sum_v n_v(\mathbb E P_v-H)\le\lambda h(T)$；标量才退化为乘积公式 | `RESIDUE-ADELIC-01` 全局高度 = 局部亏损预算 | **已解构**（文本判据） |
 | 5 | 多链汇合 / $\alpha^{-1}\approx137$（`framework/101`） | 三条独立链落在同一数值即降低巧合概率 | ATG *Absolute spectral height* §1.2 平衡条件：质量均摊到共轭并加目标质量后，**任一直线不超过总质量一半** | `RESIDUE-BALANCE-01` 链空间与质量分布未声明 | **降级**（体检见 §4） |
-| 6 | 谱不变量（`framework/03` $C(v)$、谱三元组、`degeneracy-phase-study`） | 谱量对归一化、码本、分组不敏感 | ATG §3 要求完备测地 CAT(0)、点位正齐次 1 次、直和 soft-max；我方已实测 $\lambda_2$ 仅在平衡码本下最优 | `RESIDUE-SPEC-01` 谱判别力依赖规范化协议 | **存活（附条件）**：须声明齐次性与直和法则 |
+| 6 | 谱不变量（`framework/03` $C(v)$、谱三元组、`degeneracy-phase-study`） | 谱量对归一化、码本、分组不敏感 | ATG §3 要求完备测地 CAT(0)、点位正齐次 1 次、直和 soft-max；我方已实测 $\lambda_2$ 仅在平衡码本下最优 | `RESIDUE-SPEC-01` 谱判别力依赖规范化协议 | **存活（条件已内部落实）**：`SPEC-PROTO-06` 已声明齐次性与直和法则（soft-min/join 公式），外部收讫待 |
 
 ### 2.2 六元组字段级回填（R1）
 
@@ -167,7 +181,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | 3 | `S`=TOE 粗粒化 $R_{s\to t}$；`T`=ATG 双误差算术 $Y=Z+G+E$ | $\simeq_\varepsilon$ ↔ $(\epsilon,b,q)$ 预算；**函子性仅在三元组固定时成立** | `κ`=秩下界与 `b/q`（双侧可算，`ε=0.05`） | `λ`=单一标量 `ε`（L1/L3：丢掉算术分母与同余面） | `O`=定理 2.1 下界；`θ`=`b/q→0` 且实际秩≥下界；`N`=`b∈{0,2,4,8,12,24},q=8`；`decision=pass`（限三元组口径） | 存活（附条件，`RESIDUE-ERR-01` 已内部收口：链级条款 `ERR-PROTO-05`/§1.10，外部收讫待） |
 | 4 | `S`=全位置局部量；`T`=全局高度 `h(T)` | 局部亏损→高度预算；仅标量退化为乘积公式 | `κ`=亏损和 vs `λ·h(T)`（ATG 侧可算，TOE 侧缺 `h(T)` 构造） | `λ`=乘积恒等性（L3：方案依赖；L5：`h(T)` 在 TOE 未定义） | `O`=Σ亏损/高度；`θ`=≤λ；`N`=文本判据；`decision=untested` | 未建成（`RESIDUE-ADELIC-01`） |
 | 5 | `S`=三链数值汇合；`T`=ATG 平衡条件质量分布 | `φ` 缺：无链空间枚举、先验与均摊规则 | `κ`=链空间质量占比（ATG 侧可算，TOE 侧未定义） | `λ`=「三链独立」前提（L3：按目标 137 事后选取） | `O`=`p_max` 与均摊占比；`θ`=任一直线≤总质量 1/2；`N`=链空间未给出；`decision=fail` → 降级 L1 | `BREAK(平衡条件, 先验缺失)`（§4） |
-| 6 | `S`=图拉普拉斯谱；`T`=谱不变量/码本保持率 | 归一化协议 `φ` 必须与码本方法一并声明 | `κ`=`λ₂`、TRANS 保持率（附规范化协议后双侧可算） | `λ`=「最优不变量」跨码本排序（L3：码本方法依赖） | `O`=（不变量, 码本方法, 种子）三元组；`θ`=`effective_K==K` 且 `net_gain≥0.05`；`N`=1044 图、K=4；`decision=pass`（附条件） | 存活（附条件，`RESIDUE-SPEC-01`） |
+| 6 | `S`=图拉普拉斯谱；`T`=谱不变量/码本保持率 | 归一化协议 `φ` 必须与码本方法一并声明 | `κ`=`λ₂`、TRANS 保持率（附规范化协议后双侧可算） | `λ`=「最优不变量」跨码本排序（L3：码本方法依赖） | `O`=（不变量, 码本方法, 种子）三元组；`θ`=`effective_K==K` 且 `net_gain≥0.05`；`N`=1044 图、K=4；`decision=pass`（附条件） | 存活（条件已内部落实，`RESIDUE-SPEC-01`：`SPEC-PROTO-06`/§1.11，外部收讫待） |
 
 ---
 
@@ -260,7 +274,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | `RESIDUE-ERR-01` | 单一 `ε` 粗粒化 → 三元组 `(ε,b,q)` + 链级复合条款 | 「固定 `ε` 即可保证逐层粗粒化的秩下界不塌缩」→ 现假（D-C：`b/q=3` 时下界 7.910→1.977；链级见证：每步 0.1、链 10） | `Reconciled(ERR-PROTO-05 条款已书面声明)` / L1 | `false` := `external_receipt_confirmed`（算术稳定性条款已内部书面声明并机器复核，仅余外部收讫） |
 | `RESIDUE-LOCAL-01` | 「点」直观自明 → 局域性 = 必须声明的 leg→point 分组格式 | 「不声明 leg→point 分组即可由 TOE 因果邻域或层化原语唯一确定局域更新与收缩律」→ 现假（L-A/B/C）；现已由 `LOCAL-PROTO-04` 书面声明格式并复算（N1–N5 5/5） | `Reconciled(LOCAL-PROTO-04 格式已书面声明)` / L1 | `false`：内部前两项已完成，仍须外部收讫；`RESIDUE-CUT-01` 与 `RESIDUE-ADELIC-01` 独立悬置，不得连带升级 |
 | `RESIDUE-ADELIC-01` | 全位置乘积闭合 → 高度亏损预算 | 「TOE 已有可计算的全局 `h(T)` 使局部亏损闭合」→ 现缺构造 | `Suspended` / L1 | `false` |
-| `RESIDUE-SPEC-01` | 谱量归一化无关 → 协议依赖 | 「同一不变量的优劣排序在平衡分位与 kmeans 码本下一致」→ 现假（C-011：λ₂ 0.609 vs TRANS 0.592；kmeans 反超 0.619 vs 0.632） | `Reconciled`（附条件） / L1 | 条件满足即存活：报告（泛函, 规范化协议, 误差模型）三元组 |
+| `RESIDUE-SPEC-01` | 谱量归一化无关 → 协议依赖 | 「同一不变量的优劣排序在平衡分位与 kmeans 码本下一致」→ 现假（C-011：λ₂ 0.609 vs TRANS 0.592；kmeans 反超 0.619 vs 0.632） | `Reconciled(SPEC-PROTO-06 直和法则与齐次性已书面声明)` / L1 | `false` := `external_receipt_confirmed`（存活条件已内部落实：三元组 + soft-min/join 法则 + 瓶颈上界 + 齐次性均已机器复核） |
 
 ### 4.4 v2.2 新增残余（来源 `GENERALIZED_TWO_ERROR_INTERFACE.md`）
 

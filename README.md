@@ -61,6 +61,8 @@ v2.1 增补见 `protocol/UNIFIED_MATH_TOOLKIT.md` 与 `protocol/INTERFACE_DECONS
 
 **v2.8 收口**：`docs/16-双误差复合稳定性条款与RESIDUE-ERR-01收口.md` + `protocol/ERR_PROTO_05.md` + `protocol/two_error_composition_probe.py`（TOE-SYLVA `68030ca4`）执行 `UNIFIED_MATH_TOOLKIT.md` §4 候选 2，把 $R_{t\to u}\circ R_{s\to t}\simeq_\varepsilon R_{s\to u}$ 升为链级双参数相容条款（复合预算律 $(b_c,q_c)=(b_k,\min_i q_i)$、每步相容⇏链相容见证、单调地板充分条件、$b/q\to0$ 链稳定性），内部收口 `RESIDUE-ERR-01 → Reconciled`（仅余外部收讫）；18/18 自测、5/5 探针、`core_sha256 = 28a5d152f783e780bdb23b7c881a088d542004bbf866f1be6309ff8852d6c20d`。
 
+**v2.9 收口（§4 三候选全完）**：`docs/17-谱拼接预算条款与RESIDUE-SPEC-01落实.md` + `protocol/SPEC_PROTO_06.md` + `protocol/spectral_budget_probe.py`（TOE-SYLVA `e55763af`）执行候选 3：λ₂ 拼接法则实测为 soft-min（直并谱集定律 λ₂ 断接归零）与 join 精确公式超可加（加法是下预算）、预算方向为最差割上界（RQ 桥割 + 归一化 Cheeger，K₈ 饱和 8/7）、barbell 必败见证（组件 4 vs 全局 0.354，塌缩 11.3 倍）、1 次正齐次性实测；`RESIDUE-SPEC-01 → Reconciled`；16/16 自测、5/5 探针、`core_sha256 = 933010a3f4e7d04aa9a5d97f69f135a5b981bd356086d8310baf7ed9db6ea2ed`。
+
 ## 上下游
 
 - **上游源文本**：`openai/math`（ATG / Adelic comparison / Absolute spectral height）
