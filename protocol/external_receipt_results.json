@@ -1,0 +1,110 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "python framework/external_receipt_probe.py --generated-at 1970-01-01T00:00:00Z",
+  "cwd": ".",
+  "summary": {
+    "probes_total": 5,
+    "probes_ok": 5,
+    "selftest_total": 14,
+    "selftest_passed": 14,
+    "all_green": true
+  },
+  "core": {
+    "schema": "external-receipt-package-v1",
+    "index_file": "EXTERNAL_RECEIPT_PACKAGE.md",
+    "checklist_file": "INTERFACE_DECONSTRUCTION_CHECKLIST.md",
+    "expected_ids": [
+      "RESIDUE-ERR-01",
+      "RESIDUE-LOCAL-01",
+      "RESIDUE-SPEC-01",
+      "RESIDUE-NORM-02"
+    ],
+    "excluded_ids": [
+      "RESIDUE-CUT-01",
+      "RESIDUE-ALPHA-03",
+      "RESIDUE-ADELIC-01",
+      "RESIDUE-BALANCE-01",
+      "RESIDUE-VALUATION-01"
+    ],
+    "requests": [
+      {
+        "residue_id": "RESIDUE-ERR-01",
+        "current_verdict": "Reconciled(ERR-PROTO-05 条款已书面声明)/L1",
+        "eligible_to_promote": "false",
+        "external_receipt_confirmed": "false",
+        "clause": "§1.10 COMPOSITION-STABILITY-ADMISSIBILITY",
+        "clause_doc": "INTERFACE_DECONSTRUCTION_CHECKLIST.md",
+        "clause_marker": "COMPOSITION-STABILITY-ADMISSIBILITY",
+        "gate_script": "two_error_composition_probe.py",
+        "receipt_file": "two_error_composition_results.json",
+        "core_sha256": "28a5d152f783e780bdb23b7c881a088d542004bbf866f1be6309ff8852d6c20d",
+        "checklist_anchor": "固定 `ε` 即可保证逐层粗粒化的秩下界不塌缩"
+      },
+      {
+        "residue_id": "RESIDUE-LOCAL-01",
+        "current_verdict": "Reconciled(LOCAL-PROTO-04 格式已书面声明)/L1",
+        "eligible_to_promote": "false",
+        "external_receipt_confirmed": "false",
+        "clause": "LOCAL-PROTO-04（D-协议 §4.3）",
+        "clause_doc": "LOCAL_PROTO_04.md",
+        "clause_marker": "LOCAL-PROTO-04",
+        "gate_script": "local_proto_04_probe.py",
+        "receipt_file": "local_proto_04_results.json",
+        "core_sha256": "8ff3ea268c99e4bbc71957498974a8bfdfb7ab8785536864283327f9cebebc3e",
+        "checklist_anchor": "不声明 leg→point 分组即可由 TOE 因果邻域或层化原语唯一确定局域更新与收缩律"
+      },
+      {
+        "residue_id": "RESIDUE-SPEC-01",
+        "current_verdict": "Reconciled(SPEC-PROTO-06 直和法则与齐次性已书面声明)/L1",
+        "eligible_to_promote": "false",
+        "external_receipt_confirmed": "false",
+        "clause": "§1.11 SPECTRAL-BUDGET-ADMISSIBILITY",
+        "clause_doc": "INTERFACE_DECONSTRUCTION_CHECKLIST.md",
+        "clause_marker": "SPECTRAL-BUDGET-ADMISSIBILITY",
+        "gate_script": "spectral_budget_probe.py",
+        "receipt_file": "spectral_budget_results.json",
+        "core_sha256": "933010a3f4e7d04aa9a5d97f69f135a5b981bd356086d8310baf7ed9db6ea2ed",
+        "checklist_anchor": "同一不变量的优劣排序在平衡分位与 kmeans 码本下一致"
+      },
+      {
+        "residue_id": "RESIDUE-NORM-02",
+        "current_verdict": "Reconciled(规范化协议已书面声明)/L1",
+        "eligible_to_promote": "false",
+        "external_receipt_confirmed": "false",
+        "clause": "NORM-PROTO-03（03_mathematical_framework.md §1.2）",
+        "clause_doc": "03_mathematical_framework.md",
+        "clause_marker": "NORM-PROTO-03",
+        "gate_script": "generalized_two_error_interface.py",
+        "receipt_file": "generalized_two_error_results.json",
+        "core_sha256": "7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a",
+        "checklist_anchor": "未声明口径即可令谱表示与定义 1.2.1 自动一致"
+      }
+    ],
+    "receipt_hashes": {
+      "two_error_composition_results.json": {
+        "declared": "28a5d152f783e780bdb23b7c881a088d542004bbf866f1be6309ff8852d6c20d",
+        "recomputed": "28a5d152f783e780bdb23b7c881a088d542004bbf866f1be6309ff8852d6c20d"
+      },
+      "local_proto_04_results.json": {
+        "declared": "8ff3ea268c99e4bbc71957498974a8bfdfb7ab8785536864283327f9cebebc3e",
+        "recomputed": "8ff3ea268c99e4bbc71957498974a8bfdfb7ab8785536864283327f9cebebc3e"
+      },
+      "spectral_budget_results.json": {
+        "declared": "933010a3f4e7d04aa9a5d97f69f135a5b981bd356086d8310baf7ed9db6ea2ed",
+        "recomputed": "933010a3f4e7d04aa9a5d97f69f135a5b981bd356086d8310baf7ed9db6ea2ed"
+      },
+      "generalized_two_error_results.json": {
+        "declared": "7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a",
+        "recomputed": "7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a"
+      }
+    },
+    "form_fields": [
+      "reviewer",
+      "date",
+      "decision (ACCEPT / REJECT)",
+      "comment"
+    ],
+    "status": "PENDING_EXTERNAL_RECEIPT"
+  },
+  "core_sha256": "919193c9cf38d0fae02c14f969cefa74e30c9749c8ae13e4131ee33b600f249a"
+}

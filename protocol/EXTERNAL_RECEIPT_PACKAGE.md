@@ -1,0 +1,47 @@
+# EXTERNAL RECEIPT PACKAGE — 四条 Reconciled 残余的外部收讫请求包
+
+> **性质**：外部审阅收讫请求（方法协议治理；**不是**已完成的外部收讫）。
+> **日期**：2026-12-24 · **对应协议版本**：D-协议 v2.9 · **状态**：PENDING_EXTERNAL_RECEIPT。
+
+## 1. 本包目的与边界
+
+D-协议 v2.7–v2.9 已在内部书面声明并机器复核四条残余的存活/收口条款，但四条均维持 `level=L1`、`eligible_to_promote=false`，其中 `false := external_receipt_confirmed`。本包把这四条残余各压缩为一页 `receipt-request`，供外部审阅方逐条复核并**书面收讫**。
+
+**硬纪律**：本包提交时全部四条的 `external_receipt_confirmed = false`。审阅方未签字回传之前，任何条目不得写成 `fully closed`、`promotable` 或用于跨层推导。签名回传后须另立 `receipt-confirmed` 记录并更新 D-协议 §4 登记表，不得由本包自行翻真。
+
+## 2. 收讫请求清单
+
+| `residue_id` | 一页请求 | 条款 | 门禁脚本 / 回执 | `core_sha256` |
+|---|---|---|---|---|
+| `RESIDUE-ERR-01` | `receipt_requests/REQ-ERR-01.md` | §1.10 `COMPOSITION-STABILITY-ADMISSIBILITY` | `two_error_composition_probe.py` / `two_error_composition_results.json` | `28a5d152f783e780bdb23b7c881a088d542004bbf866f1be6309ff8852d6c20d` |
+| `RESIDUE-LOCAL-01` | `receipt_requests/REQ-LOCAL-01.md` | `LOCAL-PROTO-04`（D-协议 §4.3） | `local_proto_04_probe.py` / `local_proto_04_results.json` | `8ff3ea268c99e4bbc71957498974a8bfdfb7ab8785536864283327f9cebebc3e` |
+| `RESIDUE-SPEC-01` | `receipt_requests/REQ-SPEC-01.md` | §1.11 `SPECTRAL-BUDGET-ADMISSIBILITY` | `spectral_budget_probe.py` / `spectral_budget_results.json` | `933010a3f4e7d04aa9a5d97f69f135a5b981bd356086d8310baf7ed9db6ea2ed` |
+| `RESIDUE-NORM-02` | `receipt_requests/REQ-NORM-02.md` | `NORM-PROTO-03`（`03_mathematical_framework.md` §1.2） | `generalized_two_error_interface.py` / `generalized_two_error_results.json` | `7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a` |
+
+## 3. 排除项（本包不代收，禁止连带升级）
+
+| `residue_id` | 当前状态 | 不纳入本包的原因 |
+|---|---|---|
+| `RESIDUE-CUT-01` | `Overclaim` / L1 | 尚未满足解锁条件（任意 d 的 GL-不变三公理定价 + 三点载荷声明 + 双误差显式下界）；Ψ-hd/Ψ-3 只是非二体不变量候选，非定价泛函，见 `ATG_AXIOM_CHECK.md` §5 |
+| `RESIDUE-ALPHA-03` | `Overclaim(TARGET_VALUE_BACK_SOLVE)` / L1 | 四项合取缺前置（$\delta_1$ 第一性导出、$\ell_c/\ell_P$ 与 $N_{nodes}$ 独立测定、不用目标 137 反解、外部收讫），见 `ALPHA_NORMALIZATION_AUDIT.md` |
+| `RESIDUE-ADELIC-01` | `Suspended` / L1 | TOE 侧 `h(T)` 高度预算尚无构造，独立悬置，不得借 LOCAL-01 收讫连带升级 |
+| `RESIDUE-BALANCE-01` | 降级 / L1 | 链空间与质量分布未声明、平衡条件（任一直线 ≤ 总质量一半）未满足，体检见 D-协议 §4.2 |
+| `RESIDUE-VALUATION-01` | `BREAK(valuation_coherence)` / L1 | 混赋值 `1/16 < 1` 必败，仍待统一赋值或带高度预算的 adelic 家族 |
+
+## 4. 审阅执行步骤（可复跑）
+
+```bash
+python framework/external_receipt_probe.py --selftest
+python framework/external_receipt_probe.py --verify-receipt framework/external_receipt_results.json
+# 对每条请求独立复核门禁回执
+python framework/two_error_composition_probe.py --verify-receipt framework/two_error_composition_results.json
+python framework/local_proto_04_probe.py --verify-receipt framework/local_proto_04_results.json
+python framework/spectral_budget_probe.py --verify-receipt framework/spectral_budget_results.json
+python framework/generalized_two_error_interface.py --verify-receipt framework/generalized_two_error_results.json
+```
+
+完整性探针 `external_receipt_probe.py` 检查：4 份请求齐备、元数据字段完整、四条均未伪造收讫、引用回执的 `core_sha256` 与重新计算一致、门禁脚本与条款文档存在、必败句锚点与 D-协议 §4 一致、排除项未被夹带、外部回执签名栏为空；本包回执 `external_receipt_results.json` 的 `core_sha256 = 919193c9cf38d0fae02c14f969cefa74e30c9749c8ae13e4131ee33b600f249a`（5/5 探针、14/14 自测）。
+
+## 5. 外部回执填写方式
+
+每页末尾附 `外部收讫回执（由审阅方填写）` 表，含 `reviewer` / `date` / `decision(ACCEPT|REJECT)` / `comment` 四项空栏。审阅方签字回传后由维护方另立确认记录，并在 D-协议 §4.3/§4.4 中把对应 `eligible_to_promote` 的条件句更新为已收讫；在此之前本包所有请求一律保持 `PENDING_EXTERNAL_RECEIPT`。

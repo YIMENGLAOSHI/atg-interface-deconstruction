@@ -65,6 +65,8 @@ v2.1 增补见 `protocol/UNIFIED_MATH_TOOLKIT.md` 与 `protocol/INTERFACE_DECONS
 
 **工作情况说明与交接（2026-12-24）**：`docs/18-工作情况说明与工作交接.md` + `protocol/WORK_STATUS_AND_HANDOVER.md`——v2.0→v2.9 全程时间线与提交锚点、八套探测器资产清单、七条 `RESIDUE-*` 状态表（四条 `Reconciled` 仅余外部收讫、CUT-01/ALPHA-03 维持 `Overclaim` 且解锁条件已书面固定、BALANCE-01 降级、ADELIC-01 独立悬置）、后续工作交代（P0 外部收讫包 → P1 CUT-01 定价泛函与 $h(T)$ 高度预算 → P2 ALPHA-03 四项合取）与交接纪律（三态动词、L1 不越级、`STRUCTURAL_ANALOGY` 标注、探测器约定）。
 
+**P0 外部收讫请求包（2026-12-24，执行交接 §5）**：`docs/19-P0外部收讫请求包.md` + `protocol/EXTERNAL_RECEIPT_PACKAGE.md` + `protocol/receipt_requests/REQ-*.md`（ERR-01/LOCAL-01/SPEC-01/NORM-02 四条一页收讫请求，均为 `PENDING_EXTERNAL_RECEIPT`，`external_receipt_confirmed=false`）+ `protocol/external_receipt_probe.py`（TOE-SYLVA `0e3927e9`；14/14 自测、5/5 探针、`core_sha256 = 919193c9cf38d0fae02c14f969cefa74e30c9749c8ae13e4131ee33b600f249a`，篡改 exit=1；CI 增 `external-receipt-package` job 并独立复核四份引用回执）；五条排除项禁止夹带升级。
+
 ## 上下游
 
 - **上游源文本**：`openai/math`（ATG / Adelic comparison / Absolute spectral height）
