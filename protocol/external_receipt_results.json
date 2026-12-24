@@ -10,7 +10,7 @@
     "all_green": true
   },
   "core": {
-    "schema": "external-receipt-package-v1",
+    "schema": "external-receipt-package-v2",
     "index_file": "EXTERNAL_RECEIPT_PACKAGE.md",
     "checklist_file": "INTERFACE_DECONSTRUCTION_CHECKLIST.md",
     "expected_ids": [
@@ -19,12 +19,12 @@
       "RESIDUE-SPEC-01",
       "RESIDUE-NORM-02",
       "RESIDUE-CUT-01",
-      "RESIDUE-ADELIC-01"
+      "RESIDUE-ADELIC-01",
+      "RESIDUE-VALUATION-01"
     ],
     "excluded_ids": [
       "RESIDUE-ALPHA-03",
-      "RESIDUE-BALANCE-01",
-      "RESIDUE-VALUATION-01"
+      "RESIDUE-BALANCE-01"
     ],
     "requests": [
       {
@@ -104,6 +104,19 @@
         "receipt_file": "adelic_height_results.json",
         "core_sha256": "b09ddaaf407893f5209191bb90429d30140a1c6041b61485960ca3d5659519fa",
         "checklist_anchor": "仅用 Archimedean 高度即可闭合全位置亏损"
+      },
+      {
+        "residue_id": "RESIDUE-VALUATION-01",
+        "current_verdict": "Reconciled(VALUATION-PROTO-09 位置配对与有效增益条款已书面声明)/L1",
+        "eligible_to_promote": "false",
+        "external_receipt_confirmed": "false",
+        "clause": "§1.14 VALUATION-COHERENCE-ADMISSIBILITY",
+        "clause_doc": "INTERFACE_DECONSTRUCTION_CHECKLIST.md",
+        "clause_marker": "VALUATION-COHERENCE-ADMISSIBILITY",
+        "gate_script": "valuation_coherence_probe.py",
+        "receipt_file": "valuation_coherence_results.json",
+        "core_sha256": "53808d3d611d545a8f3847c3b809450954a792cf72492e2c3e8996c24a777924",
+        "checklist_anchor": "取 $Z\\in2^{-b}\\mathbb Z$、$G\\in3^q\\mathbb Z$ 仍得统一余子式下界"
       }
     ],
     "receipt_hashes": {
@@ -130,6 +143,10 @@
       "adelic_height_results.json": {
         "declared": "b09ddaaf407893f5209191bb90429d30140a1c6041b61485960ca3d5659519fa",
         "recomputed": "b09ddaaf407893f5209191bb90429d30140a1c6041b61485960ca3d5659519fa"
+      },
+      "valuation_coherence_results.json": {
+        "declared": "53808d3d611d545a8f3847c3b809450954a792cf72492e2c3e8996c24a777924",
+        "recomputed": "53808d3d611d545a8f3847c3b809450954a792cf72492e2c3e8996c24a777924"
       }
     },
     "form_fields": [
@@ -140,5 +157,5 @@
     ],
     "status": "PENDING_EXTERNAL_RECEIPT"
   },
-  "core_sha256": "e8551d6110778bfe80879b023b395b807deb007b0d1fb97c1bfcc5cf611593a0"
+  "core_sha256": "d9c04a6b5e552088d19baf85496c4ca4935cedb9cfc8ea494815a95236e37eee"
 }

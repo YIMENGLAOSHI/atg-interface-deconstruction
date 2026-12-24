@@ -1,7 +1,7 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v3.1 · **日期**：2026-12-24 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v3.2 · **日期**：2026-12-24 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
 > **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
@@ -17,6 +17,7 @@
 > **P0 外部收讫包**：`framework/EXTERNAL_RECEIPT_PACKAGE.md` + `framework/receipt_requests/REQ-*.md`（ERR-01/LOCAL-01/SPEC-01/NORM-02/CUT-01/ADELIC-01 六条一页收讫请求，均保持 `external_receipt_confirmed=false`），配套 `external_receipt_probe.py`（5/5 探针、14/14 自测、确定性回执 `e8551d61…93a0`）；排除项 ALPHA-03/BALANCE-01/VALUATION-01 禁止夹带升级。
 > **v3.0 增补**（2026-12-24，执行交接 §5 P1）：`framework/CUT_PROTO_07.md` + `framework/cut_pricing_probe.py` 落实 `RESIDUE-CUT-01` 内部三项解锁条件——GL-不变任意 d 三公理向量价格 $W_\mu(T)=(\log_2 r_i)$（A1 精确可加 / A2 限制单调 / A3 soft-max 宽 1）、三点奇异载荷 $\Lambda_3=\deg\gcd(\Delta_T,\partial\Delta_T)$（与 `LOCAL-PROTO-04` 一阶割秩分离）、`ERR-PROTO-05` 双误差显式下界；必败见证 $W_\mu$ 割盲（$d=2..8$）与 $\Lambda_3$ 在 $d=3$ 失效同时入库。`RESIDUE-CUT-01 → Reconciled(CUT-PROTO-07 内部三项已书面声明)`，维持 L1/`receiptConfirmed=false`（5/5 探针、14/14 自测）。
 > **v3.1 增补**（2026-12-24，执行交接 §5 P1）：`framework/ADELIC_PROTO_08.md` + `framework/adelic_height_probe.py` 独立构造 TOE 侧全局高度 $h(T)=\log\max(\|N\|_\infty,D)$（$T=N/D$ 既约，仿射 Weil 高度，$h=\sum_v H_v$ 精确），全位置亏损 $\kappa=\sum_v(H_v-\mathbb E P_v)\le 1\cdot h(T)$ 且 $\lambda=1$ 渐近锐（$\kappa/h\to1-1/n$）；标量 $n=1$ 退化为乘积公式 $\kappa=0$；必败见证 Archimedean-only 预算对 $T=(2^{-a},1^{n-1})$ 击穿（$H_\infty=0$，$\kappa=(1-1/n)a\ln2\to\infty$）。`RESIDUE-ADELIC-01 → Reconciled(ADELIC-PROTO-08 h(T) 与局部亏损预算已书面声明)`，维持 L1/`receiptConfirmed=false`；不自动收口 `RESIDUE-VALUATION-01`（5/5 探针、22/22 自测）。
+> **v3.2 增补**（2026-12-24，独立收口 `RESIDUE-VALUATION-01`）：`framework/VALUATION_PROTO_09.md` + `framework/valuation_coherence_probe.py` 定位赋值相容性的精确断点——ATG 下界中的整除阶须为分母位置的有效增益 $q_{\rm eff}=\gamma_{v_b}(G)=\min_{ij}v_{v_b}(G_{ij})$，同赋值时 $=q$、混赋值时 $=0$；统一下界 $B_m$ 对 $m\in\{2,3,5,7\}$ 载体独立且随 $b/q$ 单调（$B_2=7.90970083$），混赋值 $2^{-4}/3^1$ 格最小步长 $1/16<1$、崩溃阈值 $p^{bR}>\ell^{q(s-R)}$；受控 adelic 家族须满足 $S_b\cap S_q\neq\emptyset$ 且 $\delta_*\to0$，与 `ADELIC-PROTO-08` 的 $\kappa\le h$ 正交（同高度 $\log 6$ 两实例增益一正一零）。`RESIDUE-VALUATION-01 → Reconciled(VALUATION-PROTO-09 位置配对与有效增益条款已书面声明)`，维持 L1/`receiptConfirmed=false`，补入 P0 收讫包 `REQ-VALUATION-01.md`（5/5 探针、20/20 自测）。
 > **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）；`framework/two_error_composition_probe.py` → `framework/two_error_composition_results.json`（5/5 探针、18/18 自测、确定性 `core_sha256` 回执）；`framework/spectral_budget_probe.py` → `framework/spectral_budget_results.json`（5/5 探针、16/16 自测、确定性 `core_sha256` 回执）；`framework/external_receipt_probe.py` → `framework/external_receipt_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/cut_pricing_probe.py` → `framework/cut_pricing_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/adelic_height_probe.py` → `framework/adelic_height_results.json`（5/5 探针、22/22 自测、确定性 `core_sha256` 回执）
 
 ---
@@ -185,6 +186,19 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致；机器门禁见 `framework/adelic_height_probe.py` 的 `adelic_height_gate()`。本条款为 §1.8 `valuation_coherence` 提供「带高度预算的受控 adelic 家族」这一合法载体，但**不自动收口** `RESIDUE-VALUATION-01`，且不引用 `CUT-PROTO-07` / `LOCAL-PROTO-04` 的中间结论。
 
+### 1.14 赋值相容性与有效整除增益条款（`VALUATION-COHERENCE-ADMISSIBILITY` · v3.2 增补）
+
+源自 `framework/VALUATION_PROTO_09.md`：凡把 §1.8 `TWO-ERROR-ADMISSIBILITY` 的代数面迁移到任意赋值载体或受控 adelic 家族，须同时交出：
+
+| 字段 | 要求 | 反面症状 |
+|---|---|---|
+| `effective_gain` | 声明分母位置 $v_b$ 与整除位置 $v_q$，且下界中的整除阶取 $q_{\rm eff}=\gamma_{v_b}(G)=\min_{ij}v_{v_b}(G_{ij})$（同赋值 $=q$，异赋值 $=0$） | 把 $2^{-b}\mathbb Z$ 与 $3^q\mathbb Z$ 的 $q$ 直接代入统一余子式下界（$1/16<1$） |
+| `place_pairing` | 受控 adelic 家族须交 $S_b\cap S_q\neq\emptyset$ 的公共位置 $v_*$ 与 $\delta_*=b_*/q_*\to0$，链级按 `ERR-PROTO-05` 地板律总账 | 仅报标量高度 $h(T)$ 或仅称「两误差都很小」，未声明位置配对 |
+| `height_orthogonality` | 声明 $\kappa\le h(T)$ 只封顶亏损、不恢复余子式下界；附同高度一正一零增益对照 | 以 `ADELIC-PROTO-08` 高度闭合替代 `valuation_coherence` |
+| `must_fail_anchor` | 附混赋值崩溃见证 $2^{-4}/3^1$（$B_2=0$、步长 $1/16<1$）与整数阈值 $p^{bR}>\ell^{q(s-R)}$ | 宣称「取机制不取载体」即允许任意互不相容赋值混用 |
+
+裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致；机器门禁见 `framework/valuation_coherence_probe.py` 的 `valuation_coherence_gate()`。本条款不认领 ATG 的 $w/P$ 数值结论，不触碰 `RESIDUE-ALPHA-03` / `RESIDUE-BALANCE-01`。
+
 ---
 
 ## 2. 六道已有接口的解构清单
@@ -309,7 +323,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | `residue_id` | `claimed_class → correct_class` | `must_fail_sentence` | `verdict` / `level` | `eligible_to_promote` |
 |---|---|---|---|---|
 | `RESIDUE-NORM-02` | `DERIVATION/Metric` → 带规范化协议的局部连通性度量 | 「在 $w=1$、$\delta=1/(1+d^2)$ 下，未声明口径即可令谱表示与定义 1.2.1 自动一致」→ 现假（严格因子 2） | `Reconciled(规范化协议已书面声明)` / L1 | `false`：内部三定理已按 `NORM-PROTO-03` 复算收口（G-B2 5/5）；外部收讫与 §5.1 $\alpha$ 口径复核仍待完成 |
-| `RESIDUE-VALUATION-01` | 任意两类误差 → 单一离散赋值/受控 adelic 家族 | 「取 $Z\in2^{-b}\mathbb Z$、$G\in3^q\mathbb Z$ 仍得统一余子式下界」→ 现假（$1/16<1$） | `BREAK(valuation_coherence)` / L1 | `false`：须给出统一赋值或带高度预算的 adelic 家族 |
+| `RESIDUE-VALUATION-01` | 任意两类误差 → 单一离散赋值/受控 adelic 家族 | 「取 $Z\in2^{-b}\mathbb Z$、$G\in3^q\mathbb Z$ 仍得统一余子式下界」→ 现假（$1/16<1$，$\gamma_2(G)=0$，$B_2=0$） | `Reconciled(VALUATION-PROTO-09 位置配对与有效增益条款已书面声明)` / L1 | `false` := `external_receipt_confirmed`（§1.14 四项已书面声明并机器复核，仅余外部收讫；混赋值崩溃见证不可删除，不宣称恢复下界） |
 
 ### 4.5 v2.4 新增残余（来源 `ALPHA_NORMALIZATION_AUDIT.md`）
 
@@ -323,6 +337,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 - `UNIFIED_MATH_TOOLKIT.md`：三件套定义、三层工具清单与五步生成工艺，并给出 §1.8 的理论依据与实例化候选；
 - `GENERALIZED_TWO_ERROR_INTERFACE.md`：§1.8 第六字段 `valuation_coherence` 的载体独立性/不兼容崩溃证明与三道 TOE 实例化裁决，配套独立探测器 `generalized_two_error_interface.py`；v1.1 增 `NORM-PROTO-03` 修复复核（G-B2）；
+- `VALUATION_PROTO_09.md`：§1.14 落地原文，以有效整除增益 $\gamma_{v_b}(G)$ 定位载体独立性边界，与 `ADELIC-PROTO-08` 高度预算正交，内部收口 `RESIDUE-VALUATION-01`，配套 `valuation_coherence_probe.py`（5/5 探针、20/20 自测）；
 - `03_mathematical_framework.md`：`NORM-PROTO-03` 落地原文（§1.2 规范化协议与 §1.3 三定理修订），§5.1 定理 5.1.2 的口径责任归因已更正为衰减核边值 $\delta_1$，数值预言力由 `RESIDUE-ALPHA-03` 登记；
 - `ALPHA_NORMALIZATION_AUDIT.md`：§3.2/§5.1 的 $\alpha_{em}$ 灵敏度、自由度与量纲审计，登记 `RESIDUE-ALPHA-03`；
 - `LOCALITY_PARTITION_AUDIT.md`：ATG §1.1 点分组律的数值化与 TOE 局域原语裁决，配套 `locality_partition_probe.py`，将 `RESIDUE-LOCAL-01` 由文本判据升级为定量 `Overclaim`；

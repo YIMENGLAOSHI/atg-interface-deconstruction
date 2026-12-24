@@ -1,0 +1,33 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "python framework/valuation_coherence_probe.py --generated-at 1970-01-01T00:00:00Z",
+  "cwd": ".",
+  "summary": {
+    "probes_total": 5,
+    "probes_ok": 5,
+    "selftest_total": 20,
+    "selftest_passed": 20,
+    "all_green": true
+  },
+  "core": {
+    "schema": "valuation-coherence-v1",
+    "triple": {
+      "functional": "effective divisibility gain gamma_{v_b}(G)=min_{ij} v_{v_b}(G_ij) and ATG lower bound B_m",
+      "normalization_protocol": "VALUATION-PROTO-09 (denominator place v_b, divisibility place v_q, reduced clear denominator)",
+      "error_model": "two-error (epsilon, b, q_eff) with q_eff=gamma_{v_b}(G); controlled adelic family with h(T) budget"
+    },
+    "proposition_effective_gain": "q in ATG bound must be gamma_{v_b}(G); gamma=q if p_b=p_q else 0",
+    "proposition_bound": "B_m(eps,b,q_eff,r)=(1-eps^2) r (q_eff-c_m)/(q_eff+b), c_m=log_m(1+eps/sqrt(1-eps^2))",
+    "must_fail_sentence": "「取 Z in 2^{-b}Z、G in 3^q Z 仍得统一余子式下界」→ 现假（gamma_2(G)=0，1/16<1）",
+    "adelic_orthogonality": "kappa<=h(T) from ADELIC-PROTO-08 is orthogonal to minor lower bound",
+    "anchors": {
+      "mixed_step_2m4_3q1": "1/16",
+      "coherent_bound_eps005_b0_q8_r8": 7.90970083,
+      "chain_must_fail_delta": 10.0
+    },
+    "gate_internal": "UNTESTED",
+    "eligible_to_promote": false,
+    "external_receipt_confirmed": false
+  },
+  "core_sha256": "53808d3d611d545a8f3847c3b809450954a792cf72492e2c3e8996c24a777924"
+}

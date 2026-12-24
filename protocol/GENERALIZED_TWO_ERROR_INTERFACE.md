@@ -26,7 +26,7 @@ $$R\ \ge\ (1-\epsilon^2)\,r\,\frac{q-\log_{|\pi|}\!\big(1+\epsilon/\sqrt{1-\epsi
 
 **命题 2.3（不兼容赋值崩溃，负对照）**：若分母与整除由互不相容赋值控制（如 $Z\in2^{-b}\mathbb Z$、$G\in3^q\mathbb Z$），则最小正余子式下界为 $3^{q(s-R)}/2^{bR}$，不再受单一赋值幂次约束；当 $bR>q(s-R)\log_2 3$ 时可 $<1$，迹反证失效。具体实例 $q=1,b=4,s=R=1$ 得 $1/16<1$。
 
-因此「取机制不取载体」**不是**把任意两类误差都放进双赋值条款，而必须保留 `valuation_coherence`：统一赋值或受控 adelic 家族。这已固化为 D-协议 §1.8 的第六字段与门 `two_error_gate_v22()`。
+因此「取机制不取载体」**不是**把任意两类误差都放进双赋值条款，而必须保留 `valuation_coherence`：统一赋值或受控 adelic 家族。这已固化为 D-协议 §1.8 的第六字段与门 `two_error_gate_v22()`。后续 `framework/VALUATION_PROTO_09.md`（D-协议 §1.14）进一步定位断点：命题 2.2 中的 $q$ 须替换为分母位置有效增益 $q_{\rm eff}=\gamma_{v_b}(G)$，同赋值时 $q_{\rm eff}=q$、混赋值时 $q_{\rm eff}=0$；并由 $\kappa\le h(T)$ 的高度预算正交性证明标量高度不能替代位置配对声明。
 
 ## 3. TOE 三道已有接口的实例化与定量裁决
 
@@ -54,7 +54,7 @@ $$R\ \ge\ (1-\epsilon^2)\,r\,\frac{q-\log_{|\pi|}\!\big(1+\epsilon/\sqrt{1-\epsi
 | `residue_id` | `claimed_class → correct_class` | `must_fail_sentence` | `verdict` / `level` | `eligible_to_promote` |
 |---|---|---|---|---|
 | `RESIDUE-NORM-02` | `DERIVATION/Metric` → 带规范化协议的局部连通性度量 | 「在 $w=1$、$\delta=1/(1+d^2)$ 下，未声明口径即可令谱表示与局部求和自动一致」→ 现假（严格因子 2） | `Reconciled(规范化协议已书面声明)` / L1 | `false`：内部三定理已按 NORM-PROTO-03 复算收口（G-B2 5/5）；外部收讫与 §5.1 $\alpha$ 口径复核仍待完成 |
-| `RESIDUE-VALUATION-01` | 任意两类误差 → 单一离散赋值/受控 adelic 家族 | 「取 $Z\in2^{-b}\mathbb Z$、$G\in3^q\mathbb Z$ 仍得统一余子式下界」→ 现假（$1/16<1$） | `BREAK(valuation_coherence)` / L1 | `false`：须给出统一赋值或带高度预算的 adelic 家族 |
+| `RESIDUE-VALUATION-01` | 任意两类误差 → 单一离散赋值/受控 adelic 家族 | 「取 $Z\in2^{-b}\mathbb Z$、$G\in3^q\mathbb Z$ 仍得统一余子式下界」→ 现假（$1/16<1$） | `Reconciled(VALUATION-PROTO-09 位置配对与有效增益条款已书面声明)` / L1 | `false` := `external_receipt_confirmed`（§1.14 已把崩溃定位为 $q_{\rm eff}=\gamma_{v_b}(G)=0$，仅余外部收讫；混赋值崩溃见证不可删除） |
 
 ## 5. 与既有文件的关系
 

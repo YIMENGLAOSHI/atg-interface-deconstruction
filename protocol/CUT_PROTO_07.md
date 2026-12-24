@@ -48,7 +48,7 @@ $$\Lambda_3(Y)=0\quad(d\ge2),\qquad \Lambda_3(U)=\begin{cases}1,&d=2\\0,&d=3\\d-
 
 $$R\ \ge\ (1-\epsilon^2)\,r\,\frac{q-\log_2\!\bigl(1+\epsilon/\sqrt{1-\epsilon^2}\bigr)}{q+b}.$$
 
-取 $\epsilon=0.05$、$r=q=8$：$b=0/2/4/8$ 对应下界 $5.54605/4.43751/3.69912/2.77282$（单调下降，$b/q\to0$ 稳定）。此即 `two_error_triple_with_explicit_bound`，且满足 §1.10 四字段门禁（不宣称逐步不塌缩 ⇒ 链不塌缩）。
+取 $\epsilon=0.05$、$r=q=8$：$b=0/2/4/8$ 对应下界 $7.90970083/6.32776066/5.27313388/3.95485041$（与 `cut_pricing_results.json` 一致，单调下降，$b/q\to0$ 稳定）。此即 `two_error_triple_with_explicit_bound`，且满足 §1.10 四字段门禁（不宣称逐步不塌缩 ⇒ 链不塌缩）。
 
 ## 5. 必败见证与越级防线（不可删除）
 
