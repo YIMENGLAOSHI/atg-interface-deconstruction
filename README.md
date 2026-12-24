@@ -77,6 +77,8 @@ v2.1 增补见 `protocol/UNIFIED_MATH_TOOLKIT.md` 与 `protocol/INTERFACE_DECONS
 
 **v3.4 ALPHA-PROTO-11（2026-12-24，固化 `RESIDUE-ALPHA-03` 硬前置，**不收口不升档**）**：`docs/24-ALPHA-PROTO-11与RESIDUE-ALPHA-03硬前置门禁.md` + `protocol/ALPHA_PROTO_11.md` + `protocol/alpha_derivation_gate_probe.py`（TOE-SYLVA `ed3bd620`）把 §5.1 写成 $\alpha^{-1}=(16/\pi^3)x^4N/(\delta_1^2m^2)$：弹性 $(+4,-2,+1,-2)$、精确反解 $x^*=(\pi^3\tau\delta_1^2m^2/(16N))^{1/4}$ 使水平集 3 维（固定 $\delta_1$ 后 2 自由度、18 组网格全命中）；`framework/03` §1.2.1 的 $\delta_1=1/2$ 属衰减核定义惯例而非排除竞争核的第一性导出（$\delta_1\times2$ 使 $\alpha_{em}\times4$）；诱饵目标 $100$ 使反解 $x$ 漂移 $0.92425399$ 倍，前瞻声明须不变。`RESIDUE-ALPHA-03` 维持 `Overclaim(TARGET_VALUE_BACK_SOLVE)`/L1、四项合取全假 ⇒ `BREAK`，不新增 `REQ-ALPHA-01.md`，P0 仍为八条；5/5 探针、24/24 自测、`core_sha256 = 94fca409e52c2ccef4a28e3a7d909da8e98ce1413f64c6976e3eea1cc968a726`；D-协议 §1.16 门禁 + CI `alpha-derivation-gate` job（23 jobs；十四套探测器 214/214 自测全绿）。
 
+**v3.5 治理台账一致性门禁（2026-12-24，治理维护，不新增准入条款）**：`docs/25-v3.5治理台账一致性门禁与交接文件刷新.md` + `protocol/governance_consistency_probe.py`（TOE-SYLVA `5b21601b`）把文档与回执不许悄悄漂移变成 CI 可判定项：逐份重算十四份回执 `core_sha256`、自测 214/214、D-协议 §4 九条残余（8 `Reconciled` + 1 `Overclaim(ALPHA-03)`）、P0 八条全 `false` 且排除项仅 ALPHA-03、请求文件元数据全 `false`、回执 core 无 `true` 收讫/升档标记、文档版本头一致与过期表述清除、CI 24 jobs 覆盖（含 `governance-consistency`）；同时刷新 `protocol/WORK_STATUS_AND_HANDOVER.md` 至 v3.5 实际状态并修正 D-协议头部过期表述（P0 八条 + 回执 `c2df413c…953e`）；5/5 探针、24/24 自测、`core_sha256 = b09ec6a0624c57504bc2def91ee8504e59f6db243fcd090b942b850623d32cbd`；15 套探测器 238/238 自测全绿，全部残余裁决不变。
+
 ## 上下游
 
 - **上游源文本**：`openai/math`（ATG / Adelic comparison / Absolute spectral height）

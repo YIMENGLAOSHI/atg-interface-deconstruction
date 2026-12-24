@@ -1,7 +1,7 @@
 # EXTERNAL RECEIPT PACKAGE — 八条 Reconciled 残余的外部收讫请求包
 
 > **性质**：外部审阅收讫请求（方法协议治理；**不是**已完成的外部收讫）。
-> **日期**：2026-12-24 · **对应协议版本**：D-协议 v3.4 · **状态**：PENDING_EXTERNAL_RECEIPT。
+> **日期**：2026-12-24 · **对应协议版本**：D-协议 v3.5 · **状态**：PENDING_EXTERNAL_RECEIPT。
 
 ## 1. 本包目的与边界
 
@@ -44,7 +44,7 @@ python framework/valuation_coherence_probe.py --verify-receipt framework/valuati
 python framework/balance_budget_probe.py --verify-receipt framework/balance_budget_results.json
 ```
 
-完整性探针 `external_receipt_probe.py` 检查：8 份请求齐备、元数据字段完整、八条均未伪造收讫、引用回执的 `core_sha256` 与重新计算一致、门禁脚本与条款文档存在、必败句锚点与 D-协议 §4 一致、排除项未被夹带、外部回执签名栏为空；本包回执 `external_receipt_results.json` 的 `core_sha256 = c2df413c4217be4251809cf7b33c6fff997aa07120bf3296884922716b4e953e`（5/5 探针、14/14 自测；v3.3 由七条扩至八条）。
+完整性探针 `external_receipt_probe.py` 检查：8 份请求齐备、元数据字段完整、八条均未伪造收讫、引用回执的 `core_sha256` 与重新计算一致、门禁脚本与条款文档存在、必败句锚点与 D-协议 §4 一致、排除项未被夹带、外部回执签名栏为空；本包回执 `external_receipt_results.json` 的 `core_sha256 = c2df413c4217be4251809cf7b33c6fff997aa07120bf3296884922716b4e953e`（5/5 探针、14/14 自测；v3.3 由七条扩至八条）。另由治理台账探针 `governance_consistency_probe.py` 跨文件复核八条仍全为 `false`、排除项仅 `RESIDUE-ALPHA-03`（v3.5，5/5 探针、24/24 自测）。
 
 ## 5. 外部回执填写方式
 

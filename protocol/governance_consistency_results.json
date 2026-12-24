@@ -1,0 +1,184 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "python framework/governance_consistency_probe.py --generated-at 1970-01-01T00:00:00Z",
+  "cwd": ".",
+  "summary": {
+    "probes_total": 5,
+    "probes_ok": 5,
+    "selftest_total": 24,
+    "selftest_passed": 24,
+    "all_green": true
+  },
+  "core": {
+    "schema": "governance-consistency-v1",
+    "checklist_version": "v3.5",
+    "handover_version": "v3.5",
+    "detector_count": 14,
+    "detector_expected": 14,
+    "receipt_hashes_recomputed_ok": 14,
+    "per_detector": {
+      "interface_deconstruction": {
+        "selftest_passed": 9,
+        "selftest_total": 9,
+        "expected_total": 9,
+        "aligned": true
+      },
+      "generalized_two_error": {
+        "selftest_passed": 11,
+        "selftest_total": 11,
+        "expected_total": 11,
+        "aligned": true
+      },
+      "locality_partition": {
+        "selftest_passed": 10,
+        "selftest_total": 10,
+        "expected_total": 10,
+        "aligned": true
+      },
+      "alpha_normalization": {
+        "selftest_passed": 8,
+        "selftest_total": 8,
+        "expected_total": 8,
+        "aligned": true
+      },
+      "local_proto_04": {
+        "selftest_passed": 9,
+        "selftest_total": 9,
+        "expected_total": 9,
+        "aligned": true
+      },
+      "atg_axiom_check": {
+        "selftest_passed": 12,
+        "selftest_total": 12,
+        "expected_total": 12,
+        "aligned": true
+      },
+      "two_error_composition": {
+        "selftest_passed": 18,
+        "selftest_total": 18,
+        "expected_total": 18,
+        "aligned": true
+      },
+      "spectral_budget": {
+        "selftest_passed": 16,
+        "selftest_total": 16,
+        "expected_total": 16,
+        "aligned": true
+      },
+      "external_receipt": {
+        "selftest_passed": 14,
+        "selftest_total": 14,
+        "expected_total": 14,
+        "aligned": true
+      },
+      "cut_pricing": {
+        "selftest_passed": 14,
+        "selftest_total": 14,
+        "expected_total": 14,
+        "aligned": true
+      },
+      "adelic_height": {
+        "selftest_passed": 22,
+        "selftest_total": 22,
+        "expected_total": 22,
+        "aligned": true
+      },
+      "valuation_coherence": {
+        "selftest_passed": 20,
+        "selftest_total": 20,
+        "expected_total": 20,
+        "aligned": true
+      },
+      "balance_budget": {
+        "selftest_passed": 27,
+        "selftest_total": 27,
+        "expected_total": 27,
+        "aligned": true
+      },
+      "alpha_derivation_gate": {
+        "selftest_passed": 24,
+        "selftest_total": 24,
+        "expected_total": 24,
+        "aligned": true
+      }
+    },
+    "selftest_passed": 214,
+    "selftest_total": 214,
+    "selftest_expected": 214,
+    "all_green": true,
+    "residues": {
+      "total": 9,
+      "reconciled": [
+        "RESIDUE-ADELIC-01",
+        "RESIDUE-BALANCE-01",
+        "RESIDUE-CUT-01",
+        "RESIDUE-ERR-01",
+        "RESIDUE-LOCAL-01",
+        "RESIDUE-NORM-02",
+        "RESIDUE-SPEC-01",
+        "RESIDUE-VALUATION-01"
+      ],
+      "reconciled_count": 8,
+      "overclaim": [
+        "RESIDUE-ALPHA-03"
+      ],
+      "overclaim_count": 1,
+      "eligible_all_false": true
+    },
+    "p0": {
+      "count": 8,
+      "ids": [
+        "RESIDUE-ERR-01",
+        "RESIDUE-LOCAL-01",
+        "RESIDUE-SPEC-01",
+        "RESIDUE-NORM-02",
+        "RESIDUE-CUT-01",
+        "RESIDUE-ADELIC-01",
+        "RESIDUE-VALUATION-01",
+        "RESIDUE-BALANCE-01"
+      ],
+      "status": "PENDING_EXTERNAL_RECEIPT",
+      "excluded_ids": [
+        "RESIDUE-ALPHA-03"
+      ],
+      "all_external_false": true,
+      "request_files_present": 8,
+      "request_files_all_false": 8
+    },
+    "forged_flag_count": 0,
+    "docs": {
+      "stale_handover": [],
+      "stale_checklist": [],
+      "handover_lists_all_residues": true,
+      "handover_lists_all_requests": true,
+      "handover_counts_ok": true,
+      "checklist_p0_line_ok": true
+    },
+    "ci": {
+      "present": true,
+      "jobs_total": 24,
+      "jobs_expected": 24,
+      "all_detector_jobs_present": true,
+      "coverage": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "must_fail_sentence": "文档写着全绿、回执却对不上哈希或计数立即翻车；任一 false 被写成 true 即判伪造",
+    "boundary": "只读复核，不改任何残余裁决，不翻真 external_receipt_confirmed"
+  },
+  "core_sha256": "b09ec6a0624c57504bc2def91ee8504e59f6db243fcd090b942b850623d32cbd"
+}
