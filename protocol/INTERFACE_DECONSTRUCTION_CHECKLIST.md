@@ -1,7 +1,7 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v3.2 · **日期**：2026-12-24 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v3.3 · **日期**：2026-12-24 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
 > **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
@@ -18,7 +18,8 @@
 > **v3.0 增补**（2026-12-24，执行交接 §5 P1）：`framework/CUT_PROTO_07.md` + `framework/cut_pricing_probe.py` 落实 `RESIDUE-CUT-01` 内部三项解锁条件——GL-不变任意 d 三公理向量价格 $W_\mu(T)=(\log_2 r_i)$（A1 精确可加 / A2 限制单调 / A3 soft-max 宽 1）、三点奇异载荷 $\Lambda_3=\deg\gcd(\Delta_T,\partial\Delta_T)$（与 `LOCAL-PROTO-04` 一阶割秩分离）、`ERR-PROTO-05` 双误差显式下界；必败见证 $W_\mu$ 割盲（$d=2..8$）与 $\Lambda_3$ 在 $d=3$ 失效同时入库。`RESIDUE-CUT-01 → Reconciled(CUT-PROTO-07 内部三项已书面声明)`，维持 L1/`receiptConfirmed=false`（5/5 探针、14/14 自测）。
 > **v3.1 增补**（2026-12-24，执行交接 §5 P1）：`framework/ADELIC_PROTO_08.md` + `framework/adelic_height_probe.py` 独立构造 TOE 侧全局高度 $h(T)=\log\max(\|N\|_\infty,D)$（$T=N/D$ 既约，仿射 Weil 高度，$h=\sum_v H_v$ 精确），全位置亏损 $\kappa=\sum_v(H_v-\mathbb E P_v)\le 1\cdot h(T)$ 且 $\lambda=1$ 渐近锐（$\kappa/h\to1-1/n$）；标量 $n=1$ 退化为乘积公式 $\kappa=0$；必败见证 Archimedean-only 预算对 $T=(2^{-a},1^{n-1})$ 击穿（$H_\infty=0$，$\kappa=(1-1/n)a\ln2\to\infty$）。`RESIDUE-ADELIC-01 → Reconciled(ADELIC-PROTO-08 h(T) 与局部亏损预算已书面声明)`，维持 L1/`receiptConfirmed=false`；不自动收口 `RESIDUE-VALUATION-01`（5/5 探针、22/22 自测）。
 > **v3.2 增补**（2026-12-24，独立收口 `RESIDUE-VALUATION-01`）：`framework/VALUATION_PROTO_09.md` + `framework/valuation_coherence_probe.py` 定位赋值相容性的精确断点——ATG 下界中的整除阶须为分母位置的有效增益 $q_{\rm eff}=\gamma_{v_b}(G)=\min_{ij}v_{v_b}(G_{ij})$，同赋值时 $=q$、混赋值时 $=0$；统一下界 $B_m$ 对 $m\in\{2,3,5,7\}$ 载体独立且随 $b/q$ 单调（$B_2=7.90970083$），混赋值 $2^{-4}/3^1$ 格最小步长 $1/16<1$、崩溃阈值 $p^{bR}>\ell^{q(s-R)}$；受控 adelic 家族须满足 $S_b\cap S_q\neq\emptyset$ 且 $\delta_*\to0$，与 `ADELIC-PROTO-08` 的 $\kappa\le h$ 正交（同高度 $\log 6$ 两实例增益一正一零）。`RESIDUE-VALUATION-01 → Reconciled(VALUATION-PROTO-09 位置配对与有效增益条款已书面声明)`，维持 L1/`receiptConfirmed=false`，补入 P0 收讫包 `REQ-VALUATION-01.md`（5/5 探针、20/20 自测）。
-> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）；`framework/two_error_composition_probe.py` → `framework/two_error_composition_results.json`（5/5 探针、18/18 自测、确定性 `core_sha256` 回执）；`framework/spectral_budget_probe.py` → `framework/spectral_budget_results.json`（5/5 探针、16/16 自测、确定性 `core_sha256` 回执）；`framework/external_receipt_probe.py` → `framework/external_receipt_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/cut_pricing_probe.py` → `framework/cut_pricing_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/adelic_height_probe.py` → `framework/adelic_height_results.json`（5/5 探针、22/22 自测、确定性 `core_sha256` 回执）
+> **v3.3 增补**（2026-12-24，独立收口 `RESIDUE-BALANCE-01`）：`framework/BALANCE_PROTO_10.md` + `framework/balance_budget_probe.py` 把「巧合概率压到不可能」升级为可机器复核的声明三元组 $(\mathcal C,\pi,m)$ 与 ATG 平衡条件 $\beta(\mu)=\max_i\mu_i\le1/2\iff h_\infty(\mu)\ge1$ bit：有限前瞻枚举命中代价封顶 $\log_2(N/s)$；选择偏倚崩溃律 $\mu_t=s/k+(k-s)/(kN)$ 存在有限 $N$ 当且仅当 $2s<k$ 且 $N\ge\lceil2(k-s)/(k-2s)\rceil$（$k=3,s=2$ 对任意有限 $N$ 击穿平衡，$\beta=203/303$）；前瞻独立三链代价 $3\log_2 101=19.97463445$ bit 对 $k$ 可加，共享目标选择塌缩为 $0$ bit。`framework/101` 五项声明全缺 ⇒ `BREAK`，数值接近度 $0.036$ 不是高度。`RESIDUE-BALANCE-01 → Reconciled(BALANCE-PROTO-10 链空间/先验/均摊与平衡判据已书面声明)` / L1，`balance_status_on_101=BREAK(平衡条件未满足)`，`eligible_to_promote=false`，补入 P0 收讫包 `REQ-BALANCE-01.md`；不触碰 `RESIDUE-ALPHA-03` 的 $\delta_1$ 硬前置（5/5 探针、27/27 自测）。
+> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）；`framework/two_error_composition_probe.py` → `framework/two_error_composition_results.json`（5/5 探针、18/18 自测、确定性 `core_sha256` 回执）；`framework/spectral_budget_probe.py` → `framework/spectral_budget_results.json`（5/5 探针、16/16 自测、确定性 `core_sha256` 回执）；`framework/external_receipt_probe.py` → `framework/external_receipt_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/cut_pricing_probe.py` → `framework/cut_pricing_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/adelic_height_probe.py` → `framework/adelic_height_results.json`（5/5 探针、22/22 自测、确定性 `core_sha256` 回执）；`framework/valuation_coherence_probe.py` → `framework/valuation_coherence_results.json`（5/5 探针、20/20 自测、确定性 `core_sha256` 回执）；`framework/balance_budget_probe.py` → `framework/balance_budget_results.json`（5/5 探针、27/27 自测、确定性 `core_sha256` 回执）
 
 ---
 
@@ -199,6 +200,20 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致；机器门禁见 `framework/valuation_coherence_probe.py` 的 `valuation_coherence_gate()`。本条款不认领 ATG 的 $w/P$ 数值结论，不触碰 `RESIDUE-ALPHA-03` / `RESIDUE-BALANCE-01`。
 
+### 1.15 巧合概率平衡条件与选择偏倚条款（`COINCIDENCE-BALANCE-ADMISSIBILITY` · v3.3 增补）
+
+源自 `framework/BALANCE_PROTO_10.md`：凡把「多条独立链数值汇合」表述为巧合概率降低或证据增强，须同时交出：
+
+| 字段 | 要求 | 反面症状 |
+|---|---|---|
+| `declaration_triple` | 前瞻声明 $(\mathcal C,\pi,m)$：有限候选链空间、归一化先验、链质量共轭均摊规则；缺项即巧合概率未定义 | `framework/101` 未枚举候选空间、未声明先验与均摊，$p_{\max}=137$ 直接取目标值 |
+| `balance_condition` | 汇总线质量 $\mu$ 满足 ATG 平衡条件 $\beta(\mu)=\max_i\mu_i\le\tfrac12\iff h_\infty(\mu)\ge1$ bit；全局预算取全空间高度而非数值接近度 $\Delta$ | 任一直线承载过半质量却以「三数吻合到 $0.036$」宣称低巧合概率 |
+| `finite_space_ceiling` | 报出窗口命中代价 $h_t=-\log_2\mu(\mathcal L_t)$ 及其有限上界 $\log_2(N/s)$，禁止「不可能巧合」全称宣称 | 有限枚举下声称巧合概率归零；忽略候选空间基数 |
+| `selection_independence` | 声明目标值未参与链选择；$k$ 条链中 $s$ 条反解时按 $\mu_t=s/k+(k-s)/(kN)$ 复核平衡存在性（$2s<k$ 且 $N\ge\lceil2(k-s)/(k-2s)\rceil$） | $k=3,s=2$ 任意有限 $N$ 均有 $\mu_t>1/2$；三链全反解时 $h_t=0$ |
+| `must_fail_anchor` | 附选择偏倚崩溃见证与「接近度≠高度」对照，并保留原必败句 | 用「三条链都给出 $137.036$」代替独立联合枚举的乘法律 |
+
+裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致；机器门禁见 `framework/balance_budget_probe.py` 的 `balance_gate()`。本条款仅书面声明巧合概率的合法载体与崩溃机制，**不宣称** `framework/101` 三链汇合成立，且**不触碰** `RESIDUE-ALPHA-03` 的 $\delta_1$ 第一性原理导出硬前置。
+
 ---
 
 ## 2. 六道已有接口的解构清单
@@ -211,7 +226,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | 2 | 局域性 / 可联合操作（因果邻域、层化切丛、局域更新） | 「点」与「局域」直观自明 | ATG *Simultaneous adelic comparison* §1.1：同点 leg 可收缩 $e_i\otimes e_j\mapsto\delta_{ij}$（秩 $d$），异点只能得 $a_ib_j$（秩 $\le1$）；积分映射不增几何价格 | `RESIDUE-LOCAL-01` 局域性 = 接口划分本身 | **已量化并内部收口**（L-A/B/C → `Overclaim`；`LOCAL-PROTO-04` 固定「节点=点」→ `Reconciled`） |
 | 3 | 精确→近似 / 粗粒化 $\simeq_\varepsilon$（`MATH_PHYSICS_WORLDVIEW` §3.2） | 单一实数容差 $\varepsilon$，复合可逐层累加 | ATG 定理 2.1：$Y=Z+G+E$，$Z\in2^{-b}\mathbb Z$、$G\in2^{q}\mathbb Z$、$\|E\|_F\le\epsilon\|Y\|_F$ ⇒ $R\ge(1-\epsilon^2)r\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}$；且 §2 证明积分割秩不满足直和 soft-max | `RESIDUE-ERR-01` 误差三元组 $(\epsilon,b,q)$ | **已解构并内部收口**（演练 D-B、D-C；链级条款 `ERR-PROTO-05`） |
 | 4 | 局部—整体 / 乘积公式（`framework/81` Freund–Witten、`framework/100` adelic DT） | 全位置乘积恒等闭合，补齐 p-adic 即完备 | ATG 定理 A.1 / 1.3：$\sum_v n_v(\mathbb E P_v-H)\le\lambda h(T)$；标量才退化为乘积公式 | `RESIDUE-ADELIC-01` 全局高度 = 局部亏损预算 | **已解构并内部收口**（`ADELIC-PROTO-08`：`h(T)` 构造 + $\kappa\le h$ + Archimedean-only 必败见证） |
-| 5 | 多链汇合 / $\alpha^{-1}\approx137$（`framework/101`） | 三条独立链落在同一数值即降低巧合概率 | ATG *Absolute spectral height* §1.2 平衡条件：质量均摊到共轭并加目标质量后，**任一直线不超过总质量一半** | `RESIDUE-BALANCE-01` 链空间与质量分布未声明 | **降级**（体检见 §4） |
+| 5 | 多链汇合 / $\alpha^{-1}\approx137$（`framework/101`） | 三条独立链落在同一数值即降低巧合概率 | ATG *Absolute spectral height* §1.2 平衡条件：质量均摊到共轭并加目标质量后，**任一直线不超过总质量一半** | `RESIDUE-BALANCE-01` 链空间与质量分布未声明 | **判据已书面声明并内部收口**（`BALANCE-PROTO-10`/§1.15；`framework/101` 仍 `BREAK(平衡条件未满足)`、外部收讫待） |
 | 6 | 谱不变量（`framework/03` $C(v)$、谱三元组、`degeneracy-phase-study`） | 谱量对归一化、码本、分组不敏感 | ATG §3 要求完备测地 CAT(0)、点位正齐次 1 次、直和 soft-max；我方已实测 $\lambda_2$ 仅在平衡码本下最优 | `RESIDUE-SPEC-01` 谱判别力依赖规范化协议 | **存活（条件已内部落实）**：`SPEC-PROTO-06` 已声明齐次性与直和法则（soft-min/join 公式），外部收讫待 |
 
 ### 2.2 六元组字段级回填（R1）
@@ -301,12 +316,12 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 | `must_fail_sentence` | 「不引入任何先验与均摊、仅由 TOE 内部参数即可前瞻性地把 $\alpha^{-1}$ 落在 $137\pm0.001$」→ **现假** |
 | `loss_entries` | `λ=(三链独立性, L3, 巧合概率)`；`λ=(高度预算 h(T), L5, 平衡条件)` |
 | `break_tag` | `BREAK(平衡条件, 先验与质量分布缺失)` |
-| `verdict` | `Circular-Pending`（含 C-012 选择偏倚） |
+| `verdict` | `Reconciled(BALANCE-PROTO-10 链空间/先验/均摊与平衡判据已书面声明)`（含 C-012 选择偏倚；`balance_status_on_101 = BREAK(平衡条件未满足)`） |
 | `level` | **L1**（仅作档案完备度与数值汇合线索，不作推导或独立预言） |
-| `eligible_to_promote` | `false` := `chain_space_enumerated && prior_weights_declared && mass_equalization_defined && !target_value_used_in_selection && external_receipt_confirmed`；五项全真方可升档 |
+| `eligible_to_promote` | `false` := `chain_space_enumerated && prior_weights_declared && mass_equalization_defined && !target_value_used_in_selection && external_receipt_confirmed`；五项全真方可升档（`framework/101` 五项均未满足；判据书面声明不翻真，附 `REQ-BALANCE-01.md`） |
 | `receiptConfirmed` | `false`（无外部收讫人） |
 
-**裁决**：**降级（L1）**。在上述五项补齐并给出不依赖目标 $137$ 的前瞻预测、再检验类 ATG 平衡条件（任一链承载质量 ≤ 总质量一半）之前，禁止把「三链汇合降低巧合概率」写入正向证据链。
+**裁决**：**判定载体已书面声明，文本原主张仍降级（L1）**。`BALANCE-PROTO-10`/§1.15 已把五项声明与平衡条件 $\beta\le1/2\iff h_\infty\ge1$ bit、选择偏倚崩溃律 $\mu_t=s/k+(k-s)/(kN)$、有限空间天花板 $\log_2(N/s)$ 写成机器门禁并复核必败见证；但 `framework/101` 五项声明全缺且示意两反解链模型（$k=3,s=2$，$\beta=203/303>1/2$）对任意有限 $N$ 击穿平衡。在上述五项于 `framework/101` 上真正补齐并给出不依赖目标 $137$ 的前瞻预测、再检验平衡条件之前，禁止把「三链汇合降低巧合概率」写入正向证据链，亦不得触碰 `RESIDUE-ALPHA-03`。
 
 ### 4.3 其余残余的 BP 字段摘要
 
@@ -338,6 +353,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 - `UNIFIED_MATH_TOOLKIT.md`：三件套定义、三层工具清单与五步生成工艺，并给出 §1.8 的理论依据与实例化候选；
 - `GENERALIZED_TWO_ERROR_INTERFACE.md`：§1.8 第六字段 `valuation_coherence` 的载体独立性/不兼容崩溃证明与三道 TOE 实例化裁决，配套独立探测器 `generalized_two_error_interface.py`；v1.1 增 `NORM-PROTO-03` 修复复核（G-B2）；
 - `VALUATION_PROTO_09.md`：§1.14 落地原文，以有效整除增益 $\gamma_{v_b}(G)$ 定位载体独立性边界，与 `ADELIC-PROTO-08` 高度预算正交，内部收口 `RESIDUE-VALUATION-01`，配套 `valuation_coherence_probe.py`（5/5 探针、20/20 自测）；
+- `BALANCE_PROTO_10.md`：§1.15 落地原文，以 $(\mathcal C,\pi,m)$ 声明三元组、ATG 平衡条件与选择偏倚崩溃律定位「巧合概率」的合法载体，内部收口 `RESIDUE-BALANCE-01` 的判据而维持 `framework/101` 的 `BREAK`，配套 `balance_budget_probe.py`（5/5 探针、27/27 自测）；
 - `03_mathematical_framework.md`：`NORM-PROTO-03` 落地原文（§1.2 规范化协议与 §1.3 三定理修订），§5.1 定理 5.1.2 的口径责任归因已更正为衰减核边值 $\delta_1$，数值预言力由 `RESIDUE-ALPHA-03` 登记；
 - `ALPHA_NORMALIZATION_AUDIT.md`：§3.2/§5.1 的 $\alpha_{em}$ 灵敏度、自由度与量纲审计，登记 `RESIDUE-ALPHA-03`；
 - `LOCALITY_PARTITION_AUDIT.md`：ATG §1.1 点分组律的数值化与 TOE 局域原语裁决，配套 `locality_partition_probe.py`，将 `RESIDUE-LOCAL-01` 由文本判据升级为定量 `Overclaim`；

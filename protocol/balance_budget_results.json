@@ -1,0 +1,36 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "python framework/balance_budget_probe.py --generated-at 1970-01-01T00:00:00Z",
+  "cwd": ".",
+  "summary": {
+    "probes_total": 5,
+    "probes_ok": 5,
+    "selftest_total": 27,
+    "selftest_passed": 27,
+    "all_green": true
+  },
+  "core": {
+    "schema": "coincidence-balance-v1",
+    "triple": {
+      "functional": "line mass mu on enumerated candidate chain space C, balance ratio beta=max_i mu_i",
+      "normalization_protocol": "BALANCE-PROTO-10 (C, pi, m) declaration triple and equal chain weights",
+      "error_model": "target window tau on C; absolute spectral height h_inf=-log2 beta over whole space"
+    },
+    "proposition_balance": "beta(mu)<=1/2 <=> h_inf(mu)>=1 bit; uniform prior on N lines gives h_t=log2(N/s)",
+    "proposition_selection_collapse": "mu_t=s/k+(k-s)/(kN); finite N exists iff 2s<k and N>=ceil(2(k-s)/(k-2s))",
+    "proposition_independence": "k prospective independent chains: joint hit=(1/N)^k, cost=k log2 N; shared selection collapses to 1 and 0 bits",
+    "must_fail_sentence": "「不引入先验与均摊、仅由 TOE 内部参数即可前瞻性地把 alpha^{-1} 落在 137±0.001」→ 现假（五项声明缺失；k=3,s=2 时 beta>1/2 对任意有限 N）",
+    "anchors": {
+      "illustrative_N": 101,
+      "uniform_h_inf_bits": 6.65821148,
+      "three_chain_prospective_cost_bits": 19.97463445,
+      "two_selected_beta": "203/303",
+      "min_space_k3_s1": 4
+    },
+    "gate_internal": "BREAK",
+    "eligible_to_promote": false,
+    "external_receipt_confirmed": false,
+    "alpha_03_untouched": true
+  },
+  "core_sha256": "85c76336cb49e3531583eccb8fc9e6f41bf92979dbc67f7cd0dbff8c481b6718"
+}

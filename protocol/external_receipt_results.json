@@ -10,7 +10,7 @@
     "all_green": true
   },
   "core": {
-    "schema": "external-receipt-package-v2",
+    "schema": "external-receipt-package-v3",
     "index_file": "EXTERNAL_RECEIPT_PACKAGE.md",
     "checklist_file": "INTERFACE_DECONSTRUCTION_CHECKLIST.md",
     "expected_ids": [
@@ -20,11 +20,11 @@
       "RESIDUE-NORM-02",
       "RESIDUE-CUT-01",
       "RESIDUE-ADELIC-01",
-      "RESIDUE-VALUATION-01"
+      "RESIDUE-VALUATION-01",
+      "RESIDUE-BALANCE-01"
     ],
     "excluded_ids": [
-      "RESIDUE-ALPHA-03",
-      "RESIDUE-BALANCE-01"
+      "RESIDUE-ALPHA-03"
     ],
     "requests": [
       {
@@ -117,6 +117,19 @@
         "receipt_file": "valuation_coherence_results.json",
         "core_sha256": "53808d3d611d545a8f3847c3b809450954a792cf72492e2c3e8996c24a777924",
         "checklist_anchor": "取 $Z\\in2^{-b}\\mathbb Z$、$G\\in3^q\\mathbb Z$ 仍得统一余子式下界"
+      },
+      {
+        "residue_id": "RESIDUE-BALANCE-01",
+        "current_verdict": "Reconciled(BALANCE-PROTO-10 链空间/先验/均摊与平衡判据已书面声明)/L1，balance_status_on_101=BREAK(平衡条件未满足)",
+        "eligible_to_promote": "false",
+        "external_receipt_confirmed": "false",
+        "clause": "§1.15 COINCIDENCE-BALANCE-ADMISSIBILITY",
+        "clause_doc": "INTERFACE_DECONSTRUCTION_CHECKLIST.md",
+        "clause_marker": "COINCIDENCE-BALANCE-ADMISSIBILITY",
+        "gate_script": "balance_budget_probe.py",
+        "receipt_file": "balance_budget_results.json",
+        "core_sha256": "85c76336cb49e3531583eccb8fc9e6f41bf92979dbc67f7cd0dbff8c481b6718",
+        "checklist_anchor": "不引入任何先验与均摊、仅由 TOE 内部参数即可前瞻性地把 $\\alpha^{-1}$ 落在 $137\\pm0.001$"
       }
     ],
     "receipt_hashes": {
@@ -147,6 +160,10 @@
       "valuation_coherence_results.json": {
         "declared": "53808d3d611d545a8f3847c3b809450954a792cf72492e2c3e8996c24a777924",
         "recomputed": "53808d3d611d545a8f3847c3b809450954a792cf72492e2c3e8996c24a777924"
+      },
+      "balance_budget_results.json": {
+        "declared": "85c76336cb49e3531583eccb8fc9e6f41bf92979dbc67f7cd0dbff8c481b6718",
+        "recomputed": "85c76336cb49e3531583eccb8fc9e6f41bf92979dbc67f7cd0dbff8c481b6718"
       }
     },
     "form_fields": [
@@ -157,5 +174,5 @@
     ],
     "status": "PENDING_EXTERNAL_RECEIPT"
   },
-  "core_sha256": "d9c04a6b5e552088d19baf85496c4ca4935cedb9cfc8ea494815a95236e37eee"
+  "core_sha256": "c2df413c4217be4251809cf7b33c6fff997aa07120bf3296884922716b4e953e"
 }
