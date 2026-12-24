@@ -1,7 +1,7 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v2.9 · **日期**：2026-12-24 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v3.0 · **日期**：2026-12-24 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
 > **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
@@ -14,8 +14,9 @@
 > **v2.8 增补**：`framework/ERR_PROTO_05.md` + `framework/two_error_composition_probe.py` 执行 `UNIFIED_MATH_TOOLKIT.md` §4 候选 2，把 $R_{t\to u}\circ R_{s\to t}\simeq_\varepsilon R_{s\to u}$ 的单一 $\varepsilon$ 升为链级双参数相容条款：复合预算律 $(b_c,q_c)=(b_k,\min_i q_i)$（命题 2.2）、每步相容 ⇏ 链相容必败见证（链比值 10 vs 每步 0.1）、单调地板充分条件与 $b/q\to0$ 链稳定性（命题 3.3/3.4）；`RESIDUE-ERR-01 → Reconciled(ERR-PROTO-05 条款已书面声明)`，维持 L1/`receiptConfirmed=false`（5/5 探针、18/18 自测）。
 > **v2.9 增补**（2026-12-24）：`framework/SPEC_PROTO_06.md` + `framework/spectral_budget_probe.py` 执行 `UNIFIED_MATH_TOOLKIT.md` §4 候选 3（三条候选全部完成）：λ₂ 拼接法则实测为 soft-min（直并谱集定律 λ₂ 断接归零）与 join 精确公式 $\lambda_2(G\vee H)=\min(N,n_2+\lambda_2(G),n_1+\lambda_2(H))$ 超可加（加法是下预算），预算方向为最差割上界（RQ 桥割 + 归一化 Cheeger $\Phi^2/2\le\tilde\lambda_2\le 2\Phi$，$K_8$ 饱和）；barbell 必败见证（组件 4 vs 全局 0.354，壄缩 11.3 倍）；1 次正齐次性实测；`RESIDUE-SPEC-01 → Reconciled(SPEC-PROTO-06 直和法则与齐次性已书面声明)`（5/5 探针、16/16 自测）。
 > **交接文件**（2026-12-24）：`framework/WORK_STATUS_AND_HANDOVER.md` — 工作情况说明（v2.0→v2.9 全程、资产清单、七条残余状态）与后续工作交代（外部收讫包 P0、CUT-01/ADELIC-01 攻坚、维护纪律）。
-> **P0 外部收讫包**：`framework/EXTERNAL_RECEIPT_PACKAGE.md` + `framework/receipt_requests/REQ-*.md`（ERR-01/LOCAL-01/SPEC-01/NORM-02 四条一页收讫请求，均保持 `external_receipt_confirmed=false`），配套 `external_receipt_probe.py`（5/5 探针、14/14 自测、确定性回执）；排除项 CUT-01/ALPHA-03/ADELIC-01/BALANCE-01/VALUATION-01 禁止夹带升级。
-> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）；`framework/two_error_composition_probe.py` → `framework/two_error_composition_results.json`（5/5 探针、18/18 自测、确定性 `core_sha256` 回执）；`framework/spectral_budget_probe.py` → `framework/spectral_budget_results.json`（5/5 探针、16/16 自测、确定性 `core_sha256` 回执）
+> **P0 外部收讫包**：`framework/EXTERNAL_RECEIPT_PACKAGE.md` + `framework/receipt_requests/REQ-*.md`（ERR-01/LOCAL-01/SPEC-01/NORM-02/CUT-01 五条一页收讫请求，均保持 `external_receipt_confirmed=false`），配套 `external_receipt_probe.py`（5/5 探针、14/14 自测、确定性回执 `56d96588…b943`）；排除项 ALPHA-03/ADELIC-01/BALANCE-01/VALUATION-01 禁止夹带升级。
+> **v3.0 增补**（2026-12-24，执行交接 §5 P1）：`framework/CUT_PROTO_07.md` + `framework/cut_pricing_probe.py` 落实 `RESIDUE-CUT-01` 内部三项解锁条件——GL-不变任意 d 三公理向量价格 $W_\mu(T)=(\log_2 r_i)$（A1 精确可加 / A2 限制单调 / A3 soft-max 宽 1）、三点奇异载荷 $\Lambda_3=\deg\gcd(\Delta_T,\partial\Delta_T)$（与 `LOCAL-PROTO-04` 一阶割秩分离）、`ERR-PROTO-05` 双误差显式下界；必败见证 $W_\mu$ 割盲（$d=2..8$）与 $\Lambda_3$ 在 $d=3$ 失效同时入库。`RESIDUE-CUT-01 → Reconciled(CUT-PROTO-07 内部三项已书面声明)`，维持 L1/`receiptConfirmed=false`（5/5 探针、14/14 自测）。
+> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）；`framework/two_error_composition_probe.py` → `framework/two_error_composition_results.json`（5/5 探针、18/18 自测、确定性 `core_sha256` 回执）；`framework/spectral_budget_probe.py` → `framework/spectral_budget_results.json`（5/5 探针、16/16 自测、确定性 `core_sha256` 回执）；`framework/external_receipt_probe.py` → `framework/external_receipt_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/cut_pricing_probe.py` → `framework/cut_pricing_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）
 
 ---
 
@@ -159,6 +160,18 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致；机器门禁见 `framework/spectral_budget_probe.py` 的 `spectral_budget_gate()`。
 
+### 1.12 GL-不变任意 d 三公理定价与三点载荷条款（`GL-INVARIANT-CUT-PRICING-ADMISSIBILITY` · v3.0 增补）
+
+源自 `framework/CUT_PROTO_07.md`：凡宣称「多体共享索引的区分信息可由二体切片判据定价」，须同时交出：
+
+| 字段 | 要求 | 反面症状 |
+|---|---|---|
+| `gl_any_d_pricing` | 声明 $\mathrm{GL}(d)^3$ 不变、任意 $d\ge2$ 可算的定价泛函及三公理逐条裁决（$W_\mu$：A1 精确向量加 / A2 限制单调 / A3 soft-max 宽 1） | 只报 $d=2$ Cayley 超行列式或依赖节点标号的 Ψ-3，却称「任意 d 定价」 |
+| `three_body_load` | 按 `LOCAL-PROTO-04` 将一阶割秩 $r_i$ 与三点载荷 $\Lambda_3=\deg\gcd(\Delta_T,\partial\Delta_T)$ 分列声明，并报必败范围（$W_\mu$ 割盲；$\Lambda_3$ 在 $d=3$ 失效） | 把一阶割秩恒 $[d,d,d]$ 当作三点载荷，或把单标量排序当不变量性质 |
+| `two_error_bound` | 报双误差三元组 $(\epsilon,b,q)$ 与 `ERR-PROTO-05` 显式下界 $R\ge(1-\epsilon^2)r\frac{q-c}{q+b}$（§1.10 四字段） | 无算术分母 $b/q$ 的稳定性声明即宣称噪声下不塌缩 |
+
+裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致；内部三项齐备但外部收讫未确认记 `UNTESTED`，缺任一内部项记 `BREAK`。机器门禁见 `framework/cut_pricing_probe.py` 的 `cut_pricing_gate()`。本条款不认领 ATG 的 $w/P$ 数值结论。
+
 ---
 
 ## 2. 六道已有接口的解构清单
@@ -167,7 +180,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 | # | 接口 $\mathcal A$ | 隐含假设 $A$ | 定量判据 / 解构操作 | 残余登记 | 当前状态 |
 |---|---|---|---|---|---|
-| 1 | 割 / 二分割判据（`framework/03`、`cnf_countermodels.py` G1–G3） | 多体结构由全部二体切片决定 | ATG §1.1：三角形 $D_{\{x,w,y\}}(d)$ 与三 wire 和 $U$ 割秩同为 $d$，而 $w(Y)=\tfrac32\log_2 d$ 与 $P(U)\le\log_2(d-1)+\tfrac32\log_2 3$ 的差距 $\to\infty$ | `RESIDUE-CUT-01` 不可二分割的共享索引 | **已解构**（演练 D-A，3/3 明细通过） |
+| 1 | 割 / 二分割判据（`framework/03`、`cnf_countermodels.py` G1–G3） | 多体结构由全部二体切片决定 | ATG §1.1：三角形 $D_{\{x,w,y\}}(d)$ 与三 wire 和 $U$ 割秩同为 $d$，而 $w(Y)=\tfrac32\log_2 d$ 与 $P(U)\le\log_2(d-1)+\tfrac32\log_2 3$ 的差距 $\to\infty$ | `RESIDUE-CUT-01` 不可二分割的共享索引 | **已解构并内部收口**（演练 D-A 3/3 + `CUT-PROTO-07`/§1.12 内部三项已声明，外部收讫待） |
 | 2 | 局域性 / 可联合操作（因果邻域、层化切丛、局域更新） | 「点」与「局域」直观自明 | ATG *Simultaneous adelic comparison* §1.1：同点 leg 可收缩 $e_i\otimes e_j\mapsto\delta_{ij}$（秩 $d$），异点只能得 $a_ib_j$（秩 $\le1$）；积分映射不增几何价格 | `RESIDUE-LOCAL-01` 局域性 = 接口划分本身 | **已量化并内部收口**（L-A/B/C → `Overclaim`；`LOCAL-PROTO-04` 固定「节点=点」→ `Reconciled`） |
 | 3 | 精确→近似 / 粗粒化 $\simeq_\varepsilon$（`MATH_PHYSICS_WORLDVIEW` §3.2） | 单一实数容差 $\varepsilon$，复合可逐层累加 | ATG 定理 2.1：$Y=Z+G+E$，$Z\in2^{-b}\mathbb Z$、$G\in2^{q}\mathbb Z$、$\|E\|_F\le\epsilon\|Y\|_F$ ⇒ $R\ge(1-\epsilon^2)r\frac{q-\log_2(1+\epsilon/\sqrt{1-\epsilon^2})}{q+b}$；且 §2 证明积分割秩不满足直和 soft-max | `RESIDUE-ERR-01` 误差三元组 $(\epsilon,b,q)$ | **已解构并内部收口**（演练 D-B、D-C；链级条款 `ERR-PROTO-05`） |
 | 4 | 局部—整体 / 乘积公式（`framework/81` Freund–Witten、`framework/100` adelic DT） | 全位置乘积恒等闭合，补齐 p-adic 即完备 | ATG 定理 A.1 / 1.3：$\sum_v n_v(\mathbb E P_v-H)\le\lambda h(T)$；标量才退化为乘积公式 | `RESIDUE-ADELIC-01` 全局高度 = 局部亏损预算 | **已解构**（文本判据） |
@@ -272,7 +285,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 | `residue_id` | `claimed_class → correct_class` | `must_fail_sentence` | `verdict` / `level` | `eligible_to_promote` |
 |---|---|---|---|---|
-| `RESIDUE-CUT-01` | 二分割完备 → 仅割秩判据 + 协议依赖一阶度量 | 「任意三点共享索引的区分信息可由全部二体切片恢复」→ 现假（D-A 割秩恒 `[d,d,d]`；Ψ-hd 1 vs 0、Ψ-3 $\binom d2$ vs 0）；且 $C(v)$ 经 A1/A3 `BREAK` 判 `NOT_ATG_AXIOMATIC` | `Overclaim` / L1 | `false`：非二体候选已具形但非定价泛函；须任意 d 的 GL-不变三公理定价 + 三点载荷声明 + 双误差显式下界 + 外部收讫（见 `ATG_AXIOM_CHECK.md` §5） |
+| `RESIDUE-CUT-01` | 二分割完备 → 仅割秩判据 + 协议依赖一阶度量 | 「任意三点共享索引的区分信息可由全部二体切片恢复」→ 现假（D-A 割秩恒 `[d,d,d]`；Ψ-hd 1 vs 0、Ψ-3 $\binom d2$ vs 0）；且 $C(v)$ 经 A1/A3 `BREAK` 判 `NOT_ATG_AXIOMATIC` | `Reconciled(CUT-PROTO-07 内部三项已书面声明)` / L1 | `false` := `external_receipt_confirmed`（内部三项已落实：GL-不变任意 d 三公理向量价格 $W_\mu$ + `LOCAL-PROTO-04` 三点载荷 $\Lambda_3$ + `ERR-PROTO-05` 显式下界；必败见证 $W_\mu$ 割盲与 $\Lambda_3$ 在 $d=3$ 失效随探测器入库，不认领 ATG 价格，见 `CUT_PROTO_07.md` §5–6） |
 | `RESIDUE-ERR-01` | 单一 `ε` 粗粒化 → 三元组 `(ε,b,q)` + 链级复合条款 | 「固定 `ε` 即可保证逐层粗粒化的秩下界不塌缩」→ 现假（D-C：`b/q=3` 时下界 7.910→1.977；链级见证：每步 0.1、链 10） | `Reconciled(ERR-PROTO-05 条款已书面声明)` / L1 | `false` := `external_receipt_confirmed`（算术稳定性条款已内部书面声明并机器复核，仅余外部收讫） |
 | `RESIDUE-LOCAL-01` | 「点」直观自明 → 局域性 = 必须声明的 leg→point 分组格式 | 「不声明 leg→point 分组即可由 TOE 因果邻域或层化原语唯一确定局域更新与收缩律」→ 现假（L-A/B/C）；现已由 `LOCAL-PROTO-04` 书面声明格式并复算（N1–N5 5/5） | `Reconciled(LOCAL-PROTO-04 格式已书面声明)` / L1 | `false`：内部前两项已完成，仍须外部收讫；`RESIDUE-CUT-01` 与 `RESIDUE-ADELIC-01` 独立悬置，不得连带升级 |
 | `RESIDUE-ADELIC-01` | 全位置乘积闭合 → 高度亏损预算 | 「TOE 已有可计算的全局 `h(T)` 使局部亏损闭合」→ 现缺构造 | `Suspended` / L1 | `false` |

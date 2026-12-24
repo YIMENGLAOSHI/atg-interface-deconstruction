@@ -18,9 +18,9 @@ HERE = Path(__file__).resolve().parent
 INDEX_FILE = "EXTERNAL_RECEIPT_PACKAGE.md"
 CHECKLIST_FILE = "INTERFACE_DECONSTRUCTION_CHECKLIST.md"
 
-EXPECTED_IDS = ["RESIDUE-ERR-01", "RESIDUE-LOCAL-01", "RESIDUE-SPEC-01", "RESIDUE-NORM-02"]
+EXPECTED_IDS = ["RESIDUE-ERR-01", "RESIDUE-LOCAL-01", "RESIDUE-SPEC-01",
+                "RESIDUE-NORM-02", "RESIDUE-CUT-01"]
 EXCLUDED_IDS = [
-    "RESIDUE-CUT-01",
     "RESIDUE-ALPHA-03",
     "RESIDUE-ADELIC-01",
     "RESIDUE-BALANCE-01",
@@ -31,6 +31,7 @@ REQ_FILE = {
     "RESIDUE-LOCAL-01": "receipt_requests/REQ-LOCAL-01.md",
     "RESIDUE-SPEC-01": "receipt_requests/REQ-SPEC-01.md",
     "RESIDUE-NORM-02": "receipt_requests/REQ-NORM-02.md",
+    "RESIDUE-CUT-01": "receipt_requests/REQ-CUT-01.md",
 }
 REQUIRED_FIELDS = [
     "residue_id", "current_verdict", "eligible_to_promote",
@@ -111,16 +112,16 @@ def build_selftest_cases() -> list[dict]:
     reqs = {rid: parse_request(REQ_FILE[rid]) for rid in EXPECTED_IDS
             if (HERE / REQ_FILE[rid]).exists()}
 
-    add("E01_index_lists_four_requests", "总索引列出四条请求 ID", True,
+    add("E01_index_lists_five_requests", "总索引列出五条请求 ID", True,
         all(f"`{REQ_FILE[rid]}`" in index for rid in EXPECTED_IDS))
-    add("E02_four_request_files_present", "四份一页请求文件齐备", 4, len(reqs))
+    add("E02_five_request_files_present", "五份一页请求文件齐备", 5, len(reqs))
     add("E03_metadata_complete", "每份请求 11 个元数据字段齐全", True,
-        len(reqs) == 4 and all(all(k in m for k in REQUIRED_FIELDS) for m, _ in reqs.values()))
+        len(reqs) == 5 and all(all(k in m for k in REQUIRED_FIELDS) for m, _ in reqs.values()))
     add("E04_residue_id_match", "元数据 residue_id 与文件名映射一致", True,
         all(m.get("residue_id") == rid for rid, (m, _) in reqs.items()))
-    add("E05_eligible_to_promote_false", "四条均保持 eligible_to_promote=false", True,
+    add("E05_eligible_to_promote_false", "五条均保持 eligible_to_promote=false", True,
         all(m.get("eligible_to_promote") == "false" for m, _ in reqs.values()))
-    add("E06_external_receipt_not_forged", "四条均未伪造 external_receipt_confirmed=true", True,
+    add("E06_external_receipt_not_forged", "五条均未伪造 external_receipt_confirmed=true", True,
         all(m.get("external_receipt_confirmed") == "false" for m, _ in reqs.values()))
 
     declared_ok = []
@@ -129,22 +130,22 @@ def build_selftest_cases() -> list[dict]:
         f = m.get("receipt_file", "")
         declared_ok.append(m.get("core_sha256") == load_receipt_hash(f)[1] and bool(m.get("core_sha256")))
         recomputed_ok.append(m.get("core_sha256") == load_receipt_hash(f)[0] and bool(m.get("core_sha256")))
-    add("E07_declared_hash_matches_receipt", "请求声明哈希与回执自报 core_sha256 一致", 4, sum(declared_ok))
-    add("E08_hash_independently_recomputed", "回执 core 重算哈希与请求声明一致", 4, sum(recomputed_ok))
+    add("E07_declared_hash_matches_receipt", "请求声明哈希与回执自报 core_sha256 一致", 5, sum(declared_ok))
+    add("E08_hash_independently_recomputed", "回执 core 重算哈希与请求声明一致", 5, sum(recomputed_ok))
 
-    add("E09_gate_script_exists", "门禁脚本文件存在", 4,
+    add("E09_gate_script_exists", "门禁脚本文件存在", 5,
         sum((HERE / m["gate_script"]).exists() for m, _ in reqs.values() if "gate_script" in m))
-    add("E10_clause_doc_marker_exists", "条款文档含对应条款标记", 4,
+    add("E10_clause_doc_marker_exists", "条款文档含对应条款标记", 5,
         sum(m["clause_marker"] in read_text(m["clause_doc"])
             for m, _ in reqs.values() if "clause_marker" in m and "clause_doc" in m
             and (HERE / m["clause_doc"]).exists()))
-    add("E11_checklist_anchor_aligned", "必败句锚点出现在 D-协议 §4 登记表", 4,
+    add("E11_checklist_anchor_aligned", "必败句锚点出现在 D-协议 §4 登记表", 5,
         sum(m["checklist_anchor"] in checklist for m, _ in reqs.values() if "checklist_anchor" in m))
 
-    add("E12_index_hash_table_aligned", "总索引哈希表与四份请求一致", 4,
+    add("E12_index_hash_table_aligned", "总索引哈希表与五份请求一致", 5,
         sum(m.get("core_sha256", "") in index for m, _ in reqs.values()))
 
-    add("E13_exclusions_declared", "总索引列明五条排除项且无对应请求文件", True,
+    add("E13_exclusions_declared", "总索引列明四条排除项且无对应请求文件", True,
         all(rid in index and rid not in REQ_FILE.values() for rid in EXCLUDED_IDS)
         and not any((HERE / f"receipt_requests/REQ-{rid.removeprefix('RESIDUE-')}.md").exists()
                     for rid in EXCLUDED_IDS))
@@ -164,12 +165,12 @@ def build_probes() -> list[dict]:
     tamper_sensitive = core_sha256({"a": 1}) != core_sha256({"a": 2})
     return [
         probe("P1_package_completeness", "索引、四份请求、11 字段元数据齐备",
-              all(by_id[k] for k in ("E01_index_lists_four_requests", "E02_four_request_files_present",
+              all(by_id[k] for k in ("E01_index_lists_five_requests", "E02_five_request_files_present",
                                      "E03_metadata_complete", "E04_residue_id_match"))),
         probe("P2_no_forged_receipt", "未伪造收讫且签名栏空白",
               all(by_id[k] for k in ("E05_eligible_to_promote_false",
                                      "E06_external_receipt_not_forged", "E14_receipt_forms_blank"))),
-        probe("P3_hash_integrity", "四份回执哈希声明与独立重算一致",
+        probe("P3_hash_integrity", "五份回执哈希声明与独立重算一致",
               all(by_id[k] for k in ("E07_declared_hash_matches_receipt",
                                      "E08_hash_independently_recomputed", "E12_index_hash_table_aligned"))),
         probe("P4_clause_and_witness_alignment", "门禁脚本、条款标记、必败句锚点对齐",

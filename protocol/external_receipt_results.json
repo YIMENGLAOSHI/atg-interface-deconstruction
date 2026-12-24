@@ -17,10 +17,10 @@
       "RESIDUE-ERR-01",
       "RESIDUE-LOCAL-01",
       "RESIDUE-SPEC-01",
-      "RESIDUE-NORM-02"
+      "RESIDUE-NORM-02",
+      "RESIDUE-CUT-01"
     ],
     "excluded_ids": [
-      "RESIDUE-CUT-01",
       "RESIDUE-ALPHA-03",
       "RESIDUE-ADELIC-01",
       "RESIDUE-BALANCE-01",
@@ -78,6 +78,19 @@
         "receipt_file": "generalized_two_error_results.json",
         "core_sha256": "7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a",
         "checklist_anchor": "未声明口径即可令谱表示与定义 1.2.1 自动一致"
+      },
+      {
+        "residue_id": "RESIDUE-CUT-01",
+        "current_verdict": "Reconciled(CUT-PROTO-07 内部三项已书面声明)/L1",
+        "eligible_to_promote": "false",
+        "external_receipt_confirmed": "false",
+        "clause": "§1.12 GL-INVARIANT-CUT-PRICING-ADMISSIBILITY",
+        "clause_doc": "INTERFACE_DECONSTRUCTION_CHECKLIST.md",
+        "clause_marker": "GL-INVARIANT-CUT-PRICING-ADMISSIBILITY",
+        "gate_script": "cut_pricing_probe.py",
+        "receipt_file": "cut_pricing_results.json",
+        "core_sha256": "e474e698a87edc5e30048f7e00950c44e935fc91bcabf4e68d275c63e9cffe4d",
+        "checklist_anchor": "任意三点共享索引的区分信息可由全部二体切片恢复"
       }
     ],
     "receipt_hashes": {
@@ -96,6 +109,10 @@
       "generalized_two_error_results.json": {
         "declared": "7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a",
         "recomputed": "7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a"
+      },
+      "cut_pricing_results.json": {
+        "declared": "e474e698a87edc5e30048f7e00950c44e935fc91bcabf4e68d275c63e9cffe4d",
+        "recomputed": "e474e698a87edc5e30048f7e00950c44e935fc91bcabf4e68d275c63e9cffe4d"
       }
     },
     "form_fields": [
@@ -106,5 +123,5 @@
     ],
     "status": "PENDING_EXTERNAL_RECEIPT"
   },
-  "core_sha256": "919193c9cf38d0fae02c14f969cefa74e30c9749c8ae13e4131ee33b600f249a"
+  "core_sha256": "56d96588dafd152ce5d35276aa237c11653fc04d56ed729a4e76bd13e603b943"
 }
