@@ -1,0 +1,480 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "python framework/two_error_composition_probe.py --generated-at 1970-01-01T00:00:00Z",
+  "cwd": ".",
+  "summary": {
+    "probes_total": 5,
+    "probes_ok": 5,
+    "selftest_total": 18,
+    "selftest_passed": 18,
+    "all_green": true
+  },
+  "core": {
+    "schema": "toe-two-error-composition/core/1",
+    "protocol_version": "D-2.8",
+    "audit_version": "2026-12-23.1",
+    "boundary": "纯数学接口的有限尺度可计算检验；不认领 ATG 结论、不作物理主张、不构成 RESIDUE-ERR-01 的外部升档证据（外部收讫仍缺）。",
+    "parameters": {
+      "chain_witness_1": [
+        [
+          1,
+          10
+        ],
+        [
+          100,
+          1000
+        ]
+      ],
+      "chain_witness_2": [
+        [
+          1,
+          8
+        ],
+        [
+          10,
+          80
+        ],
+        [
+          1000,
+          100
+        ]
+      ],
+      "inadmissible_sim_chain": {
+        "b": [
+          1,
+          1,
+          100
+        ],
+        "q": [
+          10,
+          20,
+          30
+        ]
+      },
+      "admissible_sim_chain": {
+        "b": [
+          1,
+          2,
+          3
+        ],
+        "q": [
+          6,
+          5,
+          4
+        ]
+      },
+      "sim": {
+        "n": 8,
+        "r": 3,
+        "m": 2,
+        "lcg_seed": 123456789
+      },
+      "dc_regression": {
+        "r": 8,
+        "eps": 0.05,
+        "q": 8
+      }
+    },
+    "probes": [
+      {
+        "probe": "C1_composite_budget_law",
+        "verdict": "OK",
+        "cases": [
+          {
+            "case": "C1-A",
+            "steps": [
+              {
+                "b": 1,
+                "q": 4
+              },
+              {
+                "b": 3,
+                "q": 6
+              }
+            ],
+            "identity_exact": true,
+            "z_final_in_grid": true,
+            "g_comp_floor_ge_min_q": true,
+            "b_c": 3,
+            "q_c": 4,
+            "eps_measured": [
+              0.017331,
+              0.0
+            ]
+          },
+          {
+            "case": "C1-B",
+            "steps": [
+              {
+                "b": 2,
+                "q": 5
+              },
+              {
+                "b": 1,
+                "q": 3
+              },
+              {
+                "b": 2,
+                "q": 7
+              }
+            ],
+            "identity_exact": true,
+            "z_final_in_grid": true,
+            "g_comp_floor_ge_min_q": true,
+            "b_c": 2,
+            "q_c": 3,
+            "eps_measured": [
+              0.011497,
+              0.024133,
+              0.0
+            ]
+          },
+          {
+            "case": "C1-C",
+            "steps": [
+              {
+                "b": 1,
+                "q": 3
+              },
+              {
+                "b": 2,
+                "q": 1
+              }
+            ],
+            "identity_exact": true,
+            "z_final_in_grid": true,
+            "g_comp_floor_ge_min_q": true,
+            "b_c": 2,
+            "q_c": 1,
+            "eps_measured": [
+              0.03622,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "probe": "C2_chain_ratio_law",
+        "verdict": "OK",
+        "witnesses": [
+          {
+            "case": "C2-A",
+            "chain": [
+              [
+                1,
+                10
+              ],
+              [
+                100,
+                1000
+              ]
+            ],
+            "per_step_max": "1/10",
+            "chain_ratio": "10",
+            "violates": true
+          },
+          {
+            "case": "C2-B",
+            "chain": [
+              [
+                1,
+                8
+              ],
+              [
+                10,
+                80
+              ],
+              [
+                1000,
+                100
+              ]
+            ],
+            "per_step_max": "10",
+            "chain_ratio": "125",
+            "violates": true
+          }
+        ],
+        "monotone_floors_grid_all_stable": true,
+        "non_monotone_violation_examples": 9
+      },
+      {
+        "probe": "C3_composite_bound_vs_naive",
+        "verdict": "OK",
+        "chain": [
+          [
+            1,
+            10
+          ],
+          [
+            100,
+            1000
+          ]
+        ],
+        "eps_c": 0.1,
+        "b_c": 100,
+        "q_c": 10,
+        "bound_composite": 0.7101,
+        "bound_naive_ratio_extrapolated": 7.1005,
+        "naive_overestimates": true,
+        "dc_regression_b0": 7.91,
+        "dc_regression_b24": 1.977
+      },
+      {
+        "probe": "C4_mixed_valuation_collapse",
+        "verdict": "OK",
+        "cases": [
+          {
+            "case": "C4-A",
+            "floors": [
+              2,
+              2
+            ],
+            "primes": [
+              2,
+              3
+            ],
+            "witness": "4*(-2)+9*(1)=1",
+            "composite_value": 1,
+            "floor_collapsed_to_zero": true
+          },
+          {
+            "case": "C4-B",
+            "floors": [
+              3,
+              3
+            ],
+            "primes": [
+              2,
+              3
+            ],
+            "witness": "8*(17)+27*(-5)=1",
+            "composite_value": 1,
+            "floor_collapsed_to_zero": true
+          },
+          {
+            "case": "C4-C",
+            "floors": [
+              2,
+              2
+            ],
+            "primes": [
+              3,
+              5
+            ],
+            "witness": "9*(-11)+25*(4)=1",
+            "composite_value": 1,
+            "floor_collapsed_to_zero": true
+          }
+        ],
+        "same_valuation_control": {
+          "g1": 28,
+          "g2": 40,
+          "sum": 68,
+          "v_m": 2
+        }
+      },
+      {
+        "probe": "C5_chain_simulation",
+        "verdict": "OK",
+        "sims": [
+          {
+            "case": "C5-A_admissible",
+            "chain": {
+              "b": [
+                1,
+                2,
+                3
+              ],
+              "q": [
+                6,
+                5,
+                4
+              ]
+            },
+            "identity_exact": true,
+            "b_c": 3,
+            "q_c_declared": 4,
+            "q_c_measured_ge": true,
+            "delta_chain": "3/4",
+            "delta_per_step_max": "3/4",
+            "chain_admissible": true,
+            "expect_admissible": true,
+            "norm_growth_gamma": 1.0,
+            "eps_c_composite": 0.0,
+            "rank_y0": 3
+          },
+          {
+            "case": "C5-B_inadmissible",
+            "chain": {
+              "b": [
+                1,
+                1,
+                100
+              ],
+              "q": [
+                10,
+                20,
+                30
+              ]
+            },
+            "identity_exact": true,
+            "b_c": 100,
+            "q_c_declared": 10,
+            "q_c_measured_ge": true,
+            "delta_chain": "10",
+            "delta_per_step_max": "10/3",
+            "chain_admissible": false,
+            "expect_admissible": false,
+            "norm_growth_gamma": 1.0,
+            "eps_c_composite": 0.0,
+            "rank_y0": 3
+          }
+        ]
+      }
+    ],
+    "selftest": [
+      {
+        "id": "S1_valuation_sum_ge_min",
+        "passed": true
+      },
+      {
+        "id": "S2_valuation_equality_unequal",
+        "passed": true
+      },
+      {
+        "id": "S3_composite_identity_exact",
+        "passed": true
+      },
+      {
+        "id": "S4_witness1_chain_ratio",
+        "passed": true
+      },
+      {
+        "id": "S5_witness2_chain_ratio",
+        "passed": true
+      },
+      {
+        "id": "S6_monotone_floors_stable",
+        "passed": true
+      },
+      {
+        "id": "S7_non_monotone_violation_exists",
+        "passed": true
+      },
+      {
+        "id": "S8_naive_overestimates",
+        "passed": true
+      },
+      {
+        "id": "S9_dc_regression",
+        "passed": true
+      },
+      {
+        "id": "S10_mixed_4a9b_eq_1",
+        "passed": true
+      },
+      {
+        "id": "S11_mixed_8a27b_eq_1",
+        "passed": true
+      },
+      {
+        "id": "S12_same_valuation_floor",
+        "passed": true
+      },
+      {
+        "id": "S13_sim_identity_exact",
+        "passed": true
+      },
+      {
+        "id": "S14_sim_admissibility_matches",
+        "passed": true
+      },
+      {
+        "id": "S15_gate_ok_chain",
+        "passed": true
+      },
+      {
+        "id": "S16_gate_break_chain",
+        "passed": true
+      },
+      {
+        "id": "S17_gate_untested_no_gamma",
+        "passed": true
+      },
+      {
+        "id": "S18_receipt_tamper_detected",
+        "passed": true
+      }
+    ],
+    "gates": [
+      {
+        "chain": [
+          {
+            "b": 1,
+            "q": 6
+          },
+          {
+            "b": 2,
+            "q": 5
+          },
+          {
+            "b": 3,
+            "q": 4
+          }
+        ],
+        "delta_chain": "3/4",
+        "delta_per_step_max": "3/4",
+        "monotone_floors": true,
+        "fields": {
+          "floor_law": true,
+          "monotone_floors": true,
+          "norm_control": true,
+          "total_budget": true
+        },
+        "verdict": "OK"
+      },
+      {
+        "chain": [
+          {
+            "b": 1,
+            "q": 10
+          },
+          {
+            "b": 100,
+            "q": 1000
+          }
+        ],
+        "delta_chain": "10",
+        "delta_per_step_max": "1/10",
+        "monotone_floors": false,
+        "fields": {
+          "floor_law": true,
+          "monotone_floors": false,
+          "norm_control": true,
+          "total_budget": true
+        },
+        "verdict": "BREAK"
+      }
+    ],
+    "residues": [
+      {
+        "residue_id": "RESIDUE-ERR-01",
+        "interface": "精确→近似 / 粗粒化 ≃_ε（framework/03、06 链式粗粒化）",
+        "claimed_class_to_correct_class": "单一 ε 粗粒化 → 三元组 (ε,b,q) + 链级复合条款",
+        "must_fail_sentence": "「固定 ε 且每步 b/q≤δ 即可保证 k 步粗粒化链的复合秩下界不塌缩」→ 现假（C2 见证：每步比值 0.1，链比值 10；C3：天真外推高估复合下界）",
+        "free_parameters": [
+          "链范数控制 Γ",
+          "各步 (ε_i,b_i,q_i)",
+          "地板单调性声明"
+        ],
+        "break_tag": "BREAK(链比值 δ_chain, 每步相容性外推)",
+        "verdict": "Reconciled(ERR-PROTO-05 算术稳定性条款已书面声明)",
+        "level": "L1",
+        "eligible_to_promote": "false := external_receipt_confirmed",
+        "receiptConfirmed": false,
+        "unlock_note": "ERR-PROTO-05（复合预算律 (b_c,q_c)=(b_k,min q_i) + 单调地板充分条件 + b/q→0 链稳定性）已完成内部书面声明与机器复核；外部收讫仍缺，禁止升档"
+      }
+    ]
+  },
+  "core_sha256": "28a5d152f783e780bdb23b7c881a088d542004bbf866f1be6309ff8852d6c20d"
+}

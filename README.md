@@ -59,6 +59,8 @@ v2.1 增补见 `protocol/UNIFIED_MATH_TOOLKIT.md` 与 `protocol/INTERFACE_DECONS
 
 **v2.7 续篇**：`protocol/ATG_AXIOM_CHECK.md` + `protocol/atg_axiom_check.py`（TOE-SYLVA `d6a314e4`）对 TOE `C(v)` 做 Strassen 三公理显式检验（A1/A3 `BREAK`、A2 弱 `OK`/张量限制 `UNTESTED` ⇒ `NOT_ATG_AXIOMATIC`），并为 `RESIDUE-CUT-01` 构造 Ψ-hd（Cayley 超行列式，GL(2)³ 不变）与 Ψ-3（任意 d 主子块和）非二体候选，明确其非定价泛函、`RESIDUE-CUT-01` 保持 `Overclaim`/L1 未升档；12/12 自测、4/4 探针、`core_sha256 = c6615bef5c44cad2340a02106a3fb74627de6b38f3988036443236a4a91fdc86`。
 
+**v2.8 收口**：`docs/16-双误差复合稳定性条款与RESIDUE-ERR-01收口.md` + `protocol/ERR_PROTO_05.md` + `protocol/two_error_composition_probe.py`（TOE-SYLVA `68030ca4`）执行 `UNIFIED_MATH_TOOLKIT.md` §4 候选 2，把 $R_{t\to u}\circ R_{s\to t}\simeq_\varepsilon R_{s\to u}$ 升为链级双参数相容条款（复合预算律 $(b_c,q_c)=(b_k,\min_i q_i)$、每步相容⇏链相容见证、单调地板充分条件、$b/q\to0$ 链稳定性），内部收口 `RESIDUE-ERR-01 → Reconciled`（仅余外部收讫）；18/18 自测、5/5 探针、`core_sha256 = 28a5d152f783e780bdb23b7c881a088d542004bbf866f1be6309ff8852d6c20d`。
+
 ## 上下游
 
 - **上游源文本**：`openai/math`（ATG / Adelic comparison / Absolute spectral height）
