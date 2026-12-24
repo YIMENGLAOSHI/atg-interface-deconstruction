@@ -1,7 +1,7 @@
 # 接口解构清单：统一理论的数学接口审查协议
 
 > **编号**：framework 方法论条目（与 `CNF_RESTRUCTURING_2026.md`、`MATH_PHYSICS_WORLDVIEW_2026.md` 配套）
-> **版本**：v3.3 · **日期**：2026-12-24 · **状态**：ACTIVE（方法协议；非物理理论主张）
+> **版本**：v3.4 · **日期**：2026-12-24 · **状态**：ACTIVE（方法协议；非物理理论主张）
 > **触发背景**：算术张量几何（ATG）在 TOE 中不是待接入的数论模块，也不是外部审计对象，而是**解构已有数学接口的操作**。
 > **v2.0 回流来源**（本账号既有机制，见 §6）：`CDSI/docs/interface_construction.md` 六元组与组合律、`evidence-schema` 断点登记与怀疑证书、`scale-origination-killtest` 无公理否证与升级判据、`seam-audit` 已知答案对照与二阶可证伪、`research-os` C-009/C-011 三元组纪律、`garden-cases` 自我纠错清单。
 > **v2.1 增补**：§1.8 `TWO-ERROR-ADMISSIBILITY` 双误差相容层通用条款，配套 `framework/UNIFIED_MATH_TOOLKIT.md`；探测器自测增至 9/9。
@@ -19,7 +19,8 @@
 > **v3.1 增补**（2026-12-24，执行交接 §5 P1）：`framework/ADELIC_PROTO_08.md` + `framework/adelic_height_probe.py` 独立构造 TOE 侧全局高度 $h(T)=\log\max(\|N\|_\infty,D)$（$T=N/D$ 既约，仿射 Weil 高度，$h=\sum_v H_v$ 精确），全位置亏损 $\kappa=\sum_v(H_v-\mathbb E P_v)\le 1\cdot h(T)$ 且 $\lambda=1$ 渐近锐（$\kappa/h\to1-1/n$）；标量 $n=1$ 退化为乘积公式 $\kappa=0$；必败见证 Archimedean-only 预算对 $T=(2^{-a},1^{n-1})$ 击穿（$H_\infty=0$，$\kappa=(1-1/n)a\ln2\to\infty$）。`RESIDUE-ADELIC-01 → Reconciled(ADELIC-PROTO-08 h(T) 与局部亏损预算已书面声明)`，维持 L1/`receiptConfirmed=false`；不自动收口 `RESIDUE-VALUATION-01`（5/5 探针、22/22 自测）。
 > **v3.2 增补**（2026-12-24，独立收口 `RESIDUE-VALUATION-01`）：`framework/VALUATION_PROTO_09.md` + `framework/valuation_coherence_probe.py` 定位赋值相容性的精确断点——ATG 下界中的整除阶须为分母位置的有效增益 $q_{\rm eff}=\gamma_{v_b}(G)=\min_{ij}v_{v_b}(G_{ij})$，同赋值时 $=q$、混赋值时 $=0$；统一下界 $B_m$ 对 $m\in\{2,3,5,7\}$ 载体独立且随 $b/q$ 单调（$B_2=7.90970083$），混赋值 $2^{-4}/3^1$ 格最小步长 $1/16<1$、崩溃阈值 $p^{bR}>\ell^{q(s-R)}$；受控 adelic 家族须满足 $S_b\cap S_q\neq\emptyset$ 且 $\delta_*\to0$，与 `ADELIC-PROTO-08` 的 $\kappa\le h$ 正交（同高度 $\log 6$ 两实例增益一正一零）。`RESIDUE-VALUATION-01 → Reconciled(VALUATION-PROTO-09 位置配对与有效增益条款已书面声明)`，维持 L1/`receiptConfirmed=false`，补入 P0 收讫包 `REQ-VALUATION-01.md`（5/5 探针、20/20 自测）。
 > **v3.3 增补**（2026-12-24，独立收口 `RESIDUE-BALANCE-01`）：`framework/BALANCE_PROTO_10.md` + `framework/balance_budget_probe.py` 把「巧合概率压到不可能」升级为可机器复核的声明三元组 $(\mathcal C,\pi,m)$ 与 ATG 平衡条件 $\beta(\mu)=\max_i\mu_i\le1/2\iff h_\infty(\mu)\ge1$ bit：有限前瞻枚举命中代价封顶 $\log_2(N/s)$；选择偏倚崩溃律 $\mu_t=s/k+(k-s)/(kN)$ 存在有限 $N$ 当且仅当 $2s<k$ 且 $N\ge\lceil2(k-s)/(k-2s)\rceil$（$k=3,s=2$ 对任意有限 $N$ 击穿平衡，$\beta=203/303$）；前瞻独立三链代价 $3\log_2 101=19.97463445$ bit 对 $k$ 可加，共享目标选择塌缩为 $0$ bit。`framework/101` 五项声明全缺 ⇒ `BREAK`，数值接近度 $0.036$ 不是高度。`RESIDUE-BALANCE-01 → Reconciled(BALANCE-PROTO-10 链空间/先验/均摊与平衡判据已书面声明)` / L1，`balance_status_on_101=BREAK(平衡条件未满足)`，`eligible_to_promote=false`，补入 P0 收讫包 `REQ-BALANCE-01.md`；不触碰 `RESIDUE-ALPHA-03` 的 $\delta_1$ 硬前置（5/5 探针、27/27 自测）。
-> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）；`framework/two_error_composition_probe.py` → `framework/two_error_composition_results.json`（5/5 探针、18/18 自测、确定性 `core_sha256` 回执）；`framework/spectral_budget_probe.py` → `framework/spectral_budget_results.json`（5/5 探针、16/16 自测、确定性 `core_sha256` 回执）；`framework/external_receipt_probe.py` → `framework/external_receipt_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/cut_pricing_probe.py` → `framework/cut_pricing_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/adelic_height_probe.py` → `framework/adelic_height_results.json`（5/5 探针、22/22 自测、确定性 `core_sha256` 回执）；`framework/valuation_coherence_probe.py` → `framework/valuation_coherence_results.json`（5/5 探针、20/20 自测、确定性 `core_sha256` 回执）；`framework/balance_budget_probe.py` → `framework/balance_budget_results.json`（5/5 探针、27/27 自测、确定性 `core_sha256` 回执）
+> **v3.4 增补**（2026-12-24，固化 `RESIDUE-ALPHA-03` 硬前置、**不收口不升档**）：`framework/ALPHA_PROTO_11.md` + `framework/alpha_derivation_gate_probe.py` 把 §4.5 的四项合取写成机器可判定门禁：$\alpha^{-1}=(16/\pi^3)x^4N/(\delta_1^2m^2)$ 弹性 $(+4,-2,+1,-2)$、精确反解 $x^*=(\pi^3\tau\delta_1^2m^2/(16N))^{1/4}$ 使水平集 3 维（固定 $\delta_1$ 后 2 自由度、18 组网格全命中）；`framework/03` §1.2.1 的 $\delta_1=1/2$ 属衰减核定义惯例而非排除竞争核的第一性导出（$\delta_1:1/2\to1$ 使 $\alpha_{em}\times4$）；诱饵目标 $\tau'=100$ 使反解 $x$ 漂移 $0.92425399$ 倍，前瞻声明须不变。`RESIDUE-ALPHA-03` 维持 `Overclaim(TARGET_VALUE_BACK_SOLVE)` / L1、四项合取全假 ⇒ `BREAK`，继续排除在八条 P0 收讫包外（5/5 探针、24/24 自测）。
+> **可复跑工件**：`framework/interface_deconstruction.py` → `framework/interface_deconstruction_results.json`（3/3 演练通过、9/9 自测对照通过、确定性 `core_sha256` 回执）；`framework/generalized_two_error_interface.py` → `framework/generalized_two_error_results.json`（4/4 演练、11/11 自测）；`framework/alpha_normalization_audit.py` → `framework/alpha_normalization_results.json`（5/5 体检、8/8 自测）；`framework/locality_partition_probe.py` → `framework/locality_partition_results.json`（3/3 演练、10/10 自测）；`framework/local_proto_04_probe.py` → `framework/local_proto_04_results.json`（5/5 复算、9/9 自测）；`framework/atg_axiom_check.py` → `framework/atg_axiom_check_results.json`（4/4 探针、12/12 自测、确定性 `core_sha256` 回执）；`framework/two_error_composition_probe.py` → `framework/two_error_composition_results.json`（5/5 探针、18/18 自测、确定性 `core_sha256` 回执）；`framework/spectral_budget_probe.py` → `framework/spectral_budget_results.json`（5/5 探针、16/16 自测、确定性 `core_sha256` 回执）；`framework/external_receipt_probe.py` → `framework/external_receipt_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/cut_pricing_probe.py` → `framework/cut_pricing_results.json`（5/5 探针、14/14 自测、确定性 `core_sha256` 回执）；`framework/adelic_height_probe.py` → `framework/adelic_height_results.json`（5/5 探针、22/22 自测、确定性 `core_sha256` 回执）；`framework/valuation_coherence_probe.py` → `framework/valuation_coherence_results.json`（5/5 探针、20/20 自测、确定性 `core_sha256` 回执）；`framework/balance_budget_probe.py` → `framework/balance_budget_results.json`（5/5 探针、27/27 自测、确定性 `core_sha256` 回执）；`framework/alpha_derivation_gate_probe.py` → `framework/alpha_derivation_gate_results.json`（5/5 探针、24/24 自测、确定性 `core_sha256` 回执）
 
 ---
 
@@ -214,6 +215,20 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致；机器门禁见 `framework/balance_budget_probe.py` 的 `balance_gate()`。本条款仅书面声明巧合概率的合法载体与崩溃机制，**不宣称** `framework/101` 三链汇合成立，且**不触碰** `RESIDUE-ALPHA-03` 的 $\delta_1$ 第一性原理导出硬前置。
 
+### 1.16 第一性原理导出准入门槛与反解不可辨识性条款（`FIRST-PRINCIPLES-DERIVATION-ADMISSIBILITY` · v3.4 增补）
+
+源自 `framework/ALPHA_PROTO_11.md`：凡以「多输入公式命中观测目标」作为推导或数值预言力证据，须先通过下列机器可判定门槛：
+
+| 字段 | 要求 | 反面症状 |
+|---|---|---|
+| `zero_dof_declaration` | 输入向量 $\theta$ 全部分量由不依赖目标 $\tau$ 的理论原语固定；对 $\alpha^{-1}=(16/\pi^3)x^4N/(\delta_1^2m^2)$，水平集 $\Phi^{-1}(\tau)$ 须退化为零维 | 4 未知量 − 1 约束留 3 维水平集，固定 $\delta_1$ 后仍 2 自由度、18 组网格全反解命中 |
+| `normalization_derivation` | 归一化常数（如衰减核边值 $\delta_1$）须由排除竞争核的第一性原理导出，不得仅为定义惯例 | `framework/03` §1.2.1 取 $\delta_1=1/2$ 来自 $1/(1+d_G^2)$，未排除 $\delta\equiv1$，而 $\delta_1$ 翻倍使 $\alpha_{em}\times4$ |
+| `decoy_target_invariance` | 把目标换为诱饵 $\tau'$，声明的输入 $\theta$ 与输出必须不变；反解指纹为 $x^*(\tau')/x^*(\tau)=(\tau'/\tau)^{1/4}$ | $137.035999084\to100$ 时反解 $x$ 精确漂移 $0.92425399$ 倍 |
+| `auxiliary_residuals` | 显式登记同文档其他自由拟合常数与量纲残余（§3.2.2 $C_{norm}^*=4/(\pi^3\tau)$，§3.2.1 在 $d=4$ 的 SI 净长度幂次 $-1$） | 把 §5.1 单独修好即宣称全文推导闭合 |
+| `must_fail_anchor` | 保留原必败句与四项合取（$\delta_1$ 第一性导出、$\ell_c/\ell_P$ 与 $N_{nodes}$ 独立测定、不用目标 137 反解、外部收讫） | 以单点数值吻合绕过前置，或借其他 `Reconciled` 残余连带升级 |
+
+裁决动词 `OK / UNTESTED / BREAK` 与 §1.5 三态一致；机器门禁见 `framework/alpha_derivation_gate_probe.py` 的 `alpha_derivation_gate()`。**硬纪律**：本条款只固化门槛与不可辨识性定律，**不收口** `RESIDUE-ALPHA-03`，维持 `Overclaim(TARGET_VALUE_BACK_SOLVE)` / L1、四项合取全假 ⇒ `BREAK`，不新增 `REQ-ALPHA-01.md`、P0 收讫包仍为八条。
+
 ---
 
 ## 2. 六道已有接口的解构清单
@@ -344,7 +359,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 
 | `residue_id` | `claimed_class → correct_class` | `must_fail_sentence` | `verdict` / `level` | `eligible_to_promote` |
 |---|---|---|---|---|
-| `RESIDUE-ALPHA-03` | `DERIVATION/Number` → 含自由归一化与尺度输入的插值恒等式 | 「在 `framework/03` 内部不另引先验、不事后反解 $\ell_{causal}/\ell_P$ 与 $C_{norm}$、不依赖 $\delta_1$ 选值即可前瞻性给出 $\alpha^{-1}=137.035999084\pm0.001$」→ 当前不可证成（2 自由度、$\delta_1$ 因子 4、18 组参数全可反解命中） | `Overclaim(TARGET_VALUE_BACK_SOLVE)` / L1 | `false`：须四项合取（$\delta_1$ 第一性原理导出、$\ell_c/\ell_P$ 与 $N_{nodes}$ 独立测定、不用目标 137 反解、外部收讫） |
+| `RESIDUE-ALPHA-03` | `DERIVATION/Number` → 含自由归一化与尺度输入的插值恒等式 | 「在 `framework/03` 内部不另引先验、不事后反解 $\ell_{causal}/\ell_P$ 与 $C_{norm}$、不依赖 $\delta_1$ 选值即可前瞻性给出 $\alpha^{-1}=137.035999084\pm0.001$」→ 当前不可证成（2 自由度、$\delta_1$ 因子 4、18 组参数全可反解命中） | `Overclaim(TARGET_VALUE_BACK_SOLVE)` / L1 | `false`：须四项合取（$\delta_1$ 第一性原理导出、$\ell_c/\ell_P$ 与 $N_{nodes}$ 独立测定、不用目标 137 反解、外部收讫）；`ALPHA-PROTO-11`/§1.16 已把四项固化为 `alpha_derivation_gate()`（当前全假 ⇒ `BREAK`，诱饵目标检验可判定反解），**不收口、不进入八条 P0 收讫包** |
 
 ---
 
@@ -354,6 +369,7 @@ $$\mathcal A=(\,S,\,T,\,\varphi,\,I,\,L,\,T_{\rm test}\,)$$
 - `GENERALIZED_TWO_ERROR_INTERFACE.md`：§1.8 第六字段 `valuation_coherence` 的载体独立性/不兼容崩溃证明与三道 TOE 实例化裁决，配套独立探测器 `generalized_two_error_interface.py`；v1.1 增 `NORM-PROTO-03` 修复复核（G-B2）；
 - `VALUATION_PROTO_09.md`：§1.14 落地原文，以有效整除增益 $\gamma_{v_b}(G)$ 定位载体独立性边界，与 `ADELIC-PROTO-08` 高度预算正交，内部收口 `RESIDUE-VALUATION-01`，配套 `valuation_coherence_probe.py`（5/5 探针、20/20 自测）；
 - `BALANCE_PROTO_10.md`：§1.15 落地原文，以 $(\mathcal C,\pi,m)$ 声明三元组、ATG 平衡条件与选择偏倚崩溃律定位「巧合概率」的合法载体，内部收口 `RESIDUE-BALANCE-01` 的判据而维持 `framework/101` 的 `BREAK`，配套 `balance_budget_probe.py`（5/5 探针、27/27 自测）；
+- `ALPHA_PROTO_11.md`：§1.16 落地原文，固化 $\delta_1$ 第一性原理导出硬前置、3 维水平集不可辨识律与诱饵目标不变性检验，维持 `RESIDUE-ALPHA-03 = Overclaim`/L1、不收口，配套 `alpha_derivation_gate_probe.py`（5/5 探针、24/24 自测）；
 - `03_mathematical_framework.md`：`NORM-PROTO-03` 落地原文（§1.2 规范化协议与 §1.3 三定理修订），§5.1 定理 5.1.2 的口径责任归因已更正为衰减核边值 $\delta_1$，数值预言力由 `RESIDUE-ALPHA-03` 登记；
 - `ALPHA_NORMALIZATION_AUDIT.md`：§3.2/§5.1 的 $\alpha_{em}$ 灵敏度、自由度与量纲审计，登记 `RESIDUE-ALPHA-03`；
 - `LOCALITY_PARTITION_AUDIT.md`：ATG §1.1 点分组律的数值化与 TOE 局域原语裁决，配套 `locality_partition_probe.py`，将 `RESIDUE-LOCAL-01` 由文本判据升级为定量 `Overclaim`；

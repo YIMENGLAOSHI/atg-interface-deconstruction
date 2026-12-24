@@ -1,0 +1,41 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "python framework/alpha_derivation_gate_probe.py --generated-at 1970-01-01T00:00:00Z",
+  "cwd": ".",
+  "summary": {
+    "probes_total": 5,
+    "probes_ok": 5,
+    "selftest_total": 24,
+    "selftest_passed": 24,
+    "all_green": true
+  },
+  "core": {
+    "schema": "alpha-derivation-gate-v1",
+    "triple": {
+      "functional": "alpha_inv_51=(16/pi^3) x^4 N/(delta_1^2 m^2) and exact inverse x*(tau;delta_1,N,m)",
+      "normalization_protocol": "ALPHA-PROTO-11: declare (delta_1,x,N,m) independent of target tau; decoy-target invariance test",
+      "error_model": "target-tolerance back-solve non-identifiability; 3-D level set Phi^{-1}(tau)"
+    },
+    "proposition_elasticity": "d ln alpha^{-1}/d ln (x,delta_1,N,m) = (+4,-2,+1,-2)",
+    "proposition_inverse": "x*=(pi^3 tau delta_1^2 m^2/(16N))^{1/4}; dim Phi^{-1}(tau)=3; dof=2 after delta_1 fixed",
+    "proposition_zero_dof": "prospective alpha^{-1} requires all four inputs fixed by non-target priors; framework/03 delta_1=1/2 is convention-fixed",
+    "proposition_decoy": "back-solved x shifts by (tau'/tau)^{1/4}; prospective declaration is invariant",
+    "must_fail_sentence": "在 framework/03 内部不另引先验、不事后反解 ℓ_causal/ℓ_P 与 C_norm、不依赖 δ_1 选值的情况下，仅由现有定义即可前瞻性给出 α^{-1}=137.035999084±0.001 → 当前不可证成",
+    "anchors": {
+      "delta_alpha_factor": 4.0,
+      "delta_x_factor": 1.41421356,
+      "inverse_x_star": 1.015210438,
+      "grid_all_hit": true,
+      "decoy_shift_ratio": 0.92425399,
+      "c_norm_required": 0.000941403271
+    },
+    "gate_internal": "BREAK",
+    "residue_id": "RESIDUE-ALPHA-03",
+    "verdict": "Overclaim(TARGET_VALUE_BACK_SOLVE)",
+    "level": "L1",
+    "eligible_to_promote": false,
+    "external_receipt_confirmed": false,
+    "excluded_from_P0_receipt_package": true
+  },
+  "core_sha256": "94fca409e52c2ccef4a28e3a7d909da8e98ce1413f64c6976e3eea1cc968a726"
+}

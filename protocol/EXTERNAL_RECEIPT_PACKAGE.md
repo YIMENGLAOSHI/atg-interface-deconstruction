@@ -1,7 +1,7 @@
 # EXTERNAL RECEIPT PACKAGE — 八条 Reconciled 残余的外部收讫请求包
 
 > **性质**：外部审阅收讫请求（方法协议治理；**不是**已完成的外部收讫）。
-> **日期**：2026-12-24 · **对应协议版本**：D-协议 v3.3 · **状态**：PENDING_EXTERNAL_RECEIPT。
+> **日期**：2026-12-24 · **对应协议版本**：D-协议 v3.4 · **状态**：PENDING_EXTERNAL_RECEIPT。
 
 ## 1. 本包目的与边界
 
@@ -26,7 +26,7 @@ D-协议 v2.7–v3.3 已在内部书面声明并机器复核八条残余的存�
 
 | `residue_id` | 当前状态 | 不纳入本包的原因 |
 |---|---|---|
-| `RESIDUE-ALPHA-03` | `Overclaim(TARGET_VALUE_BACK_SOLVE)` / L1 | 四项合取缺前置（$\delta_1$ 第一性导出、$\ell_c/\ell_P$ 与 $N_{nodes}$ 独立测定、不用目标 137 反解、外部收讫），见 `ALPHA_NORMALIZATION_AUDIT.md`；`REQ-BALANCE-01` 不连带升级本项 |
+| `RESIDUE-ALPHA-03` | `Overclaim(TARGET_VALUE_BACK_SOLVE)` / L1 | 四项合取缺前置（$\delta_1$ 第一性导出、$\ell_c/\ell_P$ 与 $N_{nodes}$ 独立测定、不用目标 137 反解、外部收讫），见 `ALPHA_NORMALIZATION_AUDIT.md`；v3.4 已由 `ALPHA_PROTO_11.md` / §1.16 `alpha_derivation_gate()` 固化为机器门禁（当前 `BREAK`，不收口、不新增 `REQ-ALPHA-01.md`），`REQ-BALANCE-01` 亦不连带升级本项 |
 
 ## 4. 审阅执行步骤（可复跑）
 
