@@ -1,13 +1,13 @@
-# EXTERNAL RECEIPT PACKAGE — 五条 Reconciled 残余的外部收讫请求包
+# EXTERNAL RECEIPT PACKAGE — 六条 Reconciled 残余的外部收讫请求包
 
 > **性质**：外部审阅收讫请求（方法协议治理；**不是**已完成的外部收讫）。
-> **日期**：2026-12-24 · **对应协议版本**：D-协议 v2.9 · **状态**：PENDING_EXTERNAL_RECEIPT。
+> **日期**：2026-12-24 · **对应协议版本**：D-协议 v3.1 · **状态**：PENDING_EXTERNAL_RECEIPT。
 
 ## 1. 本包目的与边界
 
-D-协议 v2.7–v3.0 已在内部书面声明并机器复核五条残余的存活/收口条款，但五条均维持 `level=L1`、`eligible_to_promote=false`，其中 `false := external_receipt_confirmed`。本包把这五条残余各压缩为一页 `receipt-request`，供外部审阅方逐条复核并**书面收讫**（v3.0 增补 `REQ-CUT-01`，原四条保持不变）。
+D-协议 v2.7–v3.1 已在内部书面声明并机器复核六条残余的存活/收口条款，但六条均维持 `level=L1`、`eligible_to_promote=false`，其中 `false := external_receipt_confirmed`。本包把这六条残余各压缩为一页 `receipt-request`，供外部审阅方逐条复核并**书面收讫**（v3.0 增补 `REQ-CUT-01`，v3.1 增补 `REQ-ADELIC-01`，原四条保持不变）。
 
-**硬纪律**：本包提交时全部四条的 `external_receipt_confirmed = false`。审阅方未签字回传之前，任何条目不得写成 `fully closed`、`promotable` 或用于跨层推导。签名回传后须另立 `receipt-confirmed` 记录并更新 D-协议 §4 登记表，不得由本包自行翻真。
+**硬纪律**：本包提交时全部六条的 `external_receipt_confirmed = false`。审阅方未签字回传之前，任何条目不得写成 `fully closed`、`promotable` 或用于跨层推导。签名回传后须另立 `receipt-confirmed` 记录并更新 D-协议 §4 登记表，不得由本包自行翻真。
 
 ## 2. 收讫请求清单
 
@@ -18,13 +18,13 @@ D-协议 v2.7–v3.0 已在内部书面声明并机器复核五条残余的存�
 | `RESIDUE-SPEC-01` | `receipt_requests/REQ-SPEC-01.md` | §1.11 `SPECTRAL-BUDGET-ADMISSIBILITY` | `spectral_budget_probe.py` / `spectral_budget_results.json` | `933010a3f4e7d04aa9a5d97f69f135a5b981bd356086d8310baf7ed9db6ea2ed` |
 | `RESIDUE-NORM-02` | `receipt_requests/REQ-NORM-02.md` | `NORM-PROTO-03`（`03_mathematical_framework.md` §1.2） | `generalized_two_error_interface.py` / `generalized_two_error_results.json` | `7c6749f1a3ef9043971e87d30b838bc5a9e25006df907f10cb29d8804bde9b3a` |
 | `RESIDUE-CUT-01` | `receipt_requests/REQ-CUT-01.md` | §1.12 `GL-INVARIANT-CUT-PRICING-ADMISSIBILITY` | `cut_pricing_probe.py` / `cut_pricing_results.json` | `e474e698a87edc5e30048f7e00950c44e935fc91bcabf4e68d275c63e9cffe4d` |
+| `RESIDUE-ADELIC-01` | `receipt_requests/REQ-ADELIC-01.md` | §1.13 `ADELIC-HEIGHT-BUDGET-ADMISSIBILITY` | `adelic_height_probe.py` / `adelic_height_results.json` | `b09ddaaf407893f5209191bb90429d30140a1c6041b61485960ca3d5659519fa` |
 
 ## 3. 排除项（本包不代收，禁止连带升级）
 
 | `residue_id` | 当前状态 | 不纳入本包的原因 |
 |---|---|---|
 | `RESIDUE-ALPHA-03` | `Overclaim(TARGET_VALUE_BACK_SOLVE)` / L1 | 四项合取缺前置（$\delta_1$ 第一性导出、$\ell_c/\ell_P$ 与 $N_{nodes}$ 独立测定、不用目标 137 反解、外部收讫），见 `ALPHA_NORMALIZATION_AUDIT.md` |
-| `RESIDUE-ADELIC-01` | `Suspended` / L1 | TOE 侧 `h(T)` 高度预算尚无构造，独立悬置，不得借 LOCAL-01 收讫连带升级 |
 | `RESIDUE-BALANCE-01` | 降级 / L1 | 链空间与质量分布未声明、平衡条件（任一直线 ≤ 总质量一半）未满足，体检见 D-协议 §4.2 |
 | `RESIDUE-VALUATION-01` | `BREAK(valuation_coherence)` / L1 | 混赋值 `1/16 < 1` 必败，仍待统一赋值或带高度预算的 adelic 家族 |
 
@@ -39,9 +39,10 @@ python framework/local_proto_04_probe.py --verify-receipt framework/local_proto_
 python framework/spectral_budget_probe.py --verify-receipt framework/spectral_budget_results.json
 python framework/generalized_two_error_interface.py --verify-receipt framework/generalized_two_error_results.json
 python framework/cut_pricing_probe.py --verify-receipt framework/cut_pricing_results.json
+python framework/adelic_height_probe.py --verify-receipt framework/adelic_height_results.json
 ```
 
-完整性探针 `external_receipt_probe.py` 检查：5 份请求齐备、元数据字段完整、五条均未伪造收讫、引用回执的 `core_sha256` 与重新计算一致、门禁脚本与条款文档存在、必败句锚点与 D-协议 §4 一致、排除项未被夹带、外部回执签名栏为空；本包回执 `external_receipt_results.json` 的 `core_sha256 = 56d96588dafd152ce5d35276aa237c11653fc04d56ed729a4e76bd13e603b943`（5/5 探针、14/14 自测）。
+完整性探针 `external_receipt_probe.py` 检查：6 份请求齐备、元数据字段完整、六条均未伪造收讫、引用回执的 `core_sha256` 与重新计算一致、门禁脚本与条款文档存在、必败句锚点与 D-协议 §4 一致、排除项未被夹带、外部回执签名栏为空；本包回执 `external_receipt_results.json` 的 `core_sha256 = e8551d6110778bfe80879b023b395b807deb007b0d1fb97c1bfcc5cf611593a0`（5/5 探针、14/14 自测）。
 
 ## 5. 外部回执填写方式
 

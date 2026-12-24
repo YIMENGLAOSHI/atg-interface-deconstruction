@@ -18,11 +18,11 @@
       "RESIDUE-LOCAL-01",
       "RESIDUE-SPEC-01",
       "RESIDUE-NORM-02",
-      "RESIDUE-CUT-01"
+      "RESIDUE-CUT-01",
+      "RESIDUE-ADELIC-01"
     ],
     "excluded_ids": [
       "RESIDUE-ALPHA-03",
-      "RESIDUE-ADELIC-01",
       "RESIDUE-BALANCE-01",
       "RESIDUE-VALUATION-01"
     ],
@@ -91,6 +91,19 @@
         "receipt_file": "cut_pricing_results.json",
         "core_sha256": "e474e698a87edc5e30048f7e00950c44e935fc91bcabf4e68d275c63e9cffe4d",
         "checklist_anchor": "任意三点共享索引的区分信息可由全部二体切片恢复"
+      },
+      {
+        "residue_id": "RESIDUE-ADELIC-01",
+        "current_verdict": "Reconciled(ADELIC-PROTO-08 h(T) 与局部亏损预算已书面声明)/L1",
+        "eligible_to_promote": "false",
+        "external_receipt_confirmed": "false",
+        "clause": "§1.13 ADELIC-HEIGHT-BUDGET-ADMISSIBILITY",
+        "clause_doc": "INTERFACE_DECONSTRUCTION_CHECKLIST.md",
+        "clause_marker": "ADELIC-HEIGHT-BUDGET-ADMISSIBILITY",
+        "gate_script": "adelic_height_probe.py",
+        "receipt_file": "adelic_height_results.json",
+        "core_sha256": "b09ddaaf407893f5209191bb90429d30140a1c6041b61485960ca3d5659519fa",
+        "checklist_anchor": "仅用 Archimedean 高度即可闭合全位置亏损"
       }
     ],
     "receipt_hashes": {
@@ -113,6 +126,10 @@
       "cut_pricing_results.json": {
         "declared": "e474e698a87edc5e30048f7e00950c44e935fc91bcabf4e68d275c63e9cffe4d",
         "recomputed": "e474e698a87edc5e30048f7e00950c44e935fc91bcabf4e68d275c63e9cffe4d"
+      },
+      "adelic_height_results.json": {
+        "declared": "b09ddaaf407893f5209191bb90429d30140a1c6041b61485960ca3d5659519fa",
+        "recomputed": "b09ddaaf407893f5209191bb90429d30140a1c6041b61485960ca3d5659519fa"
       }
     },
     "form_fields": [
@@ -123,5 +140,5 @@
     ],
     "status": "PENDING_EXTERNAL_RECEIPT"
   },
-  "core_sha256": "56d96588dafd152ce5d35276aa237c11653fc04d56ed729a4e76bd13e603b943"
+  "core_sha256": "e8551d6110778bfe80879b023b395b807deb007b0d1fb97c1bfcc5cf611593a0"
 }

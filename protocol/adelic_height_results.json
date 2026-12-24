@@ -1,0 +1,33 @@
+{
+  "generated_at": "1970-01-01T00:00:00Z",
+  "command": "python framework/adelic_height_probe.py --generated-at 1970-01-01T00:00:00Z",
+  "cwd": ".",
+  "summary": {
+    "probes_total": 5,
+    "probes_ok": 5,
+    "selftest_total": 22,
+    "selftest_passed": 22,
+    "all_green": true
+  },
+  "core": {
+    "schema": "adelic-height-v1",
+    "triple": {
+      "functional": "h(T)=log max(||N||_inf,D), N/D reduced; kappa=sum_v(H_v-EP_v)",
+      "normalization_protocol": "ADELIC-PROTO-08 (reduced clear-denominator, n_v=1 over M_Q)",
+      "error_model": "local deficit budget kappa<=lambda*h(T), lambda=1"
+    },
+    "definition": {
+      "H_v(T)": "log max(1, max_alpha |T_alpha|_v)",
+      "EP_v(T)": "(1/n) sum_alpha log^+ |T_alpha|_v",
+      "ell_v(T)": "H_v(T) - EP_v(T) >= 0",
+      "h(T)": "sum_v H_v(T) = log max(||N||_inf, D)",
+      "kappa(T)": "sum_v ell_v(T) = h(T) - sum_v EP_v(T)"
+    },
+    "must_fail_sentence": "「仅用 Archimedean 高度 H_inf 即可闭合全位置亏损」→ 现假",
+    "scalar_limit": "n=1 ⇒ kappa=0（经典乘积公式退化）",
+    "gate_internal": "UNTESTED",
+    "eligible_to_promote": false,
+    "external_receipt_confirmed": false
+  },
+  "core_sha256": "b09ddaaf407893f5209191bb90429d30140a1c6041b61485960ca3d5659519fa"
+}
