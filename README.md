@@ -1,5 +1,9 @@
 # 算术张量几何 × TOE：接口解构与大一统数学工具
 
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-24 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/atg-interface-deconstruction/commits/main) · **地基线 · TOE-SYLVA**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 > 归档日期：2026-12-23 · 作者：YIMENGLAOSHI
 > 本仓库完整收录当日围绕「算术张量几何（ATG）与 TOE」的全部思考、立场修正、可复跑协议与核心裁决。
 
