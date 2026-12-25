@@ -20,7 +20,7 @@
 
 | 定理 | 口径 Q | 口径 W |
 |---|---|---|
-| 1.3.2 | $\langle C\rangle=\frac1n\mathrm{Tr}(\tilde D)=\frac1n\sum_i\tilde\lambda_i$ | $\langle C\rangle=\frac{\delta_1}{n}\mathrm{Tr}(D)=\frac{\delta_1}{n}\sum_i\lambda_i$（$w\equiv1$ 时 $=|E|/n$） |
+| 1.3.2 | $\langle C\rangle=\frac1n\mathrm{Tr}(\tilde D)=\frac1n\sum_i\tilde\lambda_i$ | $\langle C\rangle=\frac{\delta_1}{n}\mathrm{Tr}(D)=\frac{\delta_1}{n}\sum_i\lambda_i$（$w\equiv1$ 时 $=\vert E\vert /n$） |
 | 1.3.3 | $\tilde\lambda_2\le\frac{n}{n-1}\min_v C(v)$ | $\lambda_2\le\frac{2n}{n-1}\min_v C(v)$ |
 | 1.3.4 | $C(v)=\sum_{k\ge2}\tilde\lambda_k\lvert\tilde\phi_k(v)\rvert^2$ | $C(v)=\delta_1\sum_{k\ge2}\lambda_k\lvert\phi_k(v)\rvert^2$ |
 

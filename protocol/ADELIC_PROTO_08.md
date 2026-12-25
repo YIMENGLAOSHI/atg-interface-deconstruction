@@ -25,8 +25,8 @@ $$\sum_v n_v\big(\mathbb E P_v - H\big)\ \le\ \lambda\, h(T),$$
 
 | 符号 | 定义 | 说明 |
 |---|---|---|
-| $H_v(T)$ | $\log\max\big(1,\ \max_\alpha|T_\alpha|_v\big)$ | 局部参考（高度在位置 $v$ 的拉取） |
-| $\mathbb E P_v(T)$ | $\dfrac1n\sum_\alpha \log^+|T_\alpha|_v$ | 局部期望定价（$\log^+0:=0$） |
+| $H_v(T)$ | $\log\max\big(1,\ \max_\alpha\vert T_\alpha\vert _v\big)$ | 局部参考（高度在位置 $v$ 的拉取） |
+| $\mathbb E P_v(T)$ | $\dfrac1n\sum_\alpha \log^+\vert T_\alpha\vert _v$ | 局部期望定价（$\log^+0:=0$） |
 | $\ell_v(T)$ | $H_v(T)-\mathbb E P_v(T)\ \ge 0$ | 单位置亏损（由 $\max\ge$ 平均） |
 | $h(T)$ | $\sum_{v\in M_{\mathbb Q}} H_v(T)$ | 全局高度 |
 | $\kappa(T)$ | $\sum_{v\in M_{\mathbb Q}}\ell_v(T)=h(T)-\sum_v\mathbb E P_v(T)$ | 总局部亏损 |

@@ -9,8 +9,8 @@
 
 | 量 | 定义 | 结果 |
 |---|---|---|
-| 局部参考 | $H_v(T)=\log\max(1,\max_\alpha|T_\alpha|_v)$ | $h(T)=\sum_v H_v(T)$ 精确分解 |
-| 局部期望定价 | $\mathbb E P_v(T)=\frac1n\sum_\alpha\log^+|T_\alpha|_v$ | $\ell_v=H_v-\mathbb E P_v\ge0$ |
+| 局部参考 | $H_v(T)=\log\max(1,\max_\alpha\vert T_\alpha\vert _v)$ | $h(T)=\sum_v H_v(T)$ 精确分解 |
+| 局部期望定价 | $\mathbb E P_v(T)=\frac1n\sum_\alpha\log^+\vert T_\alpha\vert _v$ | $\ell_v=H_v-\mathbb E P_v\ge0$ |
 | 全局高度 | $h(T)=\log\max(\|N\|_\infty,D)$ | 仿射 Weil 高度 $h([T:1])$，有限支集 |
 | 总亏损 | $\kappa=\sum_v\ell_v=h-\sum_v\mathbb E P_v$ | $\kappa\le 1\cdot h(T)$，$\lambda=1$ 渐近锐 |
 

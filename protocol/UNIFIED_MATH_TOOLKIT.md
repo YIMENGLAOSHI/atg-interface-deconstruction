@@ -25,7 +25,7 @@
 
 | 工具 | 统一定价什么 | 与 ATG 的同构点 | TOE 内可移植机制 |
 |---|---|---|---|
-| Strassen 渐近谱 / 量子泛函 | 张量限制、矩阵乘、熵、直和 | ATG 数学底座；半环同态＋单调性即三公理 | 把 `framework/03` 的 $C(v)=\sum_{k\ge2}\lambda_k|\phi_k(v)|^2$ 从「三链汇合的似然」升为带公理的谱泛函 |
+| Strassen 渐近谱 / 量子泛函 | 张量限制、矩阵乘、熵、直和 | ATG 数学底座；半环同态＋单调性即三公理 | 把 `framework/03` 的 $C(v)=\sum_{k\ge2}\lambda_k\vert \phi_k(v)\vert ^2$ 从「三链汇合的似然」升为带公理的谱泛函 |
 | Weil 高度 / 阿代尔乘积公式 | 各局部赋值的偏离 | $\sum_v n_v(\mathbb E P_v-H)\le\lambda h(T)$ 为其张量化 | 把 `framework/81`、`framework/100` 的局部—整体从乘积式改写为亏损预算 |
 | Atiyah–Singer 指标定理 | 分析指数＝拓扑示性数 | 局部热核数据积分＝全局不变量，误差由局部项承担 | 谱量、η 流的局部—整体拼接范式 |
 | 凸几何对偶（支撑函数 / 高斯平均宽度 / Brunn–Minkowski） | 几何尺寸的可加定价 | $\Delta(I)=\sqrt{2\pi}\,\mathbb E\max_{x\in I}g\cdot x$ 即平均宽度 | 给价格函数提供公理来源，避免手工设定 |

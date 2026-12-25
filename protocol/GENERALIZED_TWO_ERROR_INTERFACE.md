@@ -33,7 +33,7 @@ $$R\ \ge\ (1-\epsilon^2)\,r\,\frac{q-\log_{|\pi|}\!\big(1+\epsilon/\sqrt{1-\epsi
 | 演练 | 被实例化接口 | 实测结果 | 裁决 |
 |---|---|---|---|
 | **G-A** | 精确层→近似的赋值载体（一般 $m$/π） | $m=2,3,5,7$ 下界随 $b/q$ 单调且 $\le r$；$2^{-4}$ 与 $3^1$ 混用最小余子式 $1/16<1$ | **OK（同赋值）** / **BREAK（混用）** → `RESIDUE-VALUATION-01` |
-| **G-B**（历史缺陷） | `framework/03` 未口径化的 $C(v)=\sum_{k\ge2}\lambda_k|\phi_k(v)|^2$ | P3/K3/C4/K1_3 四图上 Jacobi 谱分解（残差 $<2.2\times10^{-14}$）给出 $\sum_{k\ge2}\lambda_k\phi_k(v)^2=\deg(v)$；而按定义 1.2.1 取 $w=1,\delta=1/(1+d^2)$ 得 $\deg(v)/2$，**严格差因子 2**；定理 1.3.2 的 $\sum_v C(v)=\mathrm{Tr}(D)=2|E|$ 同理失败 | **BREAK(规范化协议)** → `RESIDUE-NORM-02` |
+| **G-B**（历史缺陷） | `framework/03` 未口径化的 $C(v)=\sum_{k\ge2}\lambda_k\vert \phi_k(v)\vert ^2$ | P3/K3/C4/K1_3 四图上 Jacobi 谱分解（残差 $<2.2\times10^{-14}$）给出 $\sum_{k\ge2}\lambda_k\phi_k(v)^2=\deg(v)$；而按定义 1.2.1 取 $w=1,\delta=1/(1+d^2)$ 得 $\deg(v)/2$，**严格差因子 2**；定理 1.3.2 的 $\sum_v C(v)=\mathrm{Tr}(D)=2\vert E\vert $ 同理失败 | **BREAK(规范化协议)** → `RESIDUE-NORM-02` |
 | **G-B2**（修复复核） | NORM-PROTO-03 下定理 1.3.2/1.3.3/1.3.4 | P3/K3/C4/K1_3/K3_weighted 五图口径 Q/W 全一致（误差 $<10^{-8}$）；旧未口径化 Fiedler 不等式 5/5 失败 | **OK（内部收口）**，`RESIDUE-NORM-02 → Reconciled`；§5.1 下游口径依赖仍悬置 |
 | **G-C** | 谱不变量排名的规范化依赖（C-009/C-011） | 引用 `degeneracy-phase-study` 已提交 1044 图数值：平衡分位 LAM2 0.6092 > TRANS 0.5920；kmeans 均值 LAM2 0.6187 < TRANS 0.6317，排名翻转；方法差 0.0172 / 0.0330 均大于最大种子波动 0.0048 | **BREAK(λ₂ 无条件最优)**，须带码本条件引用 |
 
